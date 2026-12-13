@@ -1,0 +1,20 @@
+id,source,destination,protocol,port,decision,enforcement,purpose,scope
+F01,WAN,FW-EDGE,udp,"51820,51821,51822",ALLOW,EDGE,VPN,PoC
+F02,WAN,PROXY-01,tcp,443,ALLOW,EDGE,public HTTPS DNAT,PoC
+F03,REMOTE-01;BRANCH-01;CLOUD-01,PROXY-01,tcp,443,ALLOW,EDGE; remote FW,VPN application,PoC
+F04,PROXY-01,REMOTE-01;BRANCH-01;CLOUD-01,tcp,8443,ALLOW,EDGE; remote FW,approved reverse service,PoC
+F05,PROXY-01,WEB-01,tcp,443,ALLOW,INTERNAL,reverse proxy,PoC
+F06,WEB-01,APP-01,tcp,8443,ALLOW,INTERNAL,backend,PoC
+F07,PC-01;PC-02,WEB-01,tcp,443,ALLOW,INTERNAL,WWW,PoC
+F08,PC-01;PC-02,SHARED-01,tcp,445,ALLOW,INTERNAL,SMB,PoC
+F09,PC-01;PC-02;APP-01,DNS-02,udp/tcp,53,ALLOW,INTERNAL,DNS,PoC
+F10,DNS-02,DNS-01,udp/tcp,53,ALLOW,INTERNAL,forward DNS,PoC
+F11,APP-01,DB-01,tcp,5432,ALLOW,INTERNAL,database,PoC
+F12,ADMIN-01,JUMP-01,tcp,22,ALLOW,host,admin entry,PoC
+F13,JUMP-01,local managed hosts and firewalls; FW-BRANCH LAN; FW-CLOUD LAN,tcp,22,ALLOW,INTERNAL;EDGE;remote FW;host as applicable,administration,PoC
+F14,JUMP-01,SIEM-01,tcp,443,ALLOW,INTERNAL;host,dashboard,PoC
+F15,FW-EDGE;FW-INTERNAL,SIEM-01,tcp,6514,ALLOW,INTERNAL; local OUTPUT; host,firewall logs,PoC
+F16,DNS-01;WEB-01;SHARED-01;DNS-02;NIDS-01;HIDS-01,SIEM-01,tcp,6514,ALLOW,INTERNAL;host as applicable,telemetry,project
+F17,PC-01;PC-02;APP-01,HIDS-01,tcp,"1514,1515",ALLOW,INTERNAL,HIDS,project
+F18,SCAN-01,VLAN20;VLAN30,tcp/udp,approved scan profile,ALLOW,INTERNAL,vulnerability scanning,project
+F99,ANY,ANY,ANY,ANY,DROP,all relevant firewalls and host filters,default deny,PoC
