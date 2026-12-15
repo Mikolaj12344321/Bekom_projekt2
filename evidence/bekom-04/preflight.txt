@@ -1,0 +1,45 @@
+========================================
+BEKOM – weryfikacja środowiska
+========================================
+[OK] System operacyjny: Linux
+[OK] Architektura: x86_64
+
+=== Wymagane narzędzia ===
+[OK] docker
+[OK] ip
+[OK] bridge
+[OK] nsenter
+[OK] nft
+[OK] sysctl
+[OK] python3
+[OK] tcpdump
+[OK] make
+[OK] git
+[OK] modprobe
+
+=== Docker ===
+[OK] Docker Engine dostępny
+[OK] Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+
+=== Moduły jądra ===
+[OK] bridge
+[OK] 8021q
+[OK] veth
+[OK] nf_tables
+[OK] nf_conntrack
+[OK] nf_nat
+[OK] nfnetlink_log
+[OK] wireguard
+
+=== Zasoby sprzętowe ===
+RAM:       15864 MB
+CPU:       8 logicznych procesorów
+Wolny dysk: 130635 MB
+
+=== Interfejsy infrastruktury ===
+[OK] Nazwa br-wan jest dostępna
+[OK] Nazwa br-dmz jest dostępna
+[OK] Nazwa br-core jest dostępna
+
+========================================
+[OK] Środowisko spełnia podstawowe wymagania.

@@ -1,0 +1,25 @@
+port              vlan-id
+docker0           1 PVID Egress Untagged
+v-edge-dmz        10 PVID Egress Untagged
+v-int-dmz         10 PVID Egress Untagged
+v-int-core        20
+                  30
+                  40
+                  50
+                  60
+v-dns01           10 PVID Egress Untagged
+v-proxy01         10 PVID Egress Untagged
+v-web01           20 PVID Egress Untagged
+v-shared01        20 PVID Egress Untagged
+v-dns02           20 PVID Egress Untagged
+v-pc01            30 PVID Egress Untagged
+v-pc02            30 PVID Egress Untagged
+v-app01           30 PVID Egress Untagged
+v-db01            40 PVID Egress Untagged
+v-vault01         40 PVID Egress Untagged
+v-jump01          50 PVID Egress Untagged
+v-admin01         50 PVID Egress Untagged
+v-siem01          60 PVID Egress Untagged
+v-hids01          60 PVID Egress Untagged
+v-nids01          60 PVID Egress Untagged
+v-scan01          60 PVID Egress Untagged

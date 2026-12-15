@@ -1,0 +1,152 @@
+name: bekom
+
+x-host: &host
+  build:
+    context: ./orchestration/base
+    dockerfile: Dockerfile
+  image: bekom/base-host:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+  command: ["sleep", "2147483647"]
+
+x-firewall: &firewall
+  build:
+    context: ./network/firewall
+    dockerfile: Dockerfile
+  image: bekom/firewall:1.0
+  network_mode: none
+  restart: "no"
+  cap_add:
+    - NET_ADMIN
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+  command: ["sleep", "infinity"]
+
+services:
+
+  # ==========================
+  # FIREWALLE
+  # ==========================
+
+  fw-edge:
+    <<: *firewall
+    container_name: fw-edge
+    hostname: fw-edge
+
+  fw-internal:
+    <<: *firewall
+    container_name: fw-internal
+    hostname: fw-internal
+
+  # ==========================
+  # YELLOW - VLAN 10
+  # ==========================
+
+  dns01:
+    <<: *host
+    container_name: dns01
+    hostname: dns01
+
+  proxy01:
+    <<: *host
+    container_name: proxy01
+    hostname: proxy01
+
+  # ==========================
+  # BLUE - VLAN 20
+  # ==========================
+
+  web01:
+    <<: *host
+    container_name: web01
+    hostname: web01
+
+  shared01:
+    <<: *host
+    container_name: shared01
+    hostname: shared01
+
+  dns02:
+    <<: *host
+    container_name: dns02
+    hostname: dns02
+
+  # ==========================
+  # GREEN - VLAN 30
+  # ==========================
+
+  pc01:
+    <<: *host
+    container_name: pc01
+    hostname: pc01
+
+  pc02:
+    <<: *host
+    container_name: pc02
+    hostname: pc02
+
+  app01:
+    <<: *host
+    container_name: app01
+    hostname: app01
+
+  # ==========================
+  # RED - VLAN 40
+  # ==========================
+
+  db01:
+    <<: *host
+    container_name: db01
+    hostname: db01
+
+  vault01:
+    <<: *host
+    container_name: vault01
+    hostname: vault01
+
+  # ==========================
+  # MGMT - VLAN 50
+  # ==========================
+
+  jump01:
+    <<: *host
+    container_name: jump01
+    hostname: jump01
+
+  admin01:
+    <<: *host
+    container_name: admin01
+    hostname: admin01
+
+  # ==========================
+  # SOC - VLAN 60
+  # ==========================
+
+  siem01:
+    <<: *host
+    container_name: siem01
+    hostname: siem01
+
+  hids01:
+    <<: *host
+    container_name: hids01
+    hostname: hids01
+
+  nids01:
+    <<: *host
+    container_name: nids01
+    hostname: nids01
+
+  scan01:
+    <<: *host
+    container_name: scan01
+    hostname: scan01

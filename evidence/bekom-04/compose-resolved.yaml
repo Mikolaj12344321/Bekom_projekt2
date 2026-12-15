@@ -1,0 +1,319 @@
+name: bekom
+services:
+  admin01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: admin01
+    hostname: admin01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  app01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: app01
+    hostname: app01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  db01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: db01
+    hostname: db01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  dns01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: dns01
+    hostname: dns01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  dns02:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: dns02
+    hostname: dns02
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  fw-edge:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/network/firewall
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+    command:
+      - sleep
+      - infinity
+    container_name: fw-edge
+    hostname: fw-edge
+    image: bekom/firewall:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv4.conf.all.accept_redirects: "0"
+      net.ipv4.conf.all.send_redirects: "0"
+      net.ipv4.conf.default.accept_redirects: "0"
+      net.ipv4.conf.default.send_redirects: "0"
+      net.ipv4.ip_forward: "0"
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  fw-internal:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/network/firewall
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+    command:
+      - sleep
+      - infinity
+    container_name: fw-internal
+    hostname: fw-internal
+    image: bekom/firewall:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv4.conf.all.accept_redirects: "0"
+      net.ipv4.conf.all.send_redirects: "0"
+      net.ipv4.conf.default.accept_redirects: "0"
+      net.ipv4.conf.default.send_redirects: "0"
+      net.ipv4.ip_forward: "0"
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  hids01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: hids01
+    hostname: hids01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  jump01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: jump01
+    hostname: jump01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  nids01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: nids01
+    hostname: nids01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  pc01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: pc01
+    hostname: pc01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  pc02:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: pc02
+    hostname: pc02
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  proxy01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: proxy01
+    hostname: proxy01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  scan01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: scan01
+    hostname: scan01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  shared01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: shared01
+    hostname: shared01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  siem01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: siem01
+    hostname: siem01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  vault01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: vault01
+    hostname: vault01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+  web01:
+    build:
+      context: /home/mikolaj/Bekom_projekt2/orchestration/base
+      dockerfile: Dockerfile
+    command:
+      - sleep
+      - "2147483647"
+    container_name: web01
+    hostname: web01
+    image: bekom/base-host:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+x-firewall:
+  build:
+    context: ./network/firewall
+    dockerfile: Dockerfile
+  cap_add:
+    - NET_ADMIN
+  command:
+    - sleep
+    - infinity
+  image: bekom/firewall:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.ip_forward: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+x-host:
+  build:
+    context: ./orchestration/base
+    dockerfile: Dockerfile
+  command:
+    - sleep
+    - "2147483647"
+  image: bekom/base-host:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
