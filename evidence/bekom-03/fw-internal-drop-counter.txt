@@ -1,0 +1,7 @@
+table inet bekom_filter {
+	chain drop_log {
+		counter packets 93 bytes 5426
+		limit rate 20/second burst 40 packets log prefix "BEKOM FW-INTERNAL DROP " group 20
+		drop
+	}
+}

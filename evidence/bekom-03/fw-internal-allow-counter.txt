@@ -1,0 +1,6 @@
+table inet bekom_filter {
+	chain allow_log {
+		counter packets 42 bytes 2432 log prefix "BEKOM FW-INTERNAL ALLOW " group 20
+		accept
+	}
+}

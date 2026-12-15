@@ -1,0 +1,6 @@
+table inet bekom_filter {
+	chain allow_log {
+		counter packets 2 bytes 120 log prefix "BEKOM FW-EDGE ALLOW " group 10
+		accept
+	}
+}

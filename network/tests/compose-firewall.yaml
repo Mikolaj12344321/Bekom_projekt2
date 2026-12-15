@@ -1,0 +1,84 @@
+name: bekom-firewall-tests
+
+x-host: &host
+  build:
+    context: ./firewall
+    dockerfile: Dockerfile
+
+  image: bekom/test-firewall:1.0
+
+  network_mode: none
+
+  sysctls:
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+services:
+
+  wan01:
+    <<: *host
+    container_name: bekom-fwtest-wan01
+
+  dns01:
+    <<: *host
+    container_name: bekom-fwtest-dns01
+
+  proxy01:
+    <<: *host
+    container_name: bekom-fwtest-proxy01
+
+  web01:
+    <<: *host
+    container_name: bekom-fwtest-web01
+
+  shared01:
+    <<: *host
+    container_name: bekom-fwtest-shared01
+
+  dns02:
+    <<: *host
+    container_name: bekom-fwtest-dns02
+
+  pc01:
+    <<: *host
+    container_name: bekom-fwtest-pc01
+
+  pc02:
+    <<: *host
+    container_name: bekom-fwtest-pc02
+
+  app01:
+    <<: *host
+    container_name: bekom-fwtest-app01
+
+  db01:
+    <<: *host
+    container_name: bekom-fwtest-db01
+
+  vault01:
+    <<: *host
+    container_name: bekom-fwtest-vault01
+
+  jump01:
+    <<: *host
+    container_name: bekom-fwtest-jump01
+
+  admin01:
+    <<: *host
+    container_name: bekom-fwtest-admin01
+
+  siem01:
+    <<: *host
+    container_name: bekom-fwtest-siem01
+
+  hids01:
+    <<: *host
+    container_name: bekom-fwtest-hids01
+
+  nids01:
+    <<: *host
+    container_name: bekom-fwtest-nids01
+
+  scan01:
+    <<: *host
+    container_name: bekom-fwtest-scan01
