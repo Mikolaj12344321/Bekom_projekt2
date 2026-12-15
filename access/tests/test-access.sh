@@ -85,10 +85,16 @@ check() {
 
 attach() {
     # attach KONTENER PORT ADRES
-    local PID PEER="ta$$"
+    # Unikalna nazwa tymczasowa i jawny losowy MAC: udev na Ubuntu nadaje
+    # interfejsom wirtualnym MAC wyliczony z nazwy (MACAddressPolicy=
+    # persistent) - ta sama nazwa w jednym procesie dawała ten sam MAC.
+    local PID PEER="t${2#v-acc-}" MAC
+    MAC=$(printf '02:%02x:%02x:%02x:%02x:%02x' \
+        $((RANDOM % 256)) $((RANDOM % 256)) $((RANDOM % 256)) \
+        $((RANDOM % 256)) $((RANDOM % 256)))
     PID=$(docker inspect -f '{{.State.Pid}}' "$1")
     {
-        ip link add "$2" type veth peer name "$PEER" &&
+        ip link add "$2" type veth peer name "$PEER" address "$MAC" &&
         ip link set dev "$2" alias BEKOM &&
         ip link set dev "$2" master "$BRIDGE" &&
         ip link set dev "$PEER" netns "$PID" &&
@@ -98,7 +104,15 @@ attach() {
         nsenter -t "$PID" -n ip link set dev eth0 up &&
         ip link set dev "$2" up
     } || echo "[ERROR] attach $1 $2 $3 nie powiodło się."
-    echo "[OK] $1: eth0 $3 ($2)"
+    echo "[OK] $1: eth0 $3 ($2, MAC $(nsenter -t "$PID" -n cat /sys/class/net/eth0/address))"
+}
+
+macs_unique() {
+    local C
+    for C in "$ADMIN" "$JUMP" "$TARGET" "$INTRUDER"; do
+        docker exec "$C" cat /sys/class/net/eth0/address
+    done | sort | uniq -d | grep -q . && return 1
+    return 0
 }
 
 # Diagnostyka sieci środowiska testowego -> evidence/bekom-09/diag.txt
@@ -215,8 +229,15 @@ attach "$INTRUDER" v-acc-intrud 10.10.50.40
 
 rm -f "$EVIDENCE/diag.txt"
 diag "po podłączeniu, przed wdrożeniem"
-echo "--- L2/L3 przed wdrożeniem (intruz -> JUMP-01):"
-docker exec "$INTRUDER" ping -c 1 -W 1 10.10.50.10 2>&1 | tail -n 2
+
+echo
+echo "=== A00: Środowisko testowe L2/L3 ==="
+
+check A00 "Unikalne adresy MAC kontenerów" macs_unique
+check A00 "L2/L3: INTRUZ -> JUMP-01 ICMP (przed firewallami)" \
+    docker exec "$INTRUDER" ping -c 1 -W 1 10.10.50.10
+check A00 "L2/L3: INTRUZ -> cel 10.10.50.1 ICMP (przed firewallami)" \
+    docker exec "$INTRUDER" ping -c 1 -W 1 10.10.50.1
 
 echo
 echo "=== Wdrożenie ==="
