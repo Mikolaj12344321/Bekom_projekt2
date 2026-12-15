@@ -1,0 +1,27 @@
+Server listening on 0.0.0.0 port 22.
+Connection from 10.10.50.10 port 53904 on 10.10.50.1 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.10 port 53904 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.10 port 53904 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 100
+Starting session: command for admin from 10.10.50.10 port 53904 id 0
+Connection closed by 10.10.50.10 port 53904
+Close session: user admin from 10.10.50.10 port 53904 id 0
+Transferred: sent 2432, received 3028 bytes
+Closing connection to 10.10.50.10 port 53904
+Connection from 10.10.50.10 port 53908 on 10.10.50.1 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.10 port 53908 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.10 port 53908 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 104
+Starting session: command for admin from 10.10.50.10 port 53908 id 0
+Connection closed by 10.10.50.10 port 53908
+Close session: user admin from 10.10.50.10 port 53908 id 0
+Transferred: sent 2432, received 3028 bytes
+Closing connection to 10.10.50.10 port 53908
+Connection from 10.10.50.10 port 54056 on 10.10.50.1 port 22 rdomain ""
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 10.10.50.10 port 54056
+srclimit_penalise: ipv4: new 10.10.50.10/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication

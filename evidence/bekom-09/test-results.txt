@@ -1,0 +1,117 @@
+========================================
+BEKOM-09 - Jump Server (A.SEC.11)
+Start: 2026-12-16T00:43:32+01:00
+========================================
+
+=== Środowisko testowe ===
+ Container bekom-acctest-target Creating 
+ Container bekom-acctest-admin Creating 
+ Container bekom-acctest-intruder Creating 
+ Container bekom-acctest-jump Creating 
+ Container bekom-acctest-jump Created 
+ Container bekom-acctest-intruder Created 
+ Container bekom-acctest-target Created 
+ Container bekom-acctest-admin Created 
+ Container bekom-acctest-target Starting 
+ Container bekom-acctest-admin Starting 
+ Container bekom-acctest-intruder Starting 
+ Container bekom-acctest-jump Starting 
+ Container bekom-acctest-target Started 
+ Container bekom-acctest-admin Started 
+ Container bekom-acctest-intruder Started 
+ Container bekom-acctest-jump Started 
+cat: /sys/class/net/eth0/address: No such file or directory
+[OK] bekom-acctest-admin: eth0 10.10.50.20 (v-acc-admin, MAC )
+cat: /sys/class/net/eth0/address: No such file or directory
+[OK] bekom-acctest-jump: eth0 10.10.50.10 (v-acc-jump, MAC )
+cat: /sys/class/net/eth0/address: No such file or directory
+[OK] bekom-acctest-target: eth0 10.10.50.1 (v-acc-target, MAC )
+cat: /sys/class/net/eth0/address: No such file or directory
+[OK] bekom-acctest-intruder: eth0 10.10.50.40 (v-acc-intrud, MAC )
+
+=== A00: Środowisko testowe L2/L3 ===
+[PASS] A00 Unikalne adresy MAC kontenerów | 2026-12-16T00:43:35+01:00
+[PASS] A00 L2/L3: INTRUZ -> JUMP-01 ICMP (przed firewallami) | 2026-12-16T00:43:35+01:00
+[PASS] A00 L2/L3: INTRUZ -> cel 10.10.50.1 ICMP (przed firewallami) | 2026-12-16T00:43:35+01:00
+
+=== Wdrożenie ===
+[OK] bekom-acctest-admin: firewall hosta admin.nft
+[OK] bekom-acctest-admin: klient SSH, klucz SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+[OK] bekom-acctest-jump: sshd (jump)
+[OK] bekom-acctest-jump: firewall hosta jump.nft
+[OK] bekom-acctest-target: sshd (managed)
+[OK] bekom-acctest-target: firewall hosta managed.nft
+[OK] bekom-acctest-admin: known_hosts (2)
+[OK] bekom-acctest-intruder: firewall hosta admin.nft
+[OK] bekom-acctest-intruder: klient SSH, klucz SHA256:7CtxPLqJ0CW4c60dMOttP/1E2nraf55DZ/usoMuJyCk
+
+=== A01: Konfiguracja sshd JUMP-01 (sshd -T) ===
+[PASS] A01 JUMP-01: passwordauthentication no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: kbdinteractiveauthentication no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: permitemptypasswords no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: permitrootlogin no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: pubkeyauthentication yes | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: authenticationmethods publickey | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: allowusers admin@10.10.50.20 | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: permittty no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: forcecommand /sbin/nologin | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: allowtcpforwarding local | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: allowagentforwarding no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: allowstreamlocalforwarding no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: x11forwarding no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: permittunnel no | 2026-12-16T00:43:47+01:00
+[PASS] A01 JUMP-01: gatewayports no | 2026-12-16T00:43:48+01:00
+[PASS] A01 JUMP-01: loglevel VERBOSE | 2026-12-16T00:43:48+01:00
+
+=== A02: Konfiguracja sshd hosta zarządzanego ===
+[PASS] A02 MANAGED: passwordauthentication no | 2026-12-16T00:43:48+01:00
+[PASS] A02 MANAGED: permitrootlogin no | 2026-12-16T00:43:48+01:00
+[PASS] A02 MANAGED: allowusers admin@10.10.50.10 | 2026-12-16T00:43:48+01:00
+[PASS] A02 MANAGED: disableforwarding yes | 2026-12-16T00:43:48+01:00
+
+=== A03: Dostęp przez ProxyJump (ALLOW) ===
+[PASS] A03 ADMIN-01 -> JUMP-01 -> 10.10.50.1: ssh hostname = managed01 | 2026-12-16T00:43:48+01:00
+[PASS] A03 ssh -J jump01: użytkownik na celu = admin | 2026-12-16T00:43:49+01:00
+
+=== A04: Ograniczenia bastionu ===
+[PASS] A04 ADMIN-01 -> 10.10.50.1 bezpośrednio (bez JUMP-01) [odmowa: ssh: connect to host 10.10.50.1 port 22: Operation timed out] | 2026-12-16T00:43:54+01:00
+[PASS] A04 Powłoka na JUMP-01 niedostępna (ssh jump01 id) [odmowa: This account is not available] | 2026-12-16T00:43:59+01:00
+[PASS] A04 Uwierzytelnianie hasłem odrzucone [odmowa: admin@10.10.50.10: Permission denied (publickey).] | 2026-12-16T00:43:59+01:00
+[PASS] A04 Logowanie root odrzucone [odmowa: root@10.10.50.10: Permission denied (publickey).] | 2026-12-16T00:43:59+01:00
+[PASS] A04 ssh -W do celu spoza allowlisty (10.10.50.40:22) [odmowa: stdio forwarding failed] | 2026-12-16T00:43:59+01:00
+[PASS] A04 ssh -W do niedozwolonego portu (10.10.50.1:80) [odmowa: stdio forwarding failed] | 2026-12-16T00:44:00+01:00
+[PASS] A04 Przekierowanie zdalne -R odrzucone [odmowa: Error: remote port forwarding failed for listen port 2222] | 2026-12-16T00:44:00+01:00
+[PASS] A04 kontrola: ssh -W do celu z allowlisty działa [SSH-2.0-OpenSSH_10.0] | 2026-12-16T00:44:00+01:00
+
+=== A05: Skradziony klucz z innego hosta ===
+[PASS] A05 Intruz (10.10.50.40, klucz admina) -> JUMP-01 [odmowa: ssh: connect to host 10.10.50.10 port 22: Operation timed out] | 2026-12-16T00:44:05+01:00
+[PASS] A05 Intruz -> 10.10.50.1 przez ProxyJump [odmowa: Connection to UNKNOWN port 65535 timed out] | 2026-12-16T00:44:10+01:00
+[PASS] A05 Intruz -> 10.10.50.1 bezpośrednio [odmowa: ssh: connect to host 10.10.50.1 port 22: Operation timed out] | 2026-12-16T00:44:16+01:00
+
+=== A06: Przypięcie klucza hosta ===
+[PASS] A06 Podmieniony klucz JUMP-01 -> połączenie odrzucone [odmowa: Host key verification failed.] | 2026-12-16T00:44:16+01:00
+
+=== A07: Klucze ===
+[PASS] A07 Brak kluczy prywatnych użytkowników na JUMP-01 i hoście zarządzanym | 2026-12-16T00:44:16+01:00
+[PASS] A07 Klucz prywatny tylko na ADMIN-01 (600, admin) | 2026-12-16T00:44:16+01:00
+[PASS] A07 Brak kluczy prywatnych w repozytorium (access/, evidence/) | 2026-12-16T00:44:16+01:00
+
+=== A08: Rozliczalność i firewalle hostów ===
+[PASS] A08 JUMP-01 log: Accepted publickey od 10.10.50.20 z odciskiem klucza | 2026-12-16T00:44:16+01:00
+[PASS] A08 Host zarządzany log: logowanie wyłącznie z 10.10.50.10 | 2026-12-16T00:44:17+01:00
+[PASS] A08 JUMP-01: firewall odrzucił ruch intruza (licznik drop > 0) | 2026-12-16T00:44:17+01:00
+[PASS] A08 Host zarządzany: firewall odrzucił ruch spoza JUMP-01 (licznik drop > 0) | 2026-12-16T00:44:17+01:00
+
+=== Dowody ===
+[OK] evidence/bekom-09: sshd-jump01.log, sshd-managed.log, sshd-T-jump01.txt, host-firewalls.txt
+
+========================================
+BEKOM-09 TEST RESULTS
+PASSED: 44
+FAILED: 0
+TOTAL:  44
+Koniec: 2026-12-16T00:44:17+01:00
+========================================
+
+=== Sprzątanie środowiska testowego ===
+[OK] Usunięto kontenery bekom-acctest-* i br-acc-test.

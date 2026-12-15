@@ -1,0 +1,73 @@
+Server listening on 0.0.0.0 port 22.
+Connection from 10.10.50.20 port 56388 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 56388 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 56388 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 172
+Received disconnect from 10.10.50.20 port 56388:11: disconnected by user
+Disconnected from user admin 10.10.50.20 port 56388
+Connection from 10.10.50.20 port 56400 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 56400 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 56400 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 175
+Received disconnect from 10.10.50.20 port 56400:11: disconnected by user
+Disconnected from user admin 10.10.50.20 port 56400
+Connection from 10.10.50.20 port 36186 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 36186 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 36186 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 178
+Starting session: forced-command (config) '/sbin/nologin' for admin from 10.10.50.20 port 36186 id 0
+Received disconnect from 10.10.50.20 port 36186:11: disconnected by user
+Disconnected from user admin 10.10.50.20 port 36186
+Connection from 10.10.50.20 port 36192 on 10.10.50.10 port 22 rdomain ""
+Connection closed by authenticating user admin 10.10.50.20 port 36192 [preauth]
+srclimit_penalise: ipv4: new 10.10.50.20/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Connection from 10.10.50.20 port 36196 on 10.10.50.10 port 22 rdomain ""
+User root from 10.10.50.20 not allowed because not listed in AllowUsers
+Connection closed by invalid user root 10.10.50.20 port 36196 [preauth]
+Connection from 10.10.50.20 port 36200 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 36200 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 36200 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 188
+Received request from 10.10.50.20 port 36200 to connect to host 10.10.50.40 port 22, but the request was denied.
+Connection closed by 10.10.50.20 port 36200
+Transferred: sent 2320, received 3012 bytes
+Closing connection to 10.10.50.20 port 36200
+Connection from 10.10.50.20 port 36212 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 36212 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 36212 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 191
+Received request from 10.10.50.20 port 36212 to connect to host 10.10.50.1 port 80, but the request was denied.
+Connection closed by 10.10.50.20 port 36212
+Transferred: sent 2320, received 3012 bytes
+Closing connection to 10.10.50.20 port 36212
+Connection from 10.10.50.20 port 36226 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 36226 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 36226 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 194
+Connection closed by 10.10.50.20 port 36226
+Transferred: sent 2348, received 2988 bytes
+Closing connection to 10.10.50.20 port 36226
+Connection from 10.10.50.20 port 36240 on 10.10.50.10 port 22 rdomain ""
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Postponed publickey for admin from 10.10.50.20 port 36240 ssh2 [preauth]
+Accepted key ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w found at /home/admin/.ssh/authorized_keys:1
+Accepted publickey for admin from 10.10.50.20 port 36240 ssh2: ED25519 SHA256:Ylk1C/SvO4ACYmB1FWLFkNI1HkHb4pzY4T5gcqNAL+w
+User child is on pid 197
+Connection closed by 10.10.50.20 port 36240
+Transferred: sent 2388, received 3032 bytes
+Closing connection to 10.10.50.20 port 36240
+Connection from 10.10.50.20 port 47068 on 10.10.50.10 port 22 rdomain ""
+Connection closed by 10.10.50.20 port 47068 [preauth]
+srclimit_penalise: ipv4: new 10.10.50.20/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
