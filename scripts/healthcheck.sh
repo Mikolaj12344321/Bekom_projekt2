@@ -1,0 +1,274 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+cd "$ROOT"
+
+if [[ $EUID -ne 0 ]]; then
+    echo "[ERROR] Wymagane uprawnienia root."
+    exit 1
+fi
+
+PASSED=0
+FAILED=0
+
+check() {
+
+    local DESCRIPTION="$1"
+    shift
+
+    if "$@" >/dev/null 2>&1; then
+        echo "[PASS] $DESCRIPTION"
+        PASSED=$((PASSED + 1))
+    else
+        echo "[FAIL] $DESCRIPTION"
+        FAILED=$((FAILED + 1))
+    fi
+
+}
+
+container_running() {
+    [[ "$(docker inspect -f '{{.State.Running}}' "$1")" == "true" ]]
+}
+
+network_none() {
+    [[ "$(docker inspect -f '{{.HostConfig.NetworkMode}}' "$1")" == "none" ]]
+}
+
+bridge_exists() {
+    [[ -d "/sys/class/net/$1/bridge" ]] &&
+    [[ "$(cat "/sys/class/net/$1/ifalias")" == "BEKOM" ]]
+}
+
+bridge_filtering() {
+    [[ "$(cat "/sys/class/net/$1/bridge/vlan_filtering")" == "$2" ]]
+}
+
+bridge_ports() {
+    [[ -d "/sys/class/net/$1/brif" ]] &&
+    [[ "$(ls -1 "/sys/class/net/$1/brif" | wc -l)" == "$2" ]]
+}
+
+interface_address() {
+    docker exec "$1" ip -o -4 addr show dev "$2" |
+        awk '{print $4}' |
+        grep -Fx "$3" >/dev/null
+}
+
+default_gateway() {
+    docker exec "$1" ip route show default |
+        grep -F "default via $2 dev $3" >/dev/null
+}
+
+access_vlan() {
+    [[ -e "/sys/class/net/$1/master" ]] &&
+    [[ "$(basename "$(readlink "/sys/class/net/$1/master")")" == "$2" ]] &&
+    bridge vlan show dev "$1" |
+        grep -E "[[:space:]]$3 PVID Egress Untagged" >/dev/null
+}
+
+trunk_vlan() {
+    bridge vlan show dev "$1" |
+        grep -E "[[:space:]]$2[[:space:]]*$" >/dev/null
+}
+
+forwarding_enabled() {
+    [[ "$(docker exec "$1" sysctl -n net.ipv4.ip_forward)" == "1" ]]
+}
+
+drop_policy() {
+    docker exec "$1" nft list chain inet bekom_filter "$2" |
+        grep -F 'policy drop;' >/dev/null
+}
+
+yellow_route() {
+    docker exec "$1" ip route |
+        grep -F '10.10.0.0/16 via 10.10.10.254 dev eth0' >/dev/null
+}
+
+ping_allowed() {
+    docker exec "$1" ping -c 2 -W 1 "$2"
+}
+
+ping_blocked() {
+    local RC=0
+
+    docker exec "$1" ping -c 2 -W 1 "$2" || RC=$?
+
+    [[ "$RC" == "1" ]]
+}
+
+echo "========================================"
+echo "BEKOM - HEALTHCHECK"
+echo "========================================"
+
+echo
+echo "=== Kontenery ==="
+
+SERVICES=$(docker compose config --services)
+
+while IFS= read -r HOST; do
+
+    check "$HOST: kontener działa" \
+        container_running "$HOST"
+
+    check "$HOST: network_mode=none" \
+        network_none "$HOST"
+
+done <<< "$SERVICES"
+
+echo
+echo "=== Przełączniki ==="
+
+for BRIDGE in br-wan br-dmz br-core; do
+
+    check "$BRIDGE: istnieje i należy do BEKOM" \
+        bridge_exists "$BRIDGE"
+
+done
+
+check "br-wan: VLAN filtering wyłączony" \
+    bridge_filtering br-wan 0
+
+check "br-dmz: VLAN filtering włączony" \
+    bridge_filtering br-dmz 1
+
+check "br-core: VLAN filtering włączony" \
+    bridge_filtering br-core 1
+
+check "br-wan: 1 port" bridge_ports br-wan 1
+check "br-dmz: 4 porty" bridge_ports br-dmz 4
+check "br-core: 15 portów" bridge_ports br-core 15
+
+echo
+echo "=== Porty firewalli ==="
+
+check "FW-EDGE: access VLAN 10" \
+    access_vlan v-edge-dmz br-dmz 10
+
+check "FW-INTERNAL: access VLAN 10" \
+    access_vlan v-int-dmz br-dmz 10
+
+for VLAN in 20 30 40 50 60; do
+
+    check "FW-INTERNAL: trunk VLAN $VLAN" \
+        trunk_vlan v-int-core "$VLAN"
+
+done
+
+echo
+echo "=== Adresacja i VLAN hostów ==="
+
+while IFS=, read -r HOST ZONE VLAN IFACE IP PREFIX GATEWAY; do
+
+    GATEWAY="${GATEWAY%$'\r'}"
+
+    [[ "$HOST" == "hostname" || -z "$HOST" ]] && continue
+
+    case "$HOST" in
+
+        FW-EDGE|FW-INTERNAL)
+
+            case "$ZONE" in
+                VPN-*) continue ;;
+            esac
+
+            CONTAINER="${HOST,,}"
+
+            check "$HOST: $IFACE = $IP/$PREFIX" \
+                interface_address "$CONTAINER" "$IFACE" "$IP/$PREFIX"
+
+            if [[ -n "$GATEWAY" ]]; then
+                check "$HOST: brama $GATEWAY" \
+                    default_gateway "$CONTAINER" "$GATEWAY" "$IFACE"
+            fi
+
+            continue
+            ;;
+
+        FW-*)
+            continue
+            ;;
+
+    esac
+
+    case "$ZONE:$VLAN" in
+        YELLOW:10)
+            BRIDGE=br-dmz
+            ;;
+        BLUE:20|GREEN:30|RED:40|MGMT:50|SOC:60)
+            BRIDGE=br-core
+            ;;
+        *)
+            continue
+            ;;
+    esac
+
+    CONTAINER="${HOST,,}"
+    CONTAINER="${CONTAINER//-/}"
+
+    check "$HOST: adres $IP/$PREFIX" \
+        interface_address "$CONTAINER" "$IFACE" "$IP/$PREFIX"
+
+    check "$HOST: brama $GATEWAY" \
+        default_gateway "$CONTAINER" "$GATEWAY" "$IFACE"
+
+    check "$HOST: access VLAN $VLAN" \
+        access_vlan "v-$CONTAINER" "$BRIDGE" "$VLAN"
+
+    if [[ "$ZONE" == "YELLOW" ]]; then
+
+        check "$HOST: trasa do sieci wewnętrznych" \
+            yellow_route "$CONTAINER"
+
+    fi
+
+done < "$ROOT/docs/addressing.csv"
+
+echo
+echo "=== Polityka bezpieczeństwa ==="
+
+for FW in fw-edge fw-internal; do
+
+    check "$FW: IP forwarding" \
+        forwarding_enabled "$FW"
+
+    for CHAIN in input output forward; do
+
+        check "$FW: $CHAIN policy DROP" \
+            drop_policy "$FW" "$CHAIN"
+
+    done
+
+done
+
+echo
+echo "=== Testy komunikacji ==="
+
+check "PC-01 -> PC-02: ICMP ALLOW" \
+    ping_allowed pc01 10.10.30.11
+
+check "JUMP-01 -> FW-INTERNAL: ICMP ALLOW" \
+    ping_allowed jump01 10.10.50.1
+
+check "PC-01 -> DB-01: ICMP DROP" \
+    ping_blocked pc01 10.10.40.10
+
+check "PC-01 -> MGMT: ICMP DROP" \
+    ping_blocked pc01 10.10.50.20
+
+echo
+echo "========================================"
+echo "BEKOM HEALTHCHECK RESULTS"
+echo "PASSED: $PASSED"
+echo "FAILED: $FAILED"
+echo "TOTAL:  $((PASSED + FAILED))"
+echo "========================================"
+
+if (( FAILED > 0 )); then
+    exit 1
+fi
+
+echo "[OK] Infrastruktura lokalna jest gotowa."

@@ -1,0 +1,19 @@
+NAME          IMAGE                 COMMAND              SERVICE       CREATED              STATUS              PORTS
+admin01       bekom/base-host:1.0   "sleep 2147483647"   admin01       About a minute ago   Up About a minute
+app01         bekom/base-host:1.0   "sleep 2147483647"   app01         About a minute ago   Up About a minute
+db01          bekom/base-host:1.0   "sleep 2147483647"   db01          About a minute ago   Up About a minute
+dns01         bekom/base-host:1.0   "sleep 2147483647"   dns01         About a minute ago   Up About a minute
+dns02         bekom/base-host:1.0   "sleep 2147483647"   dns02         About a minute ago   Up About a minute
+fw-edge       bekom/firewall:1.0    "sleep infinity"     fw-edge       About a minute ago   Up About a minute
+fw-internal   bekom/firewall:1.0    "sleep infinity"     fw-internal   About a minute ago   Up About a minute
+hids01        bekom/base-host:1.0   "sleep 2147483647"   hids01        About a minute ago   Up About a minute
+jump01        bekom/base-host:1.0   "sleep 2147483647"   jump01        About a minute ago   Up About a minute
+nids01        bekom/base-host:1.0   "sleep 2147483647"   nids01        About a minute ago   Up About a minute
+pc01          bekom/base-host:1.0   "sleep 2147483647"   pc01          About a minute ago   Up About a minute
+pc02          bekom/base-host:1.0   "sleep 2147483647"   pc02          About a minute ago   Up About a minute
+proxy01       bekom/base-host:1.0   "sleep 2147483647"   proxy01       About a minute ago   Up About a minute
+scan01        bekom/base-host:1.0   "sleep 2147483647"   scan01        About a minute ago   Up About a minute
+shared01      bekom/base-host:1.0   "sleep 2147483647"   shared01      About a minute ago   Up About a minute
+siem01        bekom/base-host:1.0   "sleep 2147483647"   siem01        About a minute ago   Up About a minute
+vault01       bekom/base-host:1.0   "sleep 2147483647"   vault01       About a minute ago   Up About a minute
+web01         bekom/base-host:1.0   "sleep 2147483647"   web01         About a minute ago   Up About a minute

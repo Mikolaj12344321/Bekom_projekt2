@@ -1,0 +1,152 @@
+========================================
+BEKOM - STATUS
+========================================
+
+=== Kontenery ===
+NAME          IMAGE                 COMMAND              SERVICE       CREATED         STATUS         PORTS
+admin01       bekom/base-host:1.0   "sleep 2147483647"   admin01       3 minutes ago   Up 2 minutes
+app01         bekom/base-host:1.0   "sleep 2147483647"   app01         3 minutes ago   Up 2 minutes
+db01          bekom/base-host:1.0   "sleep 2147483647"   db01          3 minutes ago   Up 2 minutes
+dns01         bekom/base-host:1.0   "sleep 2147483647"   dns01         3 minutes ago   Up 2 minutes
+dns02         bekom/base-host:1.0   "sleep 2147483647"   dns02         3 minutes ago   Up 2 minutes
+fw-edge       bekom/firewall:1.0    "sleep infinity"     fw-edge       3 minutes ago   Up 2 minutes
+fw-internal   bekom/firewall:1.0    "sleep infinity"     fw-internal   3 minutes ago   Up 2 minutes
+hids01        bekom/base-host:1.0   "sleep 2147483647"   hids01        3 minutes ago   Up 2 minutes
+jump01        bekom/base-host:1.0   "sleep 2147483647"   jump01        3 minutes ago   Up 2 minutes
+nids01        bekom/base-host:1.0   "sleep 2147483647"   nids01        3 minutes ago   Up 2 minutes
+pc01          bekom/base-host:1.0   "sleep 2147483647"   pc01          3 minutes ago   Up 2 minutes
+pc02          bekom/base-host:1.0   "sleep 2147483647"   pc02          3 minutes ago   Up 2 minutes
+proxy01       bekom/base-host:1.0   "sleep 2147483647"   proxy01       3 minutes ago   Up 2 minutes
+scan01        bekom/base-host:1.0   "sleep 2147483647"   scan01        3 minutes ago   Up 2 minutes
+shared01      bekom/base-host:1.0   "sleep 2147483647"   shared01      3 minutes ago   Up 2 minutes
+siem01        bekom/base-host:1.0   "sleep 2147483647"   siem01        3 minutes ago   Up 2 minutes
+vault01       bekom/base-host:1.0   "sleep 2147483647"   vault01       3 minutes ago   Up 2 minutes
+web01         bekom/base-host:1.0   "sleep 2147483647"   web01         3 minutes ago   Up 2 minutes
+
+=== Przełączniki ===
+br-wan           UP             12:07:9b:4a:29:be <BROADCAST,MULTICAST,UP,LOWER_UP>
+Porty:
+v-edge-wan
+br-dmz           UP             9a:02:ef:49:99:81 <BROADCAST,MULTICAST,UP,LOWER_UP>
+Porty:
+v-dns01
+v-edge-dmz
+v-int-dmz
+v-proxy01
+br-core          UP             de:ed:04:83:9a:2d <BROADCAST,MULTICAST,UP,LOWER_UP>
+Porty:
+v-admin01
+v-app01
+v-db01
+v-dns02
+v-hids01
+v-int-core
+v-jump01
+v-nids01
+v-pc01
+v-pc02
+v-scan01
+v-shared01
+v-siem01
+v-vault01
+v-web01
+
+=== VLAN ===
+port              vlan-id
+docker0           1 PVID Egress Untagged
+v-edge-dmz        10 PVID Egress Untagged
+v-int-dmz         10 PVID Egress Untagged
+v-int-core        20
+                  30
+                  40
+                  50
+                  60
+v-dns01           10 PVID Egress Untagged
+v-proxy01         10 PVID Egress Untagged
+v-web01           20 PVID Egress Untagged
+v-shared01        20 PVID Egress Untagged
+v-dns02           20 PVID Egress Untagged
+v-pc01            30 PVID Egress Untagged
+v-pc02            30 PVID Egress Untagged
+v-app01           30 PVID Egress Untagged
+v-db01            40 PVID Egress Untagged
+v-vault01         40 PVID Egress Untagged
+v-jump01          50 PVID Egress Untagged
+v-admin01         50 PVID Egress Untagged
+v-siem01          60 PVID Egress Untagged
+v-hids01          60 PVID Egress Untagged
+v-nids01          60 PVID Egress Untagged
+v-scan01          60 PVID Egress Untagged
+
+=== fw-edge: interfejsy ===
+lo               UNKNOWN        127.0.0.1/8
+wan0@if240       UP             192.0.2.10/24
+dmz0@if242       UP             10.10.10.1/24
+
+=== fw-edge: routing ===
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1
+10.10.20.0/24 via 10.10.10.254 dev dmz0
+10.10.30.0/24 via 10.10.10.254 dev dmz0
+10.10.40.0/24 via 10.10.10.254 dev dmz0
+10.10.50.0/24 via 10.10.10.254 dev dmz0
+10.10.60.0/24 via 10.10.10.254 dev dmz0
+192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10
+
+=== fw-edge: IP forwarding ===
+net.ipv4.ip_forward = 1
+
+=== fw-edge: liczniki ALLOW ===
+table inet bekom_filter {
+	chain allow_log {
+		counter packets 0 bytes 0 log prefix "BEKOM FW-EDGE ALLOW " group 10
+		accept
+	}
+}
+
+=== fw-edge: liczniki DROP ===
+table inet bekom_filter {
+	chain drop_log {
+		counter packets 0 bytes 0
+		limit rate 20/second burst 40 packets log prefix "BEKOM FW-EDGE DROP " group 10
+		drop
+	}
+}
+
+=== fw-internal: interfejsy ===
+lo               UNKNOWN        127.0.0.1/8
+lan0.20@lan0     UP             10.10.20.1/24
+lan0.30@lan0     UP             10.10.30.1/24
+lan0.40@lan0     UP             10.10.40.1/24
+lan0.50@lan0     UP             10.10.50.1/24
+lan0.60@lan0     UP             10.10.60.1/24
+dmz0@if244       UP             10.10.10.254/24
+lan0@if246       UP
+
+=== fw-internal: routing ===
+default via 10.10.10.1 dev dmz0
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.254
+10.10.20.0/24 dev lan0.20 proto kernel scope link src 10.10.20.1
+10.10.30.0/24 dev lan0.30 proto kernel scope link src 10.10.30.1
+10.10.40.0/24 dev lan0.40 proto kernel scope link src 10.10.40.1
+10.10.50.0/24 dev lan0.50 proto kernel scope link src 10.10.50.1
+10.10.60.0/24 dev lan0.60 proto kernel scope link src 10.10.60.1
+
+=== fw-internal: IP forwarding ===
+net.ipv4.ip_forward = 1
+
+=== fw-internal: liczniki ALLOW ===
+table inet bekom_filter {
+	chain allow_log {
+		counter packets 1 bytes 84 log prefix "BEKOM FW-INTERNAL ALLOW " group 20
+		accept
+	}
+}
+
+=== fw-internal: liczniki DROP ===
+table inet bekom_filter {
+	chain drop_log {
+		counter packets 4 bytes 336
+		limit rate 20/second burst 40 packets log prefix "BEKOM FW-INTERNAL DROP " group 20
+		drop
+	}
+}

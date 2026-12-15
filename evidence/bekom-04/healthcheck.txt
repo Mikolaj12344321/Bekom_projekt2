@@ -1,0 +1,146 @@
+========================================
+BEKOM - HEALTHCHECK
+========================================
+
+=== Kontenery ===
+[PASS] pc01: kontener działa
+[PASS] pc01: network_mode=none
+[PASS] vault01: kontener działa
+[PASS] vault01: network_mode=none
+[PASS] admin01: kontener działa
+[PASS] admin01: network_mode=none
+[PASS] db01: kontener działa
+[PASS] db01: network_mode=none
+[PASS] fw-edge: kontener działa
+[PASS] fw-edge: network_mode=none
+[PASS] fw-internal: kontener działa
+[PASS] fw-internal: network_mode=none
+[PASS] hids01: kontener działa
+[PASS] hids01: network_mode=none
+[PASS] scan01: kontener działa
+[PASS] scan01: network_mode=none
+[PASS] web01: kontener działa
+[PASS] web01: network_mode=none
+[PASS] dns02: kontener działa
+[PASS] dns02: network_mode=none
+[PASS] nids01: kontener działa
+[PASS] nids01: network_mode=none
+[PASS] pc02: kontener działa
+[PASS] pc02: network_mode=none
+[PASS] proxy01: kontener działa
+[PASS] proxy01: network_mode=none
+[PASS] shared01: kontener działa
+[PASS] shared01: network_mode=none
+[PASS] app01: kontener działa
+[PASS] app01: network_mode=none
+[PASS] dns01: kontener działa
+[PASS] dns01: network_mode=none
+[PASS] jump01: kontener działa
+[PASS] jump01: network_mode=none
+[PASS] siem01: kontener działa
+[PASS] siem01: network_mode=none
+
+=== Przełączniki ===
+[PASS] br-wan: istnieje i należy do BEKOM
+[PASS] br-dmz: istnieje i należy do BEKOM
+[PASS] br-core: istnieje i należy do BEKOM
+[PASS] br-wan: VLAN filtering wyłączony
+[PASS] br-dmz: VLAN filtering włączony
+[PASS] br-core: VLAN filtering włączony
+[PASS] br-wan: 1 port
+[PASS] br-dmz: 4 porty
+[PASS] br-core: 15 portów
+
+=== Porty firewalli ===
+[PASS] FW-EDGE: access VLAN 10
+[PASS] FW-INTERNAL: access VLAN 10
+[PASS] FW-INTERNAL: trunk VLAN 20
+[PASS] FW-INTERNAL: trunk VLAN 30
+[PASS] FW-INTERNAL: trunk VLAN 40
+[PASS] FW-INTERNAL: trunk VLAN 50
+[PASS] FW-INTERNAL: trunk VLAN 60
+
+=== Adresacja i VLAN hostów ===
+[PASS] FW-EDGE: wan0 = 192.0.2.10/24
+[PASS] FW-EDGE: dmz0 = 10.10.10.1/24
+[PASS] FW-INTERNAL: dmz0 = 10.10.10.254/24
+[PASS] FW-INTERNAL: brama 10.10.10.1
+[PASS] FW-INTERNAL: lan0.20 = 10.10.20.1/24
+[PASS] FW-INTERNAL: lan0.30 = 10.10.30.1/24
+[PASS] FW-INTERNAL: lan0.40 = 10.10.40.1/24
+[PASS] FW-INTERNAL: lan0.50 = 10.10.50.1/24
+[PASS] FW-INTERNAL: lan0.60 = 10.10.60.1/24
+[PASS] DNS-01: adres 10.10.10.10/24
+[PASS] DNS-01: brama 10.10.10.1
+[PASS] DNS-01: access VLAN 10
+[PASS] DNS-01: trasa do sieci wewnętrznych
+[PASS] PROXY-01: adres 10.10.10.20/24
+[PASS] PROXY-01: brama 10.10.10.1
+[PASS] PROXY-01: access VLAN 10
+[PASS] PROXY-01: trasa do sieci wewnętrznych
+[PASS] WEB-01: adres 10.10.20.10/24
+[PASS] WEB-01: brama 10.10.20.1
+[PASS] WEB-01: access VLAN 20
+[PASS] SHARED-01: adres 10.10.20.20/24
+[PASS] SHARED-01: brama 10.10.20.1
+[PASS] SHARED-01: access VLAN 20
+[PASS] DNS-02: adres 10.10.20.53/24
+[PASS] DNS-02: brama 10.10.20.1
+[PASS] DNS-02: access VLAN 20
+[PASS] PC-01: adres 10.10.30.10/24
+[PASS] PC-01: brama 10.10.30.1
+[PASS] PC-01: access VLAN 30
+[PASS] PC-02: adres 10.10.30.11/24
+[PASS] PC-02: brama 10.10.30.1
+[PASS] PC-02: access VLAN 30
+[PASS] APP-01: adres 10.10.30.20/24
+[PASS] APP-01: brama 10.10.30.1
+[PASS] APP-01: access VLAN 30
+[PASS] DB-01: adres 10.10.40.10/24
+[PASS] DB-01: brama 10.10.40.1
+[PASS] DB-01: access VLAN 40
+[PASS] VAULT-01: adres 10.10.40.20/24
+[PASS] VAULT-01: brama 10.10.40.1
+[PASS] VAULT-01: access VLAN 40
+[PASS] JUMP-01: adres 10.10.50.10/24
+[PASS] JUMP-01: brama 10.10.50.1
+[PASS] JUMP-01: access VLAN 50
+[PASS] ADMIN-01: adres 10.10.50.20/24
+[PASS] ADMIN-01: brama 10.10.50.1
+[PASS] ADMIN-01: access VLAN 50
+[PASS] SIEM-01: adres 10.10.60.10/24
+[PASS] SIEM-01: brama 10.10.60.1
+[PASS] SIEM-01: access VLAN 60
+[PASS] HIDS-01: adres 10.10.60.20/24
+[PASS] HIDS-01: brama 10.10.60.1
+[PASS] HIDS-01: access VLAN 60
+[PASS] NIDS-01: adres 10.10.60.30/24
+[PASS] NIDS-01: brama 10.10.60.1
+[PASS] NIDS-01: access VLAN 60
+[PASS] SCAN-01: adres 10.10.60.40/24
+[PASS] SCAN-01: brama 10.10.60.1
+[PASS] SCAN-01: access VLAN 60
+
+=== Polityka bezpieczeństwa ===
+[PASS] fw-edge: IP forwarding
+[PASS] fw-edge: input policy DROP
+[PASS] fw-edge: output policy DROP
+[PASS] fw-edge: forward policy DROP
+[PASS] fw-internal: IP forwarding
+[PASS] fw-internal: input policy DROP
+[PASS] fw-internal: output policy DROP
+[PASS] fw-internal: forward policy DROP
+
+=== Testy komunikacji ===
+[PASS] PC-01 -> PC-02: ICMP ALLOW
+[PASS] JUMP-01 -> FW-INTERNAL: ICMP ALLOW
+[PASS] PC-01 -> DB-01: ICMP DROP
+[PASS] PC-01 -> MGMT: ICMP DROP
+
+========================================
+BEKOM HEALTHCHECK RESULTS
+PASSED: 123
+FAILED: 0
+TOTAL:  123
+========================================
+[OK] Infrastruktura lokalna jest gotowa.

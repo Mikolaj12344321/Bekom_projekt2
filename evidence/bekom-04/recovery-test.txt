@@ -1,0 +1,650 @@
+sudo ./scripts/up.sh
+========================================
+BEKOM - uruchamianie infrastruktury
+========================================
+=== ETAP 1: Preflight ===
+========================================
+BEKOM – weryfikacja środowiska
+========================================
+[OK] System operacyjny: Linux
+[OK] Architektura: x86_64
+
+=== Wymagane narzędzia ===
+[OK] docker
+[OK] ip
+[OK] bridge
+[OK] nsenter
+[OK] nft
+[OK] sysctl
+[OK] python3
+[OK] tcpdump
+[OK] make
+[OK] git
+[OK] modprobe
+
+=== Docker ===
+[OK] Docker Engine dostępny
+[OK] Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+
+=== Moduły jądra ===
+[OK] bridge
+[OK] 8021q
+[OK] veth
+[OK] nf_tables
+[OK] nf_conntrack
+[OK] nf_nat
+[OK] nfnetlink_log
+[OK] wireguard
+
+=== Zasoby sprzętowe ===
+RAM:       15864 MB
+CPU:       8 logicznych procesorów
+Wolny dysk: 130632 MB
+
+=== Interfejsy infrastruktury ===
+[OK] Nazwa br-wan jest dostępna
+[OK] Nazwa br-dmz jest dostępna
+[OK] Nazwa br-core jest dostępna
+
+========================================
+[OK] Środowisko spełnia podstawowe wymagania.
+=== ETAP 2: Sprawdzenie konfliktów ===
+[OK] Brak konfliktów.
+=== ETAP 3: Infrastruktura L2 ===
+=== BEKOM: konfiguracja przełączników ===
+[OK] Utworzono br-wan.
+[OK] Utworzono br-dmz.
+[OK] Utworzono br-core.
+
+=== Stan przełączników ===
+docker0          DOWN           c2:6a:f4:c8:67:9b <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-wan           DOWN           12:07:9b:4a:29:be <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-dmz           DOWN           9a:02:ef:49:99:81 <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-core          DOWN           de:ed:04:83:9a:2d <NO-CARRIER,BROADCAST,MULTICAST,UP>
+
+[OK] Konfiguracja zakończona.
+=== ETAP 4: Uruchamianie kontenerów ===
+ Container vault01  Creating
+ Container dns02  Creating
+ Container shared01  Creating
+ Container jump01  Creating
+ Container pc02  Creating
+ Container fw-internal  Creating
+ Container nids01  Creating
+ Container admin01  Creating
+ Container proxy01  Creating
+ Container dns01  Creating
+ Container pc01  Creating
+ Container fw-edge  Creating
+ Container scan01  Creating
+ Container hids01  Creating
+ Container app01  Creating
+ Container siem01  Creating
+ Container db01  Creating
+ Container web01  Creating
+ Container proxy01  Created
+ Container siem01  Created
+ Container pc02  Created
+ Container pc01  Created
+ Container fw-internal  Created
+ Container nids01  Created
+ Container app01  Created
+ Container vault01  Created
+ Container dns02  Created
+ Container scan01  Created
+ Container web01  Created
+ Container hids01  Created
+ Container db01  Created
+ Container dns01  Created
+ Container shared01  Created
+ Container fw-edge  Created
+ Container jump01  Created
+ Container admin01  Created
+ Container hids01  Starting
+ Container db01  Starting
+ Container vault01  Starting
+ Container siem01  Starting
+ Container shared01  Starting
+ Container dns01  Starting
+ Container app01  Starting
+ Container dns02  Starting
+ Container fw-internal  Starting
+ Container scan01  Starting
+ Container admin01  Starting
+ Container jump01  Starting
+ Container proxy01  Starting
+ Container fw-edge  Starting
+ Container nids01  Starting
+ Container web01  Starting
+ Container pc02  Starting
+ Container pc01  Starting
+ Container db01  Started
+ Container admin01  Started
+ Container siem01  Started
+ Container shared01  Started
+ Container scan01  Started
+ Container vault01  Started
+ Container pc02  Started
+ Container proxy01  Started
+ Container jump01  Started
+ Container dns02  Started
+ Container hids01  Started
+ Container pc01  Started
+ Container nids01  Started
+ Container fw-edge  Started
+ Container app01  Started
+ Container web01  Started
+ Container dns01  Started
+ Container fw-internal  Started
+=== ETAP 5: Konfiguracja firewalli ===
+=== Konfiguracja firewalli ===
+=== Podłączanie FW-EDGE ===
+=== Podłączanie fw-edge ===
+Bridge: br-wan
+VLAN: 0
+Adres: 192.0.2.10/24
+PID: 115745
+[OK] Podłączono fw-edge do br-wan.
+=== Podłączanie fw-edge ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.1/24
+PID: 115745
+[OK] Podłączono fw-edge do br-dmz.
+=== Podłączanie FW-INTERNAL ===
+=== Podłączanie fw-internal ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.254/24
+PID: 115818
+[OK] Podłączono fw-internal do br-dmz.
+=== Konfiguracja trunk ===
+Kontener: fw-internal
+Bridge: br-core
+Port: v-int-core
+Interfejs: lan0
+VLAN-y: 20 30 40 50 60
+[OK] VLAN 20 dodany do trunku.
+[OK] VLAN 30 dodany do trunku.
+[OK] VLAN 40 dodany do trunku.
+[OK] VLAN 50 dodany do trunku.
+[OK] VLAN 60 dodany do trunku.
+[OK] Trunk skonfigurowany.
+=== Konfiguracja adresacji i routingu ===
+=== Konfiguracja FW-EDGE ===
+[OK] Trasa do 10.10.20.0/24
+[OK] Trasa do 10.10.30.0/24
+[OK] Trasa do 10.10.40.0/24
+[OK] Trasa do 10.10.50.0/24
+[OK] Trasa do 10.10.60.0/24
+
+=== Interfejsy ===
+lo               UNKNOWN        127.0.0.1/8
+wan0@if369       UP             192.0.2.10/24
+dmz0@if371       UP             10.10.10.1/24
+
+=== Tablica routingu ===
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1
+10.10.20.0/24 via 10.10.10.254 dev dmz0
+10.10.30.0/24 via 10.10.10.254 dev dmz0
+10.10.40.0/24 via 10.10.10.254 dev dmz0
+10.10.50.0/24 via 10.10.10.254 dev dmz0
+10.10.60.0/24 via 10.10.10.254 dev dmz0
+192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10
+[OK] FW-EDGE skonfigurowany.
+=== Konfiguracja FW-INTERNAL ===
+[OK] lan0.20: 10.10.20.1/24
+[OK] lan0.30: 10.10.30.1/24
+[OK] lan0.40: 10.10.40.1/24
+[OK] lan0.50: 10.10.50.1/24
+[OK] lan0.60: 10.10.60.1/24
+
+=== Interfejsy ===
+lo               UNKNOWN        127.0.0.1/8
+lan0.20@lan0     UP             10.10.20.1/24
+lan0.30@lan0     UP             10.10.30.1/24
+lan0.40@lan0     UP             10.10.40.1/24
+lan0.50@lan0     UP             10.10.50.1/24
+lan0.60@lan0     UP             10.10.60.1/24
+dmz0@if373       UP             10.10.10.254/24
+lan0@if375       UP
+
+=== Tablica routingu ===
+default via 10.10.10.1 dev dmz0
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.254
+10.10.20.0/24 dev lan0.20 proto kernel scope link src 10.10.20.1
+10.10.30.0/24 dev lan0.30 proto kernel scope link src 10.10.30.1
+10.10.40.0/24 dev lan0.40 proto kernel scope link src 10.10.40.1
+10.10.50.0/24 dev lan0.50 proto kernel scope link src 10.10.50.1
+10.10.60.0/24 dev lan0.60 proto kernel scope link src 10.10.60.1
+[OK] FW-INTERNAL skonfigurowany.
+[OK] Firewalle skonfigurowane.
+[OK] IP forwarding pozostaje wyłączony.
+=== ETAP 6: Polityka bezpieczeństwa ===
+=== BEKOM: weryfikacja konfiguracji nftables ===
+[OK] Poprawna konfiguracja: fw-edge
+[OK] Poprawna konfiguracja: fw-internal
+=== Ładowanie polityki bezpieczeństwa ===
+[OK] Załadowano reguły: fw-edge
+[OK] Załadowano reguły: fw-internal
+[OK] Polityka bezpieczeństwa została zastosowana.
+=== ETAP 7: Konfiguracja hostów ===
+========================================
+BEKOM - konfiguracja hostów lokalnych
+========================================
+
+=== DNS-01 ===
+Kontener: dns01
+Strefa:   YELLOW
+Bridge:   br-dmz
+VLAN:     10
+Adres:    10.10.10.10/24
+Brama:    10.10.10.1
+=== Podłączanie dns01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.10/24
+PID: 115781
+[OK] Podłączono dns01 do br-dmz.
+[OK] Dodano trasę do sieci wewnętrznych.
+
+=== PROXY-01 ===
+Kontener: proxy01
+Strefa:   YELLOW
+Bridge:   br-dmz
+VLAN:     10
+Adres:    10.10.10.20/24
+Brama:    10.10.10.1
+=== Podłączanie proxy01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.20/24
+PID: 115565
+[OK] Podłączono proxy01 do br-dmz.
+[OK] Dodano trasę do sieci wewnętrznych.
+
+=== WEB-01 ===
+Kontener: web01
+Strefa:   BLUE
+Bridge:   br-core
+VLAN:     20
+Adres:    10.10.20.10/24
+Brama:    10.10.20.1
+=== Podłączanie web01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.10/24
+PID: 115670
+[OK] Podłączono web01 do br-core.
+
+=== SHARED-01 ===
+Kontener: shared01
+Strefa:   BLUE
+Bridge:   br-core
+VLAN:     20
+Adres:    10.10.20.20/24
+Brama:    10.10.20.1
+=== Podłączanie shared01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.20/24
+PID: 115295
+[OK] Podłączono shared01 do br-core.
+
+=== DNS-02 ===
+Kontener: dns02
+Strefa:   BLUE
+Bridge:   br-core
+VLAN:     20
+Adres:    10.10.20.53/24
+Brama:    10.10.20.1
+=== Podłączanie dns02 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.53/24
+PID: 115530
+[OK] Podłączono dns02 do br-core.
+
+=== PC-01 ===
+Kontener: pc01
+Strefa:   GREEN
+Bridge:   br-core
+VLAN:     30
+Adres:    10.10.30.10/24
+Brama:    10.10.30.1
+=== Podłączanie pc01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.10/24
+PID: 115634
+[OK] Podłączono pc01 do br-core.
+
+=== PC-02 ===
+Kontener: pc02
+Strefa:   GREEN
+Bridge:   br-core
+VLAN:     30
+Adres:    10.10.30.11/24
+Brama:    10.10.30.1
+=== Podłączanie pc02 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.11/24
+PID: 115413
+[OK] Podłączono pc02 do br-core.
+
+=== APP-01 ===
+Kontener: app01
+Strefa:   GREEN
+Bridge:   br-core
+VLAN:     30
+Adres:    10.10.30.20/24
+Brama:    10.10.30.1
+=== Podłączanie app01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.20/24
+PID: 115604
+[OK] Podłączono app01 do br-core.
+
+=== DB-01 ===
+Kontener: db01
+Strefa:   RED
+Bridge:   br-core
+VLAN:     40
+Adres:    10.10.40.10/24
+Brama:    10.10.40.1
+=== Podłączanie db01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.10/24
+PID: 115174
+[OK] Podłączono db01 do br-core.
+
+=== VAULT-01 ===
+Kontener: vault01
+Strefa:   RED
+Bridge:   br-core
+VLAN:     40
+Adres:    10.10.40.20/24
+Brama:    10.10.40.1
+=== Podłączanie vault01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.20/24
+PID: 115377
+[OK] Podłączono vault01 do br-core.
+
+=== JUMP-01 ===
+Kontener: jump01
+Strefa:   MGMT
+Bridge:   br-core
+VLAN:     50
+Adres:    10.10.50.10/24
+Brama:    10.10.50.1
+=== Podłączanie jump01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.10/24
+PID: 115480
+[OK] Podłączono jump01 do br-core.
+
+=== ADMIN-01 ===
+Kontener: admin01
+Strefa:   MGMT
+Bridge:   br-core
+VLAN:     50
+Adres:    10.10.50.20/24
+Brama:    10.10.50.1
+=== Podłączanie admin01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.20/24
+PID: 115210
+[OK] Podłączono admin01 do br-core.
+
+=== SIEM-01 ===
+Kontener: siem01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.10/24
+Brama:    10.10.60.1
+=== Podłączanie siem01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.10/24
+PID: 115245
+[OK] Podłączono siem01 do br-core.
+
+=== HIDS-01 ===
+Kontener: hids01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.20/24
+Brama:    10.10.60.1
+=== Podłączanie hids01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.20/24
+PID: 115488
+[OK] Podłączono hids01 do br-core.
+
+=== NIDS-01 ===
+Kontener: nids01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.30/24
+Brama:    10.10.60.1
+=== Podłączanie nids01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.30/24
+PID: 115707
+[OK] Podłączono nids01 do br-core.
+
+=== SCAN-01 ===
+Kontener: scan01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.40/24
+Brama:    10.10.60.1
+=== Podłączanie scan01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.40/24
+PID: 115342
+[OK] Podłączono scan01 do br-core.
+[SKIP] BRANCH-01 / BRANCH
+[SKIP] CLOUD-01 / CLOUD
+[SKIP] REMOTE-01 / WAN
+[SKIP] REMOTE-01 / REMOTE
+
+========================================
+Skonfigurowane hosty: 16
+[OK] Konfiguracja hostów zakończona.
+=== ETAP 8: Włączanie routingu ===
+=== Weryfikacja polityki bezpieczeństwa ===
+[OK] fw-edge posiada wymaganą politykę DROP.
+[OK] fw-internal posiada wymaganą politykę DROP.
+=== Włączanie IP forwarding ===
+[OK] fw-edge: IP forwarding = 1
+[OK] fw-internal: IP forwarding = 1
+=== ETAP 9: Integracja modułów ===
+=== Hooki: post-network ===
+[OK] Brak dodatkowych modułów.
+=== ETAP 10: Healthcheck ===
+========================================
+BEKOM - HEALTHCHECK
+========================================
+
+=== Kontenery ===
+[PASS] admin01: kontener działa
+[PASS] admin01: network_mode=none
+[PASS] dns01: kontener działa
+[PASS] dns01: network_mode=none
+[PASS] dns02: kontener działa
+[PASS] dns02: network_mode=none
+[PASS] fw-edge: kontener działa
+[PASS] fw-edge: network_mode=none
+[PASS] fw-internal: kontener działa
+[PASS] fw-internal: network_mode=none
+[PASS] hids01: kontener działa
+[PASS] hids01: network_mode=none
+[PASS] nids01: kontener działa
+[PASS] nids01: network_mode=none
+[PASS] pc02: kontener działa
+[PASS] pc02: network_mode=none
+[PASS] app01: kontener działa
+[PASS] app01: network_mode=none
+[PASS] scan01: kontener działa
+[PASS] scan01: network_mode=none
+[PASS] shared01: kontener działa
+[PASS] shared01: network_mode=none
+[PASS] web01: kontener działa
+[PASS] web01: network_mode=none
+[PASS] pc01: kontener działa
+[PASS] pc01: network_mode=none
+[PASS] siem01: kontener działa
+[PASS] siem01: network_mode=none
+[PASS] vault01: kontener działa
+[PASS] vault01: network_mode=none
+[PASS] db01: kontener działa
+[PASS] db01: network_mode=none
+[PASS] jump01: kontener działa
+[PASS] jump01: network_mode=none
+[PASS] proxy01: kontener działa
+[PASS] proxy01: network_mode=none
+
+=== Przełączniki ===
+[PASS] br-wan: istnieje i należy do BEKOM
+[PASS] br-dmz: istnieje i należy do BEKOM
+[PASS] br-core: istnieje i należy do BEKOM
+[PASS] br-wan: VLAN filtering wyłączony
+[PASS] br-dmz: VLAN filtering włączony
+[PASS] br-core: VLAN filtering włączony
+[PASS] br-wan: 1 port
+[PASS] br-dmz: 4 porty
+[PASS] br-core: 15 portów
+
+=== Porty firewalli ===
+[PASS] FW-EDGE: access VLAN 10
+[PASS] FW-INTERNAL: access VLAN 10
+[PASS] FW-INTERNAL: trunk VLAN 20
+[PASS] FW-INTERNAL: trunk VLAN 30
+[PASS] FW-INTERNAL: trunk VLAN 40
+[PASS] FW-INTERNAL: trunk VLAN 50
+[PASS] FW-INTERNAL: trunk VLAN 60
+
+=== Adresacja i VLAN hostów ===
+[PASS] FW-EDGE: wan0 = 192.0.2.10/24
+[PASS] FW-EDGE: dmz0 = 10.10.10.1/24
+[PASS] FW-INTERNAL: dmz0 = 10.10.10.254/24
+[PASS] FW-INTERNAL: brama 10.10.10.1
+[PASS] FW-INTERNAL: lan0.20 = 10.10.20.1/24
+[PASS] FW-INTERNAL: lan0.30 = 10.10.30.1/24
+[PASS] FW-INTERNAL: lan0.40 = 10.10.40.1/24
+[PASS] FW-INTERNAL: lan0.50 = 10.10.50.1/24
+[PASS] FW-INTERNAL: lan0.60 = 10.10.60.1/24
+[PASS] DNS-01: adres 10.10.10.10/24
+[PASS] DNS-01: brama 10.10.10.1
+[PASS] DNS-01: access VLAN 10
+[PASS] DNS-01: trasa do sieci wewnętrznych
+[PASS] PROXY-01: adres 10.10.10.20/24
+[PASS] PROXY-01: brama 10.10.10.1
+[PASS] PROXY-01: access VLAN 10
+[PASS] PROXY-01: trasa do sieci wewnętrznych
+[PASS] WEB-01: adres 10.10.20.10/24
+[PASS] WEB-01: brama 10.10.20.1
+[PASS] WEB-01: access VLAN 20
+[PASS] SHARED-01: adres 10.10.20.20/24
+[PASS] SHARED-01: brama 10.10.20.1
+[PASS] SHARED-01: access VLAN 20
+[PASS] DNS-02: adres 10.10.20.53/24
+[PASS] DNS-02: brama 10.10.20.1
+[PASS] DNS-02: access VLAN 20
+[PASS] PC-01: adres 10.10.30.10/24
+[PASS] PC-01: brama 10.10.30.1
+[PASS] PC-01: access VLAN 30
+[PASS] PC-02: adres 10.10.30.11/24
+[PASS] PC-02: brama 10.10.30.1
+[PASS] PC-02: access VLAN 30
+[PASS] APP-01: adres 10.10.30.20/24
+[PASS] APP-01: brama 10.10.30.1
+[PASS] APP-01: access VLAN 30
+[PASS] DB-01: adres 10.10.40.10/24
+[PASS] DB-01: brama 10.10.40.1
+[PASS] DB-01: access VLAN 40
+[PASS] VAULT-01: adres 10.10.40.20/24
+[PASS] VAULT-01: brama 10.10.40.1
+[PASS] VAULT-01: access VLAN 40
+[PASS] JUMP-01: adres 10.10.50.10/24
+[PASS] JUMP-01: brama 10.10.50.1
+[PASS] JUMP-01: access VLAN 50
+[PASS] ADMIN-01: adres 10.10.50.20/24
+[PASS] ADMIN-01: brama 10.10.50.1
+[PASS] ADMIN-01: access VLAN 50
+[PASS] SIEM-01: adres 10.10.60.10/24
+[PASS] SIEM-01: brama 10.10.60.1
+[PASS] SIEM-01: access VLAN 60
+[PASS] HIDS-01: adres 10.10.60.20/24
+[PASS] HIDS-01: brama 10.10.60.1
+[PASS] HIDS-01: access VLAN 60
+[PASS] NIDS-01: adres 10.10.60.30/24
+[PASS] NIDS-01: brama 10.10.60.1
+[PASS] NIDS-01: access VLAN 60
+[PASS] SCAN-01: adres 10.10.60.40/24
+[PASS] SCAN-01: brama 10.10.60.1
+[PASS] SCAN-01: access VLAN 60
+
+=== Polityka bezpieczeństwa ===
+[PASS] fw-edge: IP forwarding
+[PASS] fw-edge: input policy DROP
+[PASS] fw-edge: output policy DROP
+[PASS] fw-edge: forward policy DROP
+[PASS] fw-internal: IP forwarding
+[PASS] fw-internal: input policy DROP
+[PASS] fw-internal: output policy DROP
+[PASS] fw-internal: forward policy DROP
+
+=== Testy komunikacji ===
+[PASS] PC-01 -> PC-02: ICMP ALLOW
+[PASS] JUMP-01 -> FW-INTERNAL: ICMP ALLOW
+[PASS] PC-01 -> DB-01: ICMP DROP
+[PASS] PC-01 -> MGMT: ICMP DROP
+
+========================================
+BEKOM HEALTHCHECK RESULTS
+PASSED: 123
+FAILED: 0
+TOTAL:  123
+========================================
+[OK] Infrastruktura lokalna jest gotowa.
+=== ETAP 11: Stan kontenerów ===
+NAME          IMAGE                 COMMAND              SERVICE       CREATED              STATUS          PORTS
+admin01       bekom/base-host:1.0   "sleep 2147483647"   admin01       About a minute ago   Up 24 seconds
+app01         bekom/base-host:1.0   "sleep 2147483647"   app01         About a minute ago   Up 16 seconds
+db01          bekom/base-host:1.0   "sleep 2147483647"   db01          About a minute ago   Up 27 seconds
+dns01         bekom/base-host:1.0   "sleep 2147483647"   dns01         About a minute ago   Up 16 seconds
+dns02         bekom/base-host:1.0   "sleep 2147483647"   dns02         About a minute ago   Up 17 seconds
+fw-edge       bekom/firewall:1.0    "sleep infinity"     fw-edge       About a minute ago   Up 16 seconds
+fw-internal   bekom/firewall:1.0    "sleep infinity"     fw-internal   About a minute ago   Up 16 seconds
+hids01        bekom/base-host:1.0   "sleep 2147483647"   hids01        About a minute ago   Up 17 seconds
+jump01        bekom/base-host:1.0   "sleep 2147483647"   jump01        About a minute ago   Up 18 seconds
+nids01        bekom/base-host:1.0   "sleep 2147483647"   nids01        About a minute ago   Up 16 seconds
+pc01          bekom/base-host:1.0   "sleep 2147483647"   pc01          About a minute ago   Up 16 seconds
+pc02          bekom/base-host:1.0   "sleep 2147483647"   pc02          About a minute ago   Up 18 seconds
+proxy01       bekom/base-host:1.0   "sleep 2147483647"   proxy01       About a minute ago   Up 16 seconds
+scan01        bekom/base-host:1.0   "sleep 2147483647"   scan01        About a minute ago   Up 18 seconds
+shared01      bekom/base-host:1.0   "sleep 2147483647"   shared01      About a minute ago   Up 20 seconds
+siem01        bekom/base-host:1.0   "sleep 2147483647"   siem01        About a minute ago   Up 21 seconds
+vault01       bekom/base-host:1.0   "sleep 2147483647"   vault01       About a minute ago   Up 18 seconds
+web01         bekom/base-host:1.0   "sleep 2147483647"   web01         About a minute ago   Up 16 seconds
+
+========================================
+[OK] Infrastruktura BEKOM uruchomiona.
+Czas uruchamiania: 72 s
+========================================

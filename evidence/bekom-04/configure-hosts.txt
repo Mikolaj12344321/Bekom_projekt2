@@ -1,0 +1,237 @@
+========================================
+BEKOM - konfiguracja hostów lokalnych
+========================================
+
+=== DNS-01 ===
+Kontener: dns01
+Strefa:   YELLOW
+Bridge:   br-dmz
+VLAN:     10
+Adres:    10.10.10.10/24
+Brama:    10.10.10.1
+=== Podłączanie dns01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.10/24
+PID: 75346
+[OK] Podłączono dns01 do br-dmz.
+[OK] Dodano trasę do sieci wewnętrznych.
+
+=== PROXY-01 ===
+Kontener: proxy01
+Strefa:   YELLOW
+Bridge:   br-dmz
+VLAN:     10
+Adres:    10.10.10.20/24
+Brama:    10.10.10.1
+=== Podłączanie proxy01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.20/24
+PID: 75800
+[OK] Podłączono proxy01 do br-dmz.
+[OK] Dodano trasę do sieci wewnętrznych.
+
+=== WEB-01 ===
+Kontener: web01
+Strefa:   BLUE
+Bridge:   br-core
+VLAN:     20
+Adres:    10.10.20.10/24
+Brama:    10.10.20.1
+=== Podłączanie web01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.10/24
+PID: 75846
+[OK] Podłączono web01 do br-core.
+
+=== SHARED-01 ===
+Kontener: shared01
+Strefa:   BLUE
+Bridge:   br-core
+VLAN:     20
+Adres:    10.10.20.20/24
+Brama:    10.10.20.1
+=== Podłączanie shared01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.20/24
+PID: 75827
+[OK] Podłączono shared01 do br-core.
+
+=== DNS-02 ===
+Kontener: dns02
+Strefa:   BLUE
+Bridge:   br-core
+VLAN:     20
+Adres:    10.10.20.53/24
+Brama:    10.10.20.1
+=== Podłączanie dns02 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.53/24
+PID: 75453
+[OK] Podłączono dns02 do br-core.
+
+=== PC-01 ===
+Kontener: pc01
+Strefa:   GREEN
+Bridge:   br-core
+VLAN:     30
+Adres:    10.10.30.10/24
+Brama:    10.10.30.1
+=== Podłączanie pc01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.10/24
+PID: 75896
+[OK] Podłączono pc01 do br-core.
+
+=== PC-02 ===
+Kontener: pc02
+Strefa:   GREEN
+Bridge:   br-core
+VLAN:     30
+Adres:    10.10.30.11/24
+Brama:    10.10.30.1
+=== Podłączanie pc02 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.11/24
+PID: 75547
+[OK] Podłączono pc02 do br-core.
+
+=== APP-01 ===
+Kontener: app01
+Strefa:   GREEN
+Bridge:   br-core
+VLAN:     30
+Adres:    10.10.30.20/24
+Brama:    10.10.30.1
+=== Podłączanie app01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.20/24
+PID: 75382
+[OK] Podłączono app01 do br-core.
+
+=== DB-01 ===
+Kontener: db01
+Strefa:   RED
+Bridge:   br-core
+VLAN:     40
+Adres:    10.10.40.10/24
+Brama:    10.10.40.1
+=== Podłączanie db01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.10/24
+PID: 75965
+[OK] Podłączono db01 do br-core.
+
+=== VAULT-01 ===
+Kontener: vault01
+Strefa:   RED
+Bridge:   br-core
+VLAN:     40
+Adres:    10.10.40.20/24
+Brama:    10.10.40.1
+=== Podłączanie vault01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.20/24
+PID: 75416
+[OK] Podłączono vault01 do br-core.
+
+=== JUMP-01 ===
+Kontener: jump01
+Strefa:   MGMT
+Bridge:   br-core
+VLAN:     50
+Adres:    10.10.50.10/24
+Brama:    10.10.50.1
+=== Podłączanie jump01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.10/24
+PID: 75500
+[OK] Podłączono jump01 do br-core.
+
+=== ADMIN-01 ===
+Kontener: admin01
+Strefa:   MGMT
+Bridge:   br-core
+VLAN:     50
+Adres:    10.10.50.20/24
+Brama:    10.10.50.1
+=== Podłączanie admin01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.20/24
+PID: 75929
+[OK] Podłączono admin01 do br-core.
+
+=== SIEM-01 ===
+Kontener: siem01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.10/24
+Brama:    10.10.60.1
+=== Podłączanie siem01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.10/24
+PID: 75708
+[OK] Podłączono siem01 do br-core.
+
+=== HIDS-01 ===
+Kontener: hids01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.20/24
+Brama:    10.10.60.1
+=== Podłączanie hids01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.20/24
+PID: 76000
+[OK] Podłączono hids01 do br-core.
+
+=== NIDS-01 ===
+Kontener: nids01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.30/24
+Brama:    10.10.60.1
+=== Podłączanie nids01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.30/24
+PID: 75588
+[OK] Podłączono nids01 do br-core.
+
+=== SCAN-01 ===
+Kontener: scan01
+Strefa:   SOC
+Bridge:   br-core
+VLAN:     60
+Adres:    10.10.60.40/24
+Brama:    10.10.60.1
+=== Podłączanie scan01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.40/24
+PID: 75623
+[OK] Podłączono scan01 do br-core.
+[SKIP] BRANCH-01 / BRANCH
+[SKIP] CLOUD-01 / CLOUD
+[SKIP] REMOTE-01 / WAN
+[SKIP] REMOTE-01 / REMOTE
+
+========================================
+Skonfigurowane hosty: 16
+[OK] Konfiguracja hostów zakończona.

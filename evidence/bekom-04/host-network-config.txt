@@ -1,0 +1,127 @@
+========== shared01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if211       UP             10.10.20.20/24
+default via 10.10.20.1 dev eth0
+10.10.20.0/24 dev eth0 proto kernel scope link src 10.10.20.20
+
+========== scan01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if235       UP             10.10.60.40/24
+default via 10.10.60.1 dev eth0
+10.10.60.0/24 dev eth0 proto kernel scope link src 10.10.60.40
+
+========== app01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if219       UP             10.10.30.20/24
+default via 10.10.30.1 dev eth0
+10.10.30.0/24 dev eth0 proto kernel scope link src 10.10.30.20
+
+========== dns01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if205       UP             10.10.10.10/24
+default via 10.10.10.1 dev eth0
+10.10.0.0/16 via 10.10.10.254 dev eth0
+10.10.10.0/24 dev eth0 proto kernel scope link src 10.10.10.10
+
+========== fw-internal ==========
+lo               UNKNOWN        127.0.0.1/8
+lan0.20@lan0     UP             10.10.20.1/24
+lan0.30@lan0     UP             10.10.30.1/24
+lan0.40@lan0     UP             10.10.40.1/24
+lan0.50@lan0     UP             10.10.50.1/24
+lan0.60@lan0     UP             10.10.60.1/24
+dmz0@if201       UP             10.10.10.254/24
+lan0@if203       UP
+default via 10.10.10.1 dev dmz0
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.254
+10.10.20.0/24 dev lan0.20 proto kernel scope link src 10.10.20.1
+10.10.30.0/24 dev lan0.30 proto kernel scope link src 10.10.30.1
+10.10.40.0/24 dev lan0.40 proto kernel scope link src 10.10.40.1
+10.10.50.0/24 dev lan0.50 proto kernel scope link src 10.10.50.1
+10.10.60.0/24 dev lan0.60 proto kernel scope link src 10.10.60.1
+
+========== hids01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if231       UP             10.10.60.20/24
+default via 10.10.60.1 dev eth0
+10.10.60.0/24 dev eth0 proto kernel scope link src 10.10.60.20
+
+========== nids01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if233       UP             10.10.60.30/24
+default via 10.10.60.1 dev eth0
+10.10.60.0/24 dev eth0 proto kernel scope link src 10.10.60.30
+
+========== dns02 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if213       UP             10.10.20.53/24
+default via 10.10.20.1 dev eth0
+10.10.20.0/24 dev eth0 proto kernel scope link src 10.10.20.53
+
+========== jump01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if225       UP             10.10.50.10/24
+default via 10.10.50.1 dev eth0
+10.10.50.0/24 dev eth0 proto kernel scope link src 10.10.50.10
+
+========== siem01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if229       UP             10.10.60.10/24
+default via 10.10.60.1 dev eth0
+10.10.60.0/24 dev eth0 proto kernel scope link src 10.10.60.10
+
+========== admin01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if227       UP             10.10.50.20/24
+default via 10.10.50.1 dev eth0
+10.10.50.0/24 dev eth0 proto kernel scope link src 10.10.50.20
+
+========== db01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if221       UP             10.10.40.10/24
+default via 10.10.40.1 dev eth0
+10.10.40.0/24 dev eth0 proto kernel scope link src 10.10.40.10
+
+========== proxy01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if207       UP             10.10.10.20/24
+default via 10.10.10.1 dev eth0
+10.10.0.0/16 via 10.10.10.254 dev eth0
+10.10.10.0/24 dev eth0 proto kernel scope link src 10.10.10.20
+
+========== vault01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if223       UP             10.10.40.20/24
+default via 10.10.40.1 dev eth0
+10.10.40.0/24 dev eth0 proto kernel scope link src 10.10.40.20
+
+========== web01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if209       UP             10.10.20.10/24
+default via 10.10.20.1 dev eth0
+10.10.20.0/24 dev eth0 proto kernel scope link src 10.10.20.10
+
+========== fw-edge ==========
+lo               UNKNOWN        127.0.0.1/8
+wan0@if197       UP             192.0.2.10/24
+dmz0@if199       UP             10.10.10.1/24
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1
+10.10.20.0/24 via 10.10.10.254 dev dmz0
+10.10.30.0/24 via 10.10.10.254 dev dmz0
+10.10.40.0/24 via 10.10.10.254 dev dmz0
+10.10.50.0/24 via 10.10.10.254 dev dmz0
+10.10.60.0/24 via 10.10.10.254 dev dmz0
+192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10
+
+========== pc01 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if215       UP             10.10.30.10/24
+default via 10.10.30.1 dev eth0
+10.10.30.0/24 dev eth0 proto kernel scope link src 10.10.30.10
+
+========== pc02 ==========
+lo               UNKNOWN        127.0.0.1/8
+eth0@if217       UP             10.10.30.11/24
+default via 10.10.30.1 dev eth0
+10.10.30.0/24 dev eth0 proto kernel scope link src 10.10.30.11
+
