@@ -1,0 +1,35 @@
+name: bekom-firewalls
+
+x-firewall: &firewall
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+  image: bekom/firewall:1.0
+
+  network_mode: none
+
+  cap_add:
+    - NET_ADMIN
+
+  sysctls:
+    net.ipv4.ip_forward: "1"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+  command: ["sleep", "infinity"]
+
+services:
+  fw-edge:
+    <<: *firewall
+    container_name: fw-edge
+    hostname: fw-edge
+
+  fw-internal:
+    <<: *firewall
+    container_name: fw-internal
+    hostname: fw-internal
