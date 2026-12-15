@@ -109,7 +109,8 @@ arp_matches() {
 }
 
 forwarding() {
-    [[ "$(docker exec "$1" sysctl -n net.ipv4.ip_forward)" == "$2" ]]
+    # Odczyt z /proc: działa w obrazie Debian i Alpine (busybox).
+    [[ "$(docker exec "$1" cat /proc/sys/net/ipv4/ip_forward)" == "$2" ]]
 }
 
 drop_policy() {
