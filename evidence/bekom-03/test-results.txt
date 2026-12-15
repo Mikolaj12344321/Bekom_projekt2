@@ -1,0 +1,593 @@
+=== Weryfikacja środowiska ===
+=== Uruchamianie infrastruktury ===
+=== Tworzenie infrastruktury L2 ===
+=== BEKOM: konfiguracja przełączników ===
+[OK] Utworzono br-wan.
+[OK] Utworzono br-dmz.
+[OK] Utworzono br-core.
+
+=== Stan przełączników ===
+docker0          DOWN           c2:6a:f4:c8:67:9b <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-wan           DOWN           12:07:9b:4a:29:be <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-dmz           DOWN           9a:02:ef:49:99:81 <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-core          DOWN           de:ed:04:83:9a:2d <NO-CARRIER,BROADCAST,MULTICAST,UP>
+
+[OK] Konfiguracja zakończona.
+=== Uruchamianie firewalli ===
+time="2026-12-15T16:53:20+01:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [fw-edge internal] load build definition from Dockerfile
+#1 transferring dockerfile: 518B done
+#1 ...
+
+#2 [fw-internal internal] load build definition from Dockerfile
+#2 transferring dockerfile: 518B done
+#2 DONE 0.2s
+
+#1 [fw-edge internal] load build definition from Dockerfile
+#1 DONE 0.3s
+
+#3 [fw-internal internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 1.1s
+
+#4 [fw-edge internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 2B done
+#4 DONE 1.1s
+
+#5 [fw-internal internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 1.2s
+
+#6 [fw-edge 1/2] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#6 DONE 0.0s
+
+#7 [fw-internal 2/2] RUN apt-get update     && apt-get install -y --no-install-recommends         iproute2         iputils-ping         nftables         iptables         tcpdump         conntrack         wireguard-tools         procps         ethtool         curl         netcat-openbsd         traceroute         ulogd2         ca-certificates     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [fw-edge] exporting to image
+#8 exporting layers done
+#8 writing image sha256:3d39b97374c399df13beefd135db8c6ea44b3e12b5cd2439145d275827b8119b 0.0s done
+#8 naming to docker.io/bekom/firewall:1.0
+#8 naming to docker.io/bekom/firewall:1.0 0.2s done
+#8 DONE 0.3s
+
+#9 [fw-internal] exporting to image
+#9 exporting layers done
+#9 writing image sha256:338b212d4a9718acfd8b3c5dded1975593e36820172cb1073a51d52da5194331 0.1s done
+#9 naming to docker.io/bekom/firewall:1.0 0.1s done
+#9 DONE 0.3s
+
+#10 [fw-edge] resolving provenance for metadata file
+#10 DONE 0.0s
+
+#11 [fw-internal] resolving provenance for metadata file
+#11 DONE 0.0s
+ fw-edge  Built
+ fw-internal  Built
+ Container fw-internal  Creating
+ Container fw-edge  Creating
+ Container fw-edge  Created
+ Container fw-internal  Created
+ Container fw-internal  Starting
+ Container fw-edge  Starting
+ Container fw-internal  Started
+ Container fw-edge  Started
+=== Podłączanie FW-EDGE ===
+=== Podłączanie fw-edge ===
+Bridge: br-wan
+VLAN: 0
+Adres: 192.0.2.10/24
+PID: 54197
+[OK] Podłączono fw-edge do br-wan.
+=== Podłączanie fw-edge ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.1/24
+PID: 54197
+[OK] Podłączono fw-edge do br-dmz.
+=== Podłączanie FW-INTERNAL ===
+=== Podłączanie fw-internal ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.254/24
+PID: 54232
+[OK] Podłączono fw-internal do br-dmz.
+=== Konfiguracja trunk ===
+Kontener: fw-internal
+Bridge: br-core
+Port: v-int-core
+Interfejs: lan0
+VLAN-y: 20 30 40 50 60
+[OK] VLAN 20 dodany do trunku.
+[OK] VLAN 30 dodany do trunku.
+[OK] VLAN 40 dodany do trunku.
+[OK] VLAN 50 dodany do trunku.
+[OK] VLAN 60 dodany do trunku.
+[OK] Trunk skonfigurowany.
+=== Konfiguracja FW-INTERNAL ===
+=== Konfiguracja FW-INTERNAL ===
+[OK] lan0.20: 10.10.20.1/24
+[OK] lan0.30: 10.10.30.1/24
+[OK] lan0.40: 10.10.40.1/24
+[OK] lan0.50: 10.10.50.1/24
+[OK] lan0.60: 10.10.60.1/24
+
+=== Interfejsy ===
+lo               UNKNOWN        127.0.0.1/8
+lan0.20@lan0     UP             10.10.20.1/24
+lan0.30@lan0     UP             10.10.30.1/24
+lan0.40@lan0     UP             10.10.40.1/24
+lan0.50@lan0     UP             10.10.50.1/24
+lan0.60@lan0     UP             10.10.60.1/24
+dmz0@if154       UP             10.10.10.254/24
+lan0@if156       UP
+
+=== Tablica routingu ===
+default via 10.10.10.1 dev dmz0
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.254
+10.10.20.0/24 dev lan0.20 proto kernel scope link src 10.10.20.1
+10.10.30.0/24 dev lan0.30 proto kernel scope link src 10.10.30.1
+10.10.40.0/24 dev lan0.40 proto kernel scope link src 10.10.40.1
+10.10.50.0/24 dev lan0.50 proto kernel scope link src 10.10.50.1
+10.10.60.0/24 dev lan0.60 proto kernel scope link src 10.10.60.1
+[OK] FW-INTERNAL skonfigurowany.
+=== Konfiguracja FW-EDGE ===
+=== Konfiguracja FW-EDGE ===
+[OK] Trasa do 10.10.20.0/24
+[OK] Trasa do 10.10.30.0/24
+[OK] Trasa do 10.10.40.0/24
+[OK] Trasa do 10.10.50.0/24
+[OK] Trasa do 10.10.60.0/24
+
+=== Interfejsy ===
+lo               UNKNOWN        127.0.0.1/8
+wan0@if150       UP             192.0.2.10/24
+dmz0@if152       UP             10.10.10.1/24
+
+=== Tablica routingu ===
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1
+10.10.20.0/24 via 10.10.10.254 dev dmz0
+10.10.30.0/24 via 10.10.10.254 dev dmz0
+10.10.40.0/24 via 10.10.10.254 dev dmz0
+10.10.50.0/24 via 10.10.10.254 dev dmz0
+10.10.60.0/24 via 10.10.10.254 dev dmz0
+192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10
+[OK] FW-EDGE skonfigurowany.
+=== Konfiguracja parametrów jądra ===
+[OK] Parametry jądra: fw-edge
+net.ipv4.ip_forward = 1
+[OK] Parametry jądra: fw-internal
+net.ipv4.ip_forward = 1
+[OK] Oba firewalle skonfigurowane.
+=== Uruchamianie hostów testowych ===
+ Container bekom-fwtest-vault01  Creating
+ Container bekom-fwtest-shared01  Creating
+ Container bekom-fwtest-dns01  Creating
+ Container bekom-fwtest-scan01  Creating
+ Container bekom-fwtest-pc01  Creating
+ Container bekom-fwtest-pc02  Creating
+ Container bekom-fwtest-admin01  Creating
+ Container bekom-fwtest-db01  Creating
+ Container bekom-fwtest-app01  Creating
+ Container bekom-fwtest-jump01  Creating
+ Container bekom-fwtest-siem01  Creating
+ Container bekom-fwtest-nids01  Creating
+ Container bekom-fwtest-dns02  Creating
+ Container bekom-fwtest-wan01  Creating
+ Container bekom-fwtest-hids01  Creating
+ Container bekom-fwtest-web01  Creating
+ Container bekom-fwtest-proxy01  Creating
+ Container bekom-fwtest-nids01  Created
+ Container bekom-fwtest-siem01  Created
+ Container bekom-fwtest-scan01  Created
+ Container bekom-fwtest-shared01  Created
+ Container bekom-fwtest-web01  Created
+ Container bekom-fwtest-jump01  Created
+ Container bekom-fwtest-dns01  Created
+ Container bekom-fwtest-db01  Created
+ Container bekom-fwtest-vault01  Created
+ Container bekom-fwtest-wan01  Created
+ Container bekom-fwtest-pc01  Created
+ Container bekom-fwtest-pc02  Created
+ Container bekom-fwtest-app01  Created
+ Container bekom-fwtest-dns02  Created
+ Container bekom-fwtest-proxy01  Created
+ Container bekom-fwtest-admin01  Created
+ Container bekom-fwtest-hids01  Created
+ Container bekom-fwtest-nids01  Starting
+ Container bekom-fwtest-hids01  Starting
+ Container bekom-fwtest-wan01  Starting
+ Container bekom-fwtest-dns01  Starting
+ Container bekom-fwtest-scan01  Starting
+ Container bekom-fwtest-siem01  Starting
+ Container bekom-fwtest-dns02  Starting
+ Container bekom-fwtest-web01  Starting
+ Container bekom-fwtest-proxy01  Starting
+ Container bekom-fwtest-db01  Starting
+ Container bekom-fwtest-jump01  Starting
+ Container bekom-fwtest-pc02  Starting
+ Container bekom-fwtest-app01  Starting
+ Container bekom-fwtest-vault01  Starting
+ Container bekom-fwtest-shared01  Starting
+ Container bekom-fwtest-admin01  Starting
+ Container bekom-fwtest-pc01  Starting
+ Container bekom-fwtest-pc01  Started
+ Container bekom-fwtest-dns01  Started
+ Container bekom-fwtest-vault01  Started
+ Container bekom-fwtest-app01  Started
+ Container bekom-fwtest-scan01  Started
+ Container bekom-fwtest-nids01  Started
+ Container bekom-fwtest-shared01  Started
+ Container bekom-fwtest-jump01  Started
+ Container bekom-fwtest-db01  Started
+ Container bekom-fwtest-admin01  Started
+ Container bekom-fwtest-pc02  Started
+ Container bekom-fwtest-siem01  Started
+ Container bekom-fwtest-web01  Started
+ Container bekom-fwtest-wan01  Started
+ Container bekom-fwtest-dns02  Started
+ Container bekom-fwtest-hids01  Started
+ Container bekom-fwtest-proxy01  Started
+=== Podłączanie hostów ===
+=== Podłączanie bekom-fwtest-wan01 ===
+Bridge: br-wan
+VLAN: 0
+Adres: 192.0.2.100/24
+PID: 55313
+[OK] Podłączono bekom-fwtest-wan01 do br-wan.
+=== Podłączanie bekom-fwtest-dns01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.10/24
+PID: 54916
+[OK] Podłączono bekom-fwtest-dns01 do br-dmz.
+=== Podłączanie bekom-fwtest-proxy01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.20/24
+PID: 55383
+[OK] Podłączono bekom-fwtest-proxy01 do br-dmz.
+=== Podłączanie bekom-fwtest-web01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.10/24
+PID: 55454
+[OK] Podłączono bekom-fwtest-web01 do br-core.
+=== Podłączanie bekom-fwtest-shared01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.20/24
+PID: 55119
+[OK] Podłączono bekom-fwtest-shared01 do br-core.
+=== Podłączanie bekom-fwtest-dns02 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.53/24
+PID: 55418
+[OK] Podłączono bekom-fwtest-dns02 do br-core.
+=== Podłączanie bekom-fwtest-pc01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.10/24
+PID: 54882
+[OK] Podłączono bekom-fwtest-pc01 do br-core.
+=== Podłączanie bekom-fwtest-pc02 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.11/24
+PID: 55347
+[OK] Podłączono bekom-fwtest-pc02 do br-core.
+=== Podłączanie bekom-fwtest-app01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.20/24
+PID: 55001
+[OK] Podłączono bekom-fwtest-app01 do br-core.
+=== Podłączanie bekom-fwtest-db01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.10/24
+PID: 55200
+[OK] Podłączono bekom-fwtest-db01 do br-core.
+=== Podłączanie bekom-fwtest-vault01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.20/24
+PID: 54953
+[OK] Podłączono bekom-fwtest-vault01 do br-core.
+=== Podłączanie bekom-fwtest-jump01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.10/24
+PID: 55155
+[OK] Podłączono bekom-fwtest-jump01 do br-core.
+=== Podłączanie bekom-fwtest-admin01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.20/24
+PID: 55247
+[OK] Podłączono bekom-fwtest-admin01 do br-core.
+=== Podłączanie bekom-fwtest-siem01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.10/24
+PID: 55270
+[OK] Podłączono bekom-fwtest-siem01 do br-core.
+=== Podłączanie bekom-fwtest-hids01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.20/24
+PID: 55490
+[OK] Podłączono bekom-fwtest-hids01 do br-core.
+=== Podłączanie bekom-fwtest-nids01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.30/24
+PID: 55084
+[OK] Podłączono bekom-fwtest-nids01 do br-core.
+=== Podłączanie bekom-fwtest-scan01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.40/24
+PID: 55049
+[OK] Podłączono bekom-fwtest-scan01 do br-core.
+=== Konfiguracja tras YELLOW ===
+=== Uruchamianie serwerów testowych ===
+=== Weryfikacja usług testowych ===
+[OK] wan01
+[OK] dns01
+[OK] proxy01
+[OK] web01
+[OK] shared01
+[OK] dns02
+[OK] pc01
+[OK] pc02
+[OK] app01
+[OK] db01
+[OK] vault01
+[OK] jump01
+[OK] admin01
+[OK] siem01
+[OK] hids01
+[OK] nids01
+[OK] scan01
+=== Ładowanie polityki bezpieczeństwa ===
+=== BEKOM: weryfikacja konfiguracji nftables ===
+[OK] Poprawna konfiguracja: fw-edge
+[OK] Poprawna konfiguracja: fw-internal
+=== Ładowanie polityki bezpieczeństwa ===
+[OK] Załadowano reguły: fw-edge
+[OK] Załadowano reguły: fw-internal
+[OK] Polityka bezpieczeństwa została zastosowana.
+=== Uruchamianie przechwytywania NFLOG ===
+1.wan0 [Up, Running, Connected]
+2.dmz0 [Up, Running, Connected]
+3.any (Pseudo-device that captures on all interfaces) [Up, Running]
+4.lo [Up, Running, Loopback]
+5.bluetooth-monitor (Bluetooth Linux Monitor) [Wireless]
+6.nflog (Linux netfilter log (NFLOG) interface) [none]
+7.nfqueue (Linux netfilter queue (NFQUEUE) interface) [none]
+8.dbus-system (D-Bus system bus) [none]
+9.dbus-session (D-Bus session bus) [none]
+1.lan0.20 [Up, Running, Connected]
+2.lan0.30 [Up, Running, Connected]
+3.lan0.40 [Up, Running, Connected]
+4.lan0.50 [Up, Running, Connected]
+5.lan0.60 [Up, Running, Connected]
+6.dmz0 [Up, Running, Connected]
+7.lan0 [Up, Running, Connected]
+8.any (Pseudo-device that captures on all interfaces) [Up, Running]
+9.lo [Up, Running, Loopback]
+10.bluetooth-monitor (Bluetooth Linux Monitor) [Wireless]
+11.nflog (Linux netfilter log (NFLOG) interface) [none]
+12.nfqueue (Linux netfilter queue (NFQUEUE) interface) [none]
+13.dbus-system (D-Bus system bus) [none]
+14.dbus-session (D-Bus session bus) [none]
+
+=== TESTY POZYTYWNE ===
+[PASS] T01 proxy01 -> web01 tcp/443 ALLOW
+[PASS] T02 web01 -> app01 tcp/8443 ALLOW
+[PASS] T03 pc01 -> web01 tcp/443 ALLOW
+[PASS] T04 pc02 -> web01 tcp/443 ALLOW
+[PASS] T05 pc01 -> shared01 tcp/445 ALLOW
+[PASS] T06 pc02 -> shared01 tcp/445 ALLOW
+[PASS] T07 pc01 -> dns02 tcp/53 ALLOW
+[PASS] T08 pc01 -> dns02 udp/53 ALLOW
+[PASS] T09 pc02 -> dns02 tcp/53 ALLOW
+[PASS] T10 pc02 -> dns02 udp/53 ALLOW
+[PASS] T11 app01 -> dns02 tcp/53 ALLOW
+[PASS] T12 app01 -> dns02 udp/53 ALLOW
+[PASS] T13 dns02 -> dns01 tcp/53 ALLOW
+[PASS] T14 dns02 -> dns01 udp/53 ALLOW
+[PASS] T15 app01 -> db01 tcp/5432 ALLOW
+[PASS] T16 admin01 -> jump01 tcp/22 ALLOW
+[PASS] T17 jump01 -> dns01 tcp/22 ALLOW
+[PASS] T18 jump01 -> proxy01 tcp/22 ALLOW
+[PASS] T19 jump01 -> web01 tcp/22 ALLOW
+[PASS] T20 jump01 -> shared01 tcp/22 ALLOW
+[PASS] T21 jump01 -> dns02 tcp/22 ALLOW
+[PASS] T22 jump01 -> pc01 tcp/22 ALLOW
+[PASS] T23 jump01 -> pc02 tcp/22 ALLOW
+[PASS] T24 jump01 -> app01 tcp/22 ALLOW
+[PASS] T25 jump01 -> db01 tcp/22 ALLOW
+[PASS] T26 jump01 -> vault01 tcp/22 ALLOW
+[PASS] T27 jump01 -> siem01 tcp/22 ALLOW
+[PASS] T28 jump01 -> hids01 tcp/22 ALLOW
+[PASS] T29 jump01 -> nids01 tcp/22 ALLOW
+[PASS] T30 jump01 -> scan01 tcp/22 ALLOW
+[PASS] T31 jump01 -> siem01 tcp/443 ALLOW
+[PASS] T32 fw-edge -> siem01 tcp/6514 ALLOW
+[PASS] T33 fw-internal -> siem01 tcp/6514 ALLOW
+[PASS] T34 dns01 -> siem01 tcp/6514 ALLOW
+[PASS] T35 dns02 -> siem01 tcp/6514 ALLOW
+[PASS] T36 web01 -> siem01 tcp/6514 ALLOW
+[PASS] T37 shared01 -> siem01 tcp/6514 ALLOW
+[PASS] T38 nids01 -> siem01 tcp/6514 ALLOW
+[PASS] T39 hids01 -> siem01 tcp/6514 ALLOW
+[PASS] T40 pc01 -> hids01 tcp/1514 ALLOW
+[PASS] T41 pc01 -> hids01 tcp/1515 ALLOW
+[PASS] T42 pc02 -> hids01 tcp/1514 ALLOW
+[PASS] T43 pc02 -> hids01 tcp/1515 ALLOW
+[PASS] T44 app01 -> hids01 tcp/1514 ALLOW
+[PASS] T45 app01 -> hids01 tcp/1515 ALLOW
+[PASS] T46 wan01 -> 192.0.2.10 tcp/443 ALLOW
+
+=== TESTY NEGATYWNE ===
+[PASS] T47 proxy01 -> web01 tcp/80 DROP
+[PASS] T48 proxy01 -> web01 tcp/22 DROP
+[PASS] T49 dns01 -> web01 tcp/443 DROP
+[PASS] T50 web01 -> app01 tcp/22 DROP
+[PASS] T51 web01 -> pc01 tcp/8443 DROP
+[PASS] T52 shared01 -> app01 tcp/8443 DROP
+[PASS] T53 pc01 -> web01 tcp/22 DROP
+[PASS] T54 pc02 -> web01 tcp/80 DROP
+[PASS] T55 pc01 -> shared01 tcp/443 DROP
+[PASS] T56 app01 -> web01 tcp/443 DROP
+[PASS] T57 pc01 -> dns01 tcp/53 DROP
+[PASS] T58 pc01 -> dns01 udp/53 DROP
+[PASS] T59 pc02 -> dns01 udp/53 DROP
+[PASS] T60 web01 -> dns01 tcp/53 DROP
+[PASS] T61 web01 -> dns01 udp/53 DROP
+[PASS] T62 pc01 -> dns02 udp/9999 DROP
+[PASS] T63 pc01 -> db01 tcp/5432 DROP
+[PASS] T64 pc02 -> db01 tcp/5432 DROP
+[PASS] T65 app01 -> db01 tcp/22 DROP
+[PASS] T66 app01 -> vault01 tcp/5432 DROP
+[PASS] T67 web01 -> db01 tcp/5432 DROP
+[PASS] T68 proxy01 -> db01 tcp/5432 DROP
+[PASS] T69 db01 -> app01 tcp/8443 DROP
+[PASS] T70 db01 -> pc01 tcp/22 DROP
+[PASS] T71 vault01 -> web01 tcp/443 DROP
+[PASS] T72 proxy01 -> pc01 tcp/443 DROP
+[PASS] T73 dns01 -> app01 tcp/8443 DROP
+[PASS] T74 pc01 -> proxy01 tcp/443 DROP
+[PASS] T75 admin01 -> web01 tcp/22 DROP
+[PASS] T76 admin01 -> db01 tcp/22 DROP
+[PASS] T77 pc01 -> jump01 tcp/22 DROP
+[PASS] T78 web01 -> jump01 tcp/22 DROP
+[PASS] T79 db01 -> jump01 tcp/22 DROP
+[PASS] T80 pc01 -> siem01 tcp/443 DROP
+[PASS] T81 pc01 -> siem01 tcp/6514 DROP
+[PASS] T82 app01 -> siem01 tcp/6514 DROP
+[PASS] T83 web01 -> siem01 tcp/443 DROP
+[PASS] T84 db01 -> siem01 tcp/6514 DROP
+[PASS] T85 pc01 -> hids01 tcp/22 DROP
+[PASS] T86 pc01 -> hids01 tcp/443 DROP
+[PASS] T87 web01 -> hids01 tcp/1514 DROP
+[PASS] T88 db01 -> hids01 tcp/1515 DROP
+[PASS] T89 scan01 -> web01 tcp/443 DROP
+[PASS] T90 scan01 -> pc01 tcp/22 DROP
+[PASS] T91 scan01 -> db01 tcp/5432 DROP
+[PASS] T92 wan01 -> web01 tcp/443 DROP
+[PASS] T93 wan01 -> pc01 tcp/22 DROP
+[PASS] T94 wan01 -> db01 tcp/5432 DROP
+[PASS] T95 wan01 -> jump01 tcp/22 DROP
+[PASS] T96 wan01 -> siem01 tcp/443 DROP
+[PASS] T97 wan01 -> proxy01 tcp/443 DROP
+[PASS] T98 wan01 -> proxy01 tcp/22 DROP
+[PASS] T99 wan01 -> 192.0.2.10 tcp/22 DROP
+[PASS] T100 wan01 -> 192.0.2.10 tcp/80 DROP
+[PASS] T101 wan01 -> 192.0.2.10 tcp/5432 DROP
+[PASS] T102 pc01 -> web01 tcp/9999 DROP
+[PASS] T103 pc01 -> web01 udp/9999 DROP
+[PASS] T104 web01 -> app01 udp/9999 DROP
+[PASS] T105 db01 -> dns01 udp/53 DROP
+
+=== TESTY ANTI-SPOOFING ===
+[PASS] T106 GREEN spoofing JUMP-01 blocked
+
+=== ZAPIS DOWODÓW ===
+
+========================================
+BEKOM-03: FIREWALL TEST RESULTS
+========================================
+PASSED: 106
+FAILED: 0
+TOTAL:  106
+========================================
+[OK] Wszystkie testy zakończone poprawnie.
+
+=== Sprzątanie środowiska ===
+ Container bekom-fwtest-scan01  Stopping
+ Container bekom-fwtest-admin01  Stopping
+ Container bekom-fwtest-wan01  Stopping
+ Container bekom-fwtest-app01  Stopping
+ Container bekom-fwtest-jump01  Stopping
+ Container bekom-fwtest-pc01  Stopping
+ Container bekom-fwtest-shared01  Stopping
+ Container bekom-fwtest-hids01  Stopping
+ Container bekom-fwtest-web01  Stopping
+ Container bekom-fwtest-dns02  Stopping
+ Container bekom-fwtest-vault01  Stopping
+ Container bekom-fwtest-siem01  Stopping
+ Container bekom-fwtest-nids01  Stopping
+ Container bekom-fwtest-pc02  Stopping
+ Container bekom-fwtest-db01  Stopping
+ Container bekom-fwtest-dns01  Stopping
+ Container bekom-fwtest-proxy01  Stopping
+ Container bekom-fwtest-app01  Stopped
+ Container bekom-fwtest-app01  Removing
+ Container bekom-fwtest-app01  Removed
+ Container bekom-fwtest-hids01  Stopped
+ Container bekom-fwtest-hids01  Removing
+ Container bekom-fwtest-vault01  Stopped
+ Container bekom-fwtest-vault01  Removing
+ Container bekom-fwtest-db01  Stopped
+ Container bekom-fwtest-db01  Removing
+ Container bekom-fwtest-hids01  Removed
+ Container bekom-fwtest-vault01  Removed
+ Container bekom-fwtest-db01  Removed
+ Container bekom-fwtest-web01  Stopped
+ Container bekom-fwtest-web01  Removing
+ Container bekom-fwtest-web01  Removed
+ Container bekom-fwtest-proxy01  Stopped
+ Container bekom-fwtest-proxy01  Removing
+ Container bekom-fwtest-proxy01  Removed
+ Container bekom-fwtest-pc02  Stopped
+ Container bekom-fwtest-pc02  Removing
+ Container bekom-fwtest-admin01  Stopped
+ Container bekom-fwtest-admin01  Removing
+ Container bekom-fwtest-wan01  Stopped
+ Container bekom-fwtest-wan01  Removing
+ Container bekom-fwtest-pc02  Removed
+ Container bekom-fwtest-admin01  Removed
+ Container bekom-fwtest-wan01  Removed
+ Container bekom-fwtest-nids01  Stopped
+ Container bekom-fwtest-nids01  Removing
+ Container bekom-fwtest-nids01  Removed
+ Container bekom-fwtest-scan01  Stopped
+ Container bekom-fwtest-scan01  Removing
+ Container bekom-fwtest-siem01  Stopped
+ Container bekom-fwtest-siem01  Removing
+ Container bekom-fwtest-scan01  Removed
+ Container bekom-fwtest-siem01  Removed
+ Container bekom-fwtest-shared01  Stopped
+ Container bekom-fwtest-shared01  Removing
+ Container bekom-fwtest-dns01  Stopped
+ Container bekom-fwtest-dns01  Removing
+ Container bekom-fwtest-shared01  Removed
+ Container bekom-fwtest-dns01  Removed
+ Container bekom-fwtest-dns02  Stopped
+ Container bekom-fwtest-dns02  Removing
+ Container bekom-fwtest-pc01  Stopped
+ Container bekom-fwtest-pc01  Removing
+ Container bekom-fwtest-jump01  Stopped
+ Container bekom-fwtest-jump01  Removing
+ Container bekom-fwtest-dns02  Removed
+ Container bekom-fwtest-pc01  Removed
+ Container bekom-fwtest-jump01  Removed
+ Container fw-edge  Stopping
+ Container fw-internal  Stopping
+ Container fw-edge  Stopped
+ Container fw-edge  Removing
+ Container fw-internal  Stopped
+ Container fw-internal  Removing
+ Container fw-edge  Removed
+ Container fw-internal  Removed
+=== BEKOM: usuwanie infrastruktury ===
+[OK] Usunięto br-core.
+[OK] Usunięto br-dmz.
+[OK] Usunięto br-wan.
+[OK] Infrastruktura sieciowa usunięta.

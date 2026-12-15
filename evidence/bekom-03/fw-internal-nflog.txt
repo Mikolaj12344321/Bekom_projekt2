@@ -1,0 +1,271 @@
+reading from file /tmp/nflog.pcap, link-type NFLOG (Linux netfilter log messages), snapshot length 262144
+15:54:17.300704 IP (tos 0x0, ttl 63, id 36786, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.34790 > 10.10.20.10.443: Flags [S], cksum 0x3260 (incorrect -> 0x3be3), seq 3683317334, win 64240, options [mss 1460,sackOK,TS val 2885801842 ecr 0,nop,wscale 10], length 0
+15:54:17.300723 IP (tos 0x0, ttl 63, id 11467, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.60358 > 10.10.30.20.8443: Flags [S], cksum 0x4660 (incorrect -> 0x1fe9), seq 2237631047, win 64240, options [mss 1460,sackOK,TS val 3371827598 ecr 0,nop,wscale 10], length 0
+15:54:17.300724 IP (tos 0x0, ttl 63, id 22857, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.40858 > 10.10.20.10.443: Flags [S], cksum 0x4656 (incorrect -> 0x088d), seq 438878841, win 64240, options [mss 1460,sackOK,TS val 273379349 ecr 0,nop,wscale 10], length 0
+15:54:17.300725 IP (tos 0x0, ttl 63, id 59491, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.54552 > 10.10.20.10.443: Flags [S], cksum 0x4657 (incorrect -> 0x686c), seq 2533032766, win 64240, options [mss 1460,sackOK,TS val 2604962341 ecr 0,nop,wscale 10], length 0
+15:54:17.300727 IP (tos 0x0, ttl 63, id 41453, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.58022 > 10.10.20.20.445: Flags [S], cksum 0x4660 (incorrect -> 0xb57a), seq 2820124598, win 64240, options [mss 1460,sackOK,TS val 891412492 ecr 0,nop,wscale 10], length 0
+15:54:17.300728 IP (tos 0x0, ttl 63, id 57455, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.33518 > 10.10.20.20.445: Flags [S], cksum 0x4661 (incorrect -> 0x0e18), seq 2658523270, win 64240, options [mss 1460,sackOK,TS val 2981907293 ecr 0,nop,wscale 10], length 0
+15:54:17.300729 IP (tos 0x0, ttl 63, id 42109, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.39496 > 10.10.20.53.53: Flags [S], cksum 0x4681 (incorrect -> 0x43b2), seq 2222992568, win 64240, options [mss 1460,sackOK,TS val 3884945345 ecr 0,nop,wscale 10], length 0
+15:54:17.300730 IP (tos 0x0, ttl 63, id 32063, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.10.43533 > 10.10.20.53.53: [bad udp cksum 0x4676 -> 0x8cd9!] domain [length 10 < 12] (invalid)
+15:54:17.300732 IP (tos 0x0, ttl 63, id 61387, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.42074 > 10.10.20.53.53: Flags [S], cksum 0x4682 (incorrect -> 0xaeb2), seq 116450629, win 64240, options [mss 1460,sackOK,TS val 1511353643 ecr 0,nop,wscale 10], length 0
+15:54:17.300733 IP (tos 0x0, ttl 63, id 160, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.11.35157 > 10.10.20.53.53: [bad udp cksum 0x4677 -> 0xad90!] domain [length 10 < 12] (invalid)
+15:54:17.300734 IP (tos 0x0, ttl 63, id 6896, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.33898 > 10.10.20.53.53: Flags [S], cksum 0x468b (incorrect -> 0xc6c0), seq 1741256653, win 64240, options [mss 1460,sackOK,TS val 1708029418 ecr 0,nop,wscale 10], length 0
+15:54:18.325671 IP (tos 0x0, ttl 63, id 10350, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.20.51118 > 10.10.20.53.53: [bad udp cksum 0x4680 -> 0x6f2e!] domain [length 10 < 12] (invalid)
+15:54:18.325687 IP (tos 0x0, ttl 63, id 4978, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.53.55274 > 10.10.10.10.53: Flags [S], cksum 0x3281 (incorrect -> 0x457b), seq 1687824091, win 64240, options [mss 1460,sackOK,TS val 3096492312 ecr 0,nop,wscale 10], length 0
+15:54:18.325689 IP (tos 0x0, ttl 63, id 59904, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.20.53.38000 > 10.10.10.10.53: [bad udp cksum 0x3276 -> 0xb676!] domain [length 10 < 12] (invalid)
+15:54:18.325690 IP (tos 0x0, ttl 63, id 8079, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.56210 > 10.10.40.10.5432: Flags [S], cksum 0x5a60 (incorrect -> 0x1881), seq 345476558, win 64240, options [mss 1460,sackOK,TS val 2796331132 ecr 0,nop,wscale 10], length 0
+15:54:18.325691 IP (tos 0x0, ttl 63, id 58357, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.55382 > 10.10.10.10.22: Flags [S], cksum 0x5056 (incorrect -> 0x14ef), seq 2318711239, win 64240, options [mss 1460,sackOK,TS val 4092778393 ecr 0,nop,wscale 10], length 0
+15:54:18.325693 IP (tos 0x0, ttl 63, id 5258, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.58298 > 10.10.10.20.22: Flags [S], cksum 0x5060 (incorrect -> 0xd9a1), seq 1282932529, win 64240, options [mss 1460,sackOK,TS val 4040360683 ecr 0,nop,wscale 10], length 0
+15:54:18.325694 IP (tos 0x0, ttl 63, id 27444, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.44952 > 10.10.20.10.22: Flags [S], cksum 0x5a56 (incorrect -> 0xb94b), seq 224498031, win 64240, options [mss 1460,sackOK,TS val 2956409570 ecr 0,nop,wscale 10], length 0
+15:54:18.325695 IP (tos 0x0, ttl 63, id 19571, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.40942 > 10.10.20.20.22: Flags [S], cksum 0x5a60 (incorrect -> 0x445e), seq 1289765099, win 64240, options [mss 1460,sackOK,TS val 3197813265 ecr 0,nop,wscale 10], length 0
+15:54:18.325696 IP (tos 0x0, ttl 63, id 13579, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.54060 > 10.10.20.53.22: Flags [S], cksum 0x5a81 (incorrect -> 0xb21c), seq 1938055035, win 64240, options [mss 1460,sackOK,TS val 3637100944 ecr 0,nop,wscale 10], length 0
+15:54:18.325707 IP (tos 0x0, ttl 63, id 39414, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.46476 > 10.10.30.10.22: Flags [S], cksum 0x6456 (incorrect -> 0x8002), seq 891928438, win 64240, options [mss 1460,sackOK,TS val 1654676479 ecr 0,nop,wscale 10], length 0
+15:54:19.412679 IP (tos 0x0, ttl 63, id 31485, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.49014 > 10.10.30.11.22: Flags [S], cksum 0x6457 (incorrect -> 0x13e0), seq 2405755067, win 64240, options [mss 1460,sackOK,TS val 980181738 ecr 0,nop,wscale 10], length 0
+15:54:19.412696 IP (tos 0x0, ttl 63, id 32374, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.51452 > 10.10.30.20.22: Flags [S], cksum 0x6460 (incorrect -> 0xf7d6), seq 2506479743, win 64240, options [mss 1460,sackOK,TS val 3009414827 ecr 0,nop,wscale 10], length 0
+15:54:19.412698 IP (tos 0x0, ttl 63, id 12214, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.36284 > 10.10.40.10.22: Flags [S], cksum 0x6e56 (incorrect -> 0x7599), seq 2753499394, win 64240, options [mss 1460,sackOK,TS val 779155430 ecr 0,nop,wscale 10], length 0
+15:54:19.412699 IP (tos 0x0, ttl 63, id 21403, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.55226 > 10.10.40.20.22: Flags [S], cksum 0x6e60 (incorrect -> 0x2703), seq 3283979660, win 64240, options [mss 1460,sackOK,TS val 415069695 ecr 0,nop,wscale 10], length 0
+15:54:19.412700 IP (tos 0x0, ttl 63, id 28109, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.40726 > 10.10.60.10.22: Flags [S], cksum 0x8256 (incorrect -> 0x5cde), seq 30631715, win 64240, options [mss 1460,sackOK,TS val 1644561373 ecr 0,nop,wscale 10], length 0
+15:54:19.412701 IP (tos 0x0, ttl 63, id 40336, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.40330 > 10.10.60.20.22: Flags [S], cksum 0x8260 (incorrect -> 0x76b1), seq 706382316, win 64240, options [mss 1460,sackOK,TS val 1382854677 ecr 0,nop,wscale 10], length 0
+15:54:19.412703 IP (tos 0x0, ttl 63, id 52076, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.49756 > 10.10.60.30.22: Flags [S], cksum 0x826a (incorrect -> 0xded8), seq 2583347844, win 64240, options [mss 1460,sackOK,TS val 4230140130 ecr 0,nop,wscale 10], length 0
+15:54:19.412704 IP (tos 0x0, ttl 63, id 25105, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.58908 > 10.10.60.40.22: Flags [S], cksum 0x8274 (incorrect -> 0x24e5), seq 3434632611, win 64240, options [mss 1460,sackOK,TS val 461013464 ecr 0,nop,wscale 10], length 0
+15:54:19.412705 IP (tos 0x0, ttl 63, id 29062, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.38730 > 10.10.60.10.443: Flags [S], cksum 0x8256 (incorrect -> 0x8c77), seq 3982774376, win 64240, options [mss 1460,sackOK,TS val 1644561812 ecr 0,nop,wscale 10], length 0
+15:54:19.412707 IP (tos 0x0, ttl 63, id 13273, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.1.49388 > 10.10.60.10.6514: Flags [S], cksum 0x5a4d (incorrect -> 0xdf52), seq 853954492, win 64240, options [mss 1460,sackOK,TS val 3724269725 ecr 0,nop,wscale 10], length 0
+15:54:19.412708 IP (tos 0x0, ttl 64, id 173, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.1.35022 > 10.10.60.10.6514: Flags [S], cksum 0x8c4d (incorrect -> 0x4232), seq 1225808838, win 64240, options [mss 1460,sackOK,TS val 1008925569 ecr 0,nop,wscale 10], length 0
+15:54:19.412709 IP (tos 0x0, ttl 63, id 29738, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.10.45014 > 10.10.60.10.6514: Flags [S], cksum 0x5a56 (incorrect -> 0xfe14), seq 4042044185, win 64240, options [mss 1460,sackOK,TS val 2731074743 ecr 0,nop,wscale 10], length 0
+15:54:19.412710 IP (tos 0x0, ttl 63, id 34203, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.53.58152 > 10.10.60.10.6514: Flags [S], cksum 0x6481 (incorrect -> 0x9474), seq 175031084, win 64240, options [mss 1460,sackOK,TS val 3714362538 ecr 0,nop,wscale 10], length 0
+15:54:20.565621 IP (tos 0x0, ttl 63, id 10251, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.52326 > 10.10.60.10.6514: Flags [S], cksum 0x6456 (incorrect -> 0xc41d), seq 2710698630, win 64240, options [mss 1460,sackOK,TS val 2497121790 ecr 0,nop,wscale 10], length 0
+15:54:20.565634 IP (tos 0x0, ttl 63, id 43628, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.20.50118 > 10.10.60.10.6514: Flags [S], cksum 0x6460 (incorrect -> 0xe66a), seq 3569272463, win 64240, options [mss 1460,sackOK,TS val 3396517749 ecr 0,nop,wscale 10], length 0
+15:54:20.565636 IP (tos 0x0, ttl 63, id 21945, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.59382 > 10.10.60.20.1514: Flags [S], cksum 0x6e60 (incorrect -> 0xd8d2), seq 2055935579, win 64240, options [mss 1460,sackOK,TS val 601318249 ecr 0,nop,wscale 10], length 0
+15:54:20.565637 IP (tos 0x0, ttl 63, id 58664, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.53792 > 10.10.60.20.1515: Flags [S], cksum 0x6e60 (incorrect -> 0xfad9), seq 1709514354, win 64240, options [mss 1460,sackOK,TS val 601318342 ecr 0,nop,wscale 10], length 0
+15:54:20.565638 IP (tos 0x0, ttl 63, id 58248, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.56846 > 10.10.60.20.1514: Flags [S], cksum 0x6e61 (incorrect -> 0xe3e7), seq 1785568150, win 64240, options [mss 1460,sackOK,TS val 2172620661 ecr 0,nop,wscale 10], length 0
+15:54:20.565639 IP (tos 0x0, ttl 63, id 47158, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.42968 > 10.10.60.20.1515: Flags [S], cksum 0x6e61 (incorrect -> 0x4349), seq 1445103190, win 64240, options [mss 1460,sackOK,TS val 2172620756 ecr 0,nop,wscale 10], length 0
+15:54:20.565646 IP (tos 0x0, ttl 63, id 24890, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.40272 > 10.10.60.20.1514: Flags [S], cksum 0x6e6a (incorrect -> 0x18b3), seq 2542767524, win 64240, options [mss 1460,sackOK,TS val 4059892657 ecr 0,nop,wscale 10], length 0
+15:54:20.565648 IP (tos 0x0, ttl 63, id 9530, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.52666 > 10.10.60.20.1515: Flags [S], cksum 0x6e6a (incorrect -> 0xf4d0), seq 298780285, win 64240, options [mss 1460,sackOK,TS val 4059892752 ecr 0,nop,wscale 10], length 0
+15:54:21.652829 IP (tos 0x0, ttl 63, id 8458, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.36082 > 10.10.20.10.80: Flags [S], cksum 0x3260 (incorrect -> 0x9077), seq 3205278081, win 64240, options [mss 1460,sackOK,TS val 2885806224 ecr 0,nop,wscale 10], length 0
+15:54:22.676800 IP (tos 0x0, ttl 63, id 8459, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.36082 > 10.10.20.10.80: Flags [S], cksum 0x3260 (incorrect -> 0x8c7f), seq 3205278081, win 64240, options [mss 1460,sackOK,TS val 2885807240 ecr 0,nop,wscale 10], length 0
+15:54:23.892819 IP (tos 0x0, ttl 63, id 10614, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.60170 > 10.10.20.10.22: Flags [S], cksum 0x3260 (incorrect -> 0x1e67), seq 531977332, win 64240, options [mss 1460,sackOK,TS val 2885808423 ecr 0,nop,wscale 10], length 0
+15:54:24.916625 IP (tos 0x0, ttl 63, id 10615, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.60170 > 10.10.20.10.22: Flags [S], cksum 0x3260 (incorrect -> 0x1a46), seq 531977332, win 64240, options [mss 1460,sackOK,TS val 2885809480 ecr 0,nop,wscale 10], length 0
+15:54:26.068799 IP (tos 0x0, ttl 63, id 14385, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.10.32966 > 10.10.20.10.443: Flags [S], cksum 0x3256 (incorrect -> 0x5213), seq 593098305, win 64240, options [mss 1460,sackOK,TS val 1391516100 ecr 0,nop,wscale 10], length 0
+15:54:27.092664 IP (tos 0x0, ttl 63, id 14386, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.10.32966 > 10.10.20.10.443: Flags [S], cksum 0x3256 (incorrect -> 0x4e0d), seq 593098305, win 64240, options [mss 1460,sackOK,TS val 1391517130 ecr 0,nop,wscale 10], length 0
+15:54:28.244867 IP (tos 0x0, ttl 63, id 50620, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.33872 > 10.10.30.20.22: Flags [S], cksum 0x4660 (incorrect -> 0x35c4), seq 1046550866, win 64240, options [mss 1460,sackOK,TS val 3371838466 ecr 0,nop,wscale 10], length 0
+15:54:29.269643 IP (tos 0x0, ttl 63, id 50621, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.33872 > 10.10.30.20.22: Flags [S], cksum 0x4660 (incorrect -> 0x31ce), seq 1046550866, win 64240, options [mss 1460,sackOK,TS val 3371839480 ecr 0,nop,wscale 10], length 0
+15:54:30.484796 IP (tos 0x0, ttl 63, id 54946, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.41962 > 10.10.30.10.8443: Flags [S], cksum 0x4656 (incorrect -> 0x39c3), seq 3628427011, win 64240, options [mss 1460,sackOK,TS val 574989997 ecr 0,nop,wscale 10], length 0
+15:54:31.509625 IP (tos 0x0, ttl 63, id 54947, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.41962 > 10.10.30.10.8443: Flags [S], cksum 0x4656 (incorrect -> 0x35c3), seq 3628427011, win 64240, options [mss 1460,sackOK,TS val 574991021 ecr 0,nop,wscale 10], length 0
+15:54:32.724797 IP (tos 0x0, ttl 63, id 31306, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.20.45822 > 10.10.30.20.8443: Flags [S], cksum 0x466a (incorrect -> 0x2299), seq 2882613400, win 64240, options [mss 1460,sackOK,TS val 2435621543 ecr 0,nop,wscale 10], length 0
+15:54:33.748645 IP (tos 0x0, ttl 63, id 31307, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.20.45822 > 10.10.30.20.8443: Flags [S], cksum 0x466a (incorrect -> 0x1e91), seq 2882613400, win 64240, options [mss 1460,sackOK,TS val 2435622575 ecr 0,nop,wscale 10], length 0
+15:54:34.900842 IP (tos 0x0, ttl 63, id 33592, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.38162 > 10.10.20.10.22: Flags [S], cksum 0x4656 (incorrect -> 0x4cd1), seq 3086854260, win 64240, options [mss 1460,sackOK,TS val 273396781 ecr 0,nop,wscale 10], length 0
+15:54:35.924854 IP (tos 0x0, ttl 63, id 33593, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.38162 > 10.10.20.10.22: Flags [S], cksum 0x4656 (incorrect -> 0x48d8), seq 3086854260, win 64240, options [mss 1460,sackOK,TS val 273397798 ecr 0,nop,wscale 10], length 0
+15:54:37.140825 IP (tos 0x0, ttl 63, id 13294, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.37890 > 10.10.20.10.80: Flags [S], cksum 0x4657 (incorrect -> 0x44b5), seq 656444667, win 64240, options [mss 1460,sackOK,TS val 2604981883 ecr 0,nop,wscale 10], length 0
+15:54:38.165670 IP (tos 0x0, ttl 63, id 13295, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.37890 > 10.10.20.10.80: Flags [S], cksum 0x4657 (incorrect -> 0x4092), seq 656444667, win 64240, options [mss 1460,sackOK,TS val 2604982942 ecr 0,nop,wscale 10], length 0
+15:54:39.380798 IP (tos 0x0, ttl 63, id 29501, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.49462 > 10.10.20.20.443: Flags [S], cksum 0x4660 (incorrect -> 0xc43c), seq 3764598112, win 64240, options [mss 1460,sackOK,TS val 891434182 ecr 0,nop,wscale 10], length 0
+15:54:40.404717 IP (tos 0x0, ttl 63, id 29502, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.49462 > 10.10.20.20.443: Flags [S], cksum 0x4660 (incorrect -> 0xc014), seq 3764598112, win 64240, options [mss 1460,sackOK,TS val 891435246 ecr 0,nop,wscale 10], length 0
+15:54:41.621764 IP (tos 0x0, ttl 63, id 27996, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.39028 > 10.10.20.10.443: Flags [S], cksum 0x4660 (incorrect -> 0x0e6e), seq 669440844, win 64240, options [mss 1460,sackOK,TS val 3220347671 ecr 0,nop,wscale 10], length 0
+15:54:42.644698 IP (tos 0x0, ttl 63, id 27997, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.39028 > 10.10.20.10.443: Flags [S], cksum 0x4660 (incorrect -> 0x0a4c), seq 669440844, win 64240, options [mss 1460,sackOK,TS val 3220348729 ecr 0,nop,wscale 10], length 0
+15:54:43.796833 IP (tos 0x0, ttl 63, id 33963, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.50650 > 10.10.10.10.53: Flags [S], cksum 0x3c56 (incorrect -> 0xb3cb), seq 1082010101, win 64240, options [mss 1460,sackOK,TS val 2685439109 ecr 0,nop,wscale 10], length 0
+15:54:44.821680 IP (tos 0x0, ttl 63, id 33964, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.50650 > 10.10.10.10.53: Flags [S], cksum 0x3c56 (incorrect -> 0xafb7), seq 1082010101, win 64240, options [mss 1460,sackOK,TS val 2685440153 ecr 0,nop,wscale 10], length 0
+15:54:45.972862 IP (tos 0x0, ttl 63, id 32183, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.10.51222 > 10.10.10.10.53: [bad udp cksum 0x3c4b -> 0x78fb!] domain [length 10 < 12] (invalid)
+15:54:48.148804 IP (tos 0x0, ttl 63, id 53114, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.11.42480 > 10.10.10.10.53: [bad udp cksum 0x3c4c -> 0x9b20!] domain [length 10 < 12] (invalid)
+15:54:50.388895 IP (tos 0x0, ttl 63, id 60527, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.53134 > 10.10.10.10.53: Flags [S], cksum 0x3256 (incorrect -> 0x8568), seq 1515786493, win 64240, options [mss 1460,sackOK,TS val 1014046193 ecr 0,nop,wscale 10], length 0
+15:54:51.412728 IP (tos 0x0, ttl 63, id 60528, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.53134 > 10.10.10.10.53: Flags [S], cksum 0x3256 (incorrect -> 0x814d), seq 1515786493, win 64240, options [mss 1460,sackOK,TS val 1014047244 ecr 0,nop,wscale 10], length 0
+15:54:52.564782 IP (tos 0x0, ttl 63, id 18016, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.20.10.53394 > 10.10.10.10.53: [bad udp cksum 0x324b -> 0x7a7f!] domain [length 10 < 12] (invalid)
+15:54:54.804804 IP (tos 0x0, ttl 63, id 40454, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.10.60126 > 10.10.20.53.9999: [bad udp cksum 0x4676 -> 0x252e!] UDP, length 10
+15:54:57.044846 IP (tos 0x0, ttl 63, id 56565, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.43660 > 10.10.40.10.5432: Flags [S], cksum 0x5a56 (incorrect -> 0xc1d1), seq 725274505, win 64240, options [mss 1460,sackOK,TS val 2301881686 ecr 0,nop,wscale 10], length 0
+15:54:58.069629 IP (tos 0x0, ttl 63, id 56566, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.43660 > 10.10.40.10.5432: Flags [S], cksum 0x5a56 (incorrect -> 0xbdcd), seq 725274505, win 64240, options [mss 1460,sackOK,TS val 2301882714 ecr 0,nop,wscale 10], length 0
+15:54:59.284813 IP (tos 0x0, ttl 63, id 33888, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.53210 > 10.10.40.10.5432: Flags [S], cksum 0x5a57 (incorrect -> 0x6610), seq 4231699805, win 64240, options [mss 1460,sackOK,TS val 2998754154 ecr 0,nop,wscale 10], length 0
+15:55:00.309670 IP (tos 0x0, ttl 63, id 33889, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.11.53210 > 10.10.40.10.5432: Flags [S], cksum 0x5a57 (incorrect -> 0x61f5), seq 4231699805, win 64240, options [mss 1460,sackOK,TS val 2998755205 ecr 0,nop,wscale 10], length 0
+15:55:01.460847 IP (tos 0x0, ttl 63, id 2431, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.58112 > 10.10.40.10.22: Flags [S], cksum 0x5a60 (incorrect -> 0x7a63), seq 3094081132, win 64240, options [mss 1460,sackOK,TS val 2796373978 ecr 0,nop,wscale 10], length 0
+15:55:02.484942 IP (tos 0x0, ttl 63, id 2432, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.58112 > 10.10.40.10.22: Flags [S], cksum 0x5a60 (incorrect -> 0x7655), seq 3094081132, win 64240, options [mss 1460,sackOK,TS val 2796375016 ecr 0,nop,wscale 10], length 0
+15:55:03.700857 IP (tos 0x0, ttl 63, id 38964, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.59132 > 10.10.40.20.5432: Flags [S], cksum 0x5a6a (incorrect -> 0xf05b), seq 786731160, win 64240, options [mss 1460,sackOK,TS val 2453255305 ecr 0,nop,wscale 10], length 0
+15:55:04.725674 IP (tos 0x0, ttl 63, id 38965, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.59132 > 10.10.40.20.5432: Flags [S], cksum 0x5a6a (incorrect -> 0xec35), seq 786731160, win 64240, options [mss 1460,sackOK,TS val 2453256367 ecr 0,nop,wscale 10], length 0
+15:55:05.876806 IP (tos 0x0, ttl 63, id 15946, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.34952 > 10.10.40.10.5432: Flags [S], cksum 0x5056 (incorrect -> 0x66c2), seq 1899434568, win 64240, options [mss 1460,sackOK,TS val 2640631677 ecr 0,nop,wscale 10], length 0
+15:55:06.900697 IP (tos 0x0, ttl 63, id 15947, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.34952 > 10.10.40.10.5432: Flags [S], cksum 0x5056 (incorrect -> 0x62aa), seq 1899434568, win 64240, options [mss 1460,sackOK,TS val 2640632725 ecr 0,nop,wscale 10], length 0
+15:55:08.052865 IP (tos 0x0, ttl 63, id 57482, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.52302 > 10.10.40.10.5432: Flags [S], cksum 0x4660 (incorrect -> 0xcd98), seq 3924566221, win 64240, options [mss 1460,sackOK,TS val 684598323 ecr 0,nop,wscale 10], length 0
+15:55:09.077619 IP (tos 0x0, ttl 63, id 57483, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.52302 > 10.10.40.10.5432: Flags [S], cksum 0x4660 (incorrect -> 0xc98a), seq 3924566221, win 64240, options [mss 1460,sackOK,TS val 684599361 ecr 0,nop,wscale 10], length 0
+15:55:10.228803 IP (tos 0x0, ttl 63, id 15843, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.54870 > 10.10.30.20.8443: Flags [S], cksum 0x5a60 (incorrect -> 0x507b), seq 2378490061, win 64240, options [mss 1460,sackOK,TS val 1823330253 ecr 0,nop,wscale 10], length 0
+15:55:11.253664 IP (tos 0x0, ttl 63, id 15844, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.54870 > 10.10.30.20.8443: Flags [S], cksum 0x5a60 (incorrect -> 0x4c77), seq 2378490061, win 64240, options [mss 1460,sackOK,TS val 1823331281 ecr 0,nop,wscale 10], length 0
+15:55:12.468798 IP (tos 0x0, ttl 63, id 63675, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.36024 > 10.10.30.10.22: Flags [S], cksum 0x5a56 (incorrect -> 0x1865), seq 1534175517, win 64240, options [mss 1460,sackOK,TS val 253835777 ecr 0,nop,wscale 10], length 0
+15:55:13.492693 IP (tos 0x0, ttl 63, id 63676, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.36024 > 10.10.30.10.22: Flags [S], cksum 0x5a56 (incorrect -> 0x1442), seq 1534175517, win 64240, options [mss 1460,sackOK,TS val 253836836 ecr 0,nop,wscale 10], length 0
+15:55:14.644841 IP (tos 0x0, ttl 63, id 40832, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.20.45804 > 10.10.20.10.443: Flags [S], cksum 0x5060 (incorrect -> 0x10e9), seq 526557203, win 64240, options [mss 1460,sackOK,TS val 1373185531 ecr 0,nop,wscale 10], length 0
+15:55:15.668684 IP (tos 0x0, ttl 63, id 40833, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.20.45804 > 10.10.20.10.443: Flags [S], cksum 0x5060 (incorrect -> 0x0cde), seq 526557203, win 64240, options [mss 1460,sackOK,TS val 1373186566 ecr 0,nop,wscale 10], length 0
+15:55:16.884898 IP (tos 0x0, ttl 63, id 32603, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.57372 > 10.10.30.10.443: Flags [S], cksum 0x3c60 (incorrect -> 0x298f), seq 1178358310, win 64240, options [mss 1460,sackOK,TS val 3301419081 ecr 0,nop,wscale 10], length 0
+15:55:17.908658 IP (tos 0x0, ttl 63, id 32604, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.20.57372 > 10.10.30.10.443: Flags [S], cksum 0x3c60 (incorrect -> 0x257f), seq 1178358310, win 64240, options [mss 1460,sackOK,TS val 3301420121 ecr 0,nop,wscale 10], length 0
+15:55:19.060794 IP (tos 0x0, ttl 63, id 26240, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.10.48244 > 10.10.30.20.8443: Flags [S], cksum 0x3c60 (incorrect -> 0xcdc9), seq 865494412, win 64240, options [mss 1460,sackOK,TS val 2473998600 ecr 0,nop,wscale 10], length 0
+15:55:20.084671 IP (tos 0x0, ttl 63, id 26241, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.10.48244 > 10.10.30.20.8443: Flags [S], cksum 0x3c60 (incorrect -> 0xc9d6), seq 865494412, win 64240, options [mss 1460,sackOK,TS val 2473999611 ecr 0,nop,wscale 10], length 0
+15:55:21.300713 IP (tos 0x0, ttl 63, id 23476, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.41506 > 10.10.10.20.443: Flags [S], cksum 0x3c60 (incorrect -> 0x6ea0), seq 1648880516, win 64240, options [mss 1460,sackOK,TS val 3746353475 ecr 0,nop,wscale 10], length 0
+15:55:22.325677 IP (tos 0x0, ttl 63, id 23477, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.41506 > 10.10.10.20.443: Flags [S], cksum 0x3c60 (incorrect -> 0x6a7e), seq 1648880516, win 64240, options [mss 1460,sackOK,TS val 3746354533 ecr 0,nop,wscale 10], length 0
+15:55:23.476818 IP (tos 0x0, ttl 63, id 61564, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.20.43828 > 10.10.20.10.22: Flags [S], cksum 0x5a60 (incorrect -> 0xbf2f), seq 696893243, win 64240, options [mss 1460,sackOK,TS val 2321945909 ecr 0,nop,wscale 10], length 0
+15:55:24.500674 IP (tos 0x0, ttl 63, id 61565, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.20.43828 > 10.10.20.10.22: Flags [S], cksum 0x5a60 (incorrect -> 0xbb26), seq 696893243, win 64240, options [mss 1460,sackOK,TS val 2321946942 ecr 0,nop,wscale 10], length 0
+15:55:25.652803 IP (tos 0x0, ttl 63, id 34446, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.20.56612 > 10.10.40.10.22: Flags [S], cksum 0x6e60 (incorrect -> 0x5adb), seq 3751417337, win 64240, options [mss 1460,sackOK,TS val 297901935 ecr 0,nop,wscale 10], length 0
+15:55:26.676663 IP (tos 0x0, ttl 63, id 34447, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.20.56612 > 10.10.40.10.22: Flags [S], cksum 0x6e60 (incorrect -> 0x56d9), seq 3751417337, win 64240, options [mss 1460,sackOK,TS val 297902961 ecr 0,nop,wscale 10], length 0
+15:55:27.828786 IP (tos 0x0, ttl 63, id 31304, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.39298 > 10.10.50.10.22: Flags [S], cksum 0x6456 (incorrect -> 0xc9bd), seq 3933926494, win 64240, options [mss 1460,sackOK,TS val 74359366 ecr 0,nop,wscale 10], length 0
+15:55:28.853652 IP (tos 0x0, ttl 63, id 31305, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.39298 > 10.10.50.10.22: Flags [S], cksum 0x6456 (incorrect -> 0xc5ca), seq 3933926494, win 64240, options [mss 1460,sackOK,TS val 74360377 ecr 0,nop,wscale 10], length 0
+15:55:30.004823 IP (tos 0x0, ttl 63, id 43074, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.54798 > 10.10.50.10.22: Flags [S], cksum 0x5a56 (incorrect -> 0xd2fb), seq 3718199797, win 64240, options [mss 1460,sackOK,TS val 1560335662 ecr 0,nop,wscale 10], length 0
+15:55:31.028626 IP (tos 0x0, ttl 63, id 43075, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.54798 > 10.10.50.10.22: Flags [S], cksum 0x5a56 (incorrect -> 0xcf0f), seq 3718199797, win 64240, options [mss 1460,sackOK,TS val 1560336666 ecr 0,nop,wscale 10], length 0
+15:55:32.308849 IP (tos 0x0, ttl 63, id 2408, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.36132 > 10.10.50.10.22: Flags [S], cksum 0x6e56 (incorrect -> 0x3a5b), seq 750556120, win 64240, options [mss 1460,sackOK,TS val 1368982817 ecr 0,nop,wscale 10], length 0
+15:55:33.332675 IP (tos 0x0, ttl 63, id 2409, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.36132 > 10.10.50.10.22: Flags [S], cksum 0x6e56 (incorrect -> 0x364e), seq 750556120, win 64240, options [mss 1460,sackOK,TS val 1368983854 ecr 0,nop,wscale 10], length 0
+15:55:34.484831 IP (tos 0x0, ttl 63, id 16839, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.44512 > 10.10.60.10.443: Flags [S], cksum 0x6e56 (incorrect -> 0xe392), seq 750985625, win 64240, options [mss 1460,sackOK,TS val 3584894892 ecr 0,nop,wscale 10], length 0
+15:55:35.509682 IP (tos 0x0, ttl 63, id 16840, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.44512 > 10.10.60.10.443: Flags [S], cksum 0x6e56 (incorrect -> 0xdf94), seq 750985625, win 64240, options [mss 1460,sackOK,TS val 3584895914 ecr 0,nop,wscale 10], length 0
+15:55:36.724852 IP (tos 0x0, ttl 63, id 33984, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.38206 > 10.10.60.10.6514: Flags [S], cksum 0x6e56 (incorrect -> 0x292f), seq 1111342770, win 64240, options [mss 1460,sackOK,TS val 3584897127 ecr 0,nop,wscale 10], length 0
+15:55:37.749698 IP (tos 0x0, ttl 63, id 33985, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.38206 > 10.10.60.10.6514: Flags [S], cksum 0x6e56 (incorrect -> 0x252c), seq 1111342770, win 64240, options [mss 1460,sackOK,TS val 3584898154 ecr 0,nop,wscale 10], length 0
+15:55:38.900808 IP (tos 0x0, ttl 63, id 37713, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.33804 > 10.10.60.10.6514: Flags [S], cksum 0x6e60 (incorrect -> 0x384e), seq 2160314820, win 64240, options [mss 1460,sackOK,TS val 1021149608 ecr 0,nop,wscale 10], length 0
+15:55:39.924624 IP (tos 0x0, ttl 63, id 37714, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.20.33804 > 10.10.60.10.6514: Flags [S], cksum 0x6e60 (incorrect -> 0x345c), seq 2160314820, win 64240, options [mss 1460,sackOK,TS val 1021150618 ecr 0,nop,wscale 10], length 0
+15:55:41.140839 IP (tos 0x0, ttl 63, id 23466, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.32980 > 10.10.60.10.443: Flags [S], cksum 0x6456 (incorrect -> 0xbcd8), seq 3158642585, win 64240, options [mss 1460,sackOK,TS val 2497202373 ecr 0,nop,wscale 10], length 0
+15:55:42.164682 IP (tos 0x0, ttl 63, id 23467, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.32980 > 10.10.60.10.443: Flags [S], cksum 0x6456 (incorrect -> 0xb8b9), seq 3158642585, win 64240, options [mss 1460,sackOK,TS val 2497203428 ecr 0,nop,wscale 10], length 0
+15:55:43.317826 IP (tos 0x0, ttl 63, id 10171, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.37466 > 10.10.60.10.6514: Flags [S], cksum 0x7856 (incorrect -> 0x3de2), seq 2716316570, win 64240, options [mss 1460,sackOK,TS val 2973295738 ecr 0,nop,wscale 10], length 0
+15:55:44.340779 IP (tos 0x0, ttl 63, id 10172, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.37466 > 10.10.60.10.6514: Flags [S], cksum 0x7856 (incorrect -> 0x39ec), seq 2716316570, win 64240, options [mss 1460,sackOK,TS val 2973296752 ecr 0,nop,wscale 10], length 0
+15:55:45.556794 IP (tos 0x0, ttl 63, id 10070, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.48358 > 10.10.60.20.22: Flags [S], cksum 0x6e60 (incorrect -> 0xba9d), seq 459176450, win 64240, options [mss 1460,sackOK,TS val 601402887 ecr 0,nop,wscale 10], length 0
+15:55:46.580759 IP (tos 0x0, ttl 63, id 10071, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.48358 > 10.10.60.20.22: Flags [S], cksum 0x6e60 (incorrect -> 0xb691), seq 459176450, win 64240, options [mss 1460,sackOK,TS val 601403923 ecr 0,nop,wscale 10], length 0
+15:55:47.732850 IP (tos 0x0, ttl 63, id 13554, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.55232 > 10.10.60.20.443: Flags [S], cksum 0x6e60 (incorrect -> 0xcdae), seq 3457322790, win 64240, options [mss 1460,sackOK,TS val 601405086 ecr 0,nop,wscale 10], length 0
+15:55:48.756657 IP (tos 0x0, ttl 63, id 13555, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.55232 > 10.10.60.20.443: Flags [S], cksum 0x6e60 (incorrect -> 0xc9b9), seq 3457322790, win 64240, options [mss 1460,sackOK,TS val 601406099 ecr 0,nop,wscale 10], length 0
+15:55:49.972877 IP (tos 0x0, ttl 63, id 42034, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.53236 > 10.10.60.20.1514: Flags [S], cksum 0x6460 (incorrect -> 0x2337), seq 3207902031, win 64240, options [mss 1460,sackOK,TS val 112555659 ecr 0,nop,wscale 10], length 0
+15:55:50.996733 IP (tos 0x0, ttl 63, id 42035, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.20.10.53236 > 10.10.60.20.1514: Flags [S], cksum 0x6460 (incorrect -> 0x1f25), seq 3207902031, win 64240, options [mss 1460,sackOK,TS val 112556701 ecr 0,nop,wscale 10], length 0
+15:55:52.212832 IP (tos 0x0, ttl 63, id 29843, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.56850 > 10.10.60.20.1515: Flags [S], cksum 0x7860 (incorrect -> 0x13a7), seq 2939878710, win 64240, options [mss 1460,sackOK,TS val 2467339699 ecr 0,nop,wscale 10], length 0
+15:55:53.236628 IP (tos 0x0, ttl 63, id 29844, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.40.10.56850 > 10.10.60.20.1515: Flags [S], cksum 0x7860 (incorrect -> 0x0f7e), seq 2939878710, win 64240, options [mss 1460,sackOK,TS val 2467340764 ecr 0,nop,wscale 10], length 0
+15:55:54.388814 IP (tos 0x0, ttl 63, id 18616, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.40.34872 > 10.10.20.10.443: Flags [S], cksum 0x6474 (incorrect -> 0x3c0c), seq 1367028717, win 64240, options [mss 1460,sackOK,TS val 2174491586 ecr 0,nop,wscale 10], length 0
+15:55:55.412665 IP (tos 0x0, ttl 63, id 18617, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.40.34872 > 10.10.20.10.443: Flags [S], cksum 0x6474 (incorrect -> 0x380e), seq 1367028717, win 64240, options [mss 1460,sackOK,TS val 2174492608 ecr 0,nop,wscale 10], length 0
+15:55:56.628818 IP (tos 0x0, ttl 63, id 4885, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.40.49472 > 10.10.30.10.22: Flags [S], cksum 0x6e74 (incorrect -> 0x132e), seq 4240296187, win 64240, options [mss 1460,sackOK,TS val 4097396814 ecr 0,nop,wscale 10], length 0
+15:55:57.653728 IP (tos 0x0, ttl 63, id 4886, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.40.49472 > 10.10.30.10.22: Flags [S], cksum 0x6e74 (incorrect -> 0x0f2a), seq 4240296187, win 64240, options [mss 1460,sackOK,TS val 4097397842 ecr 0,nop,wscale 10], length 0
+15:55:58.868794 IP (tos 0x0, ttl 63, id 6254, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.40.39388 > 10.10.40.10.5432: Flags [S], cksum 0x7874 (incorrect -> 0xdc13), seq 3075202807, win 64240, options [mss 1460,sackOK,TS val 1161063974 ecr 0,nop,wscale 10], length 0
+15:55:59.892640 IP (tos 0x0, ttl 63, id 6255, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.60.40.39388 > 10.10.40.10.5432: Flags [S], cksum 0x7874 (incorrect -> 0xd7f2), seq 3075202807, win 64240, options [mss 1460,sackOK,TS val 1161065031 ecr 0,nop,wscale 10], length 0
+15:56:22.740862 IP (tos 0x0, ttl 63, id 6959, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.42504 > 10.10.20.10.9999: Flags [S], cksum 0x4656 (incorrect -> 0xdeb1), seq 2946711995, win 64240, options [mss 1460,sackOK,TS val 273504623 ecr 0,nop,wscale 10], length 0
+15:56:23.764900 IP (tos 0x0, ttl 63, id 6960, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.30.10.42504 > 10.10.20.10.9999: Flags [S], cksum 0x4656 (incorrect -> 0xdaba), seq 2946711995, win 64240, options [mss 1460,sackOK,TS val 273505638 ecr 0,nop,wscale 10], length 0
+15:56:24.981800 IP (tos 0x0, ttl 63, id 24479, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.30.10.47952 > 10.10.20.10.9999: [bad udp cksum 0x464b -> 0x54e7!] UDP, length 10
+15:56:27.156788 IP (tos 0x0, ttl 63, id 28305, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.20.10.32918 > 10.10.30.20.9999: [bad udp cksum 0x4655 -> 0x8f97!] UDP, length 10
+15:56:29.396745 IP (tos 0x0, ttl 63, id 14873, offset 0, flags [DF], proto UDP (17), length 38)
+    10.10.40.10.41210 > 10.10.10.10.53: [bad udp cksum 0x464b -> 0x9617!] domain [length 10 < 12] (invalid)
+15:56:31.508817 IP (tos 0x0, ttl 63, id 58453, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.45473 > 10.10.40.10.22: Flags [S], cksum 0x6e56 (incorrect -> 0x5bef), seq 1125278844, win 64240, options [mss 1460,sackOK,TS val 779287356 ecr 0,nop,wscale 10], length 0
+15:56:32.532647 IP (tos 0x0, ttl 63, id 58454, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.50.10.45473 > 10.10.40.10.22: Flags [S], cksum 0x6e56 (incorrect -> 0x57e1), seq 1125278844, win 64240, options [mss 1460,sackOK,TS val 779288394 ecr 0,nop,wscale 10], length 0

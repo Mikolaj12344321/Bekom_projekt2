@@ -1,0 +1,77 @@
+table inet bekom_filter {
+	chain allow_log {
+		counter packets 0 bytes 0 log prefix "BEKOM FW-EDGE ALLOW " group 10
+		accept
+	}
+
+	chain drop_log {
+		counter packets 0 bytes 0
+		limit rate 20/second burst 40 packets log prefix "BEKOM FW-EDGE DROP " group 10
+		drop
+	}
+
+	chain antispoof {
+		iifname "wan0" ip saddr 10.0.0.0/8 jump drop_log
+		iifname "wan0" ip saddr 172.16.0.0/12 jump drop_log
+		iifname "wan0" ip saddr 192.168.0.0/16 jump drop_log
+		iifname "wan0" ip saddr 127.0.0.0/8 jump drop_log
+		iifname "wg-branch" ip saddr != { 10.20.10.0/24, 10.255.1.2 } jump drop_log
+		iifname "wg-cloud" ip saddr != { 10.30.10.0/24, 10.255.2.2 } jump drop_log
+		iifname "wg-remote" ip saddr != 10.40.10.10 jump drop_log
+		iifname "dmz0" ip saddr { 10.20.10.0/24, 10.30.10.0/24, 10.40.10.0/24 } jump drop_log
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		jump antispoof
+		ct state invalid jump drop_log
+		ct state established,related counter packets 0 bytes 0 accept
+		iifname "wan0" ip daddr 192.0.2.10 ip saddr 192.0.2.20 udp dport 51820 ct state new jump allow_log
+		iifname "wan0" ip daddr 192.0.2.10 ip saddr 192.0.2.30 udp dport 51821 ct state new jump allow_log
+		iifname "wan0" ip daddr 192.0.2.10 udp dport 51822 ct state new jump allow_log
+		iifname "dmz0" ip saddr 10.10.50.10 tcp dport 22 ct state new jump allow_log
+		iifname "dmz0" ip saddr 10.10.50.10 icmp type echo-request jump allow_log
+		jump drop_log
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		jump antispoof
+		ct state invalid jump drop_log
+		ct state established,related counter packets 0 bytes 0 accept
+		iifname "wan0" oifname "dmz0" ip daddr 10.10.10.20 tcp dport 443 ct status dnat ct state new jump allow_log
+		iifname "wg-branch" oifname "dmz0" ip saddr 10.20.10.10 ip daddr 10.10.10.20 tcp dport 443 ct state new jump allow_log
+		iifname "wg-cloud" oifname "dmz0" ip saddr 10.30.10.10 ip daddr 10.10.10.20 tcp dport 443 ct state new jump allow_log
+		iifname "wg-remote" oifname "dmz0" ip saddr 10.40.10.10 ip daddr 10.10.10.20 tcp dport 443 ct state new jump allow_log
+		iifname "dmz0" oifname "wg-branch" ip saddr 10.10.10.20 ip daddr 10.20.10.10 tcp dport 8443 ct state new jump allow_log
+		iifname "dmz0" oifname "wg-cloud" ip saddr 10.10.10.20 ip daddr 10.30.10.10 tcp dport 8443 ct state new jump allow_log
+		iifname "dmz0" oifname "wg-remote" ip saddr 10.10.10.20 ip daddr 10.40.10.10 tcp dport 8443 ct state new jump allow_log
+		iifname "dmz0" oifname "wg-branch" ip saddr 10.10.50.10 ip daddr 10.20.10.1 tcp dport 22 ct state new jump allow_log
+		iifname "dmz0" oifname "wg-cloud" ip saddr 10.10.50.10 ip daddr 10.30.10.1 tcp dport 22 ct state new jump allow_log
+		jump drop_log
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid jump drop_log
+		ct state established,related counter packets 0 bytes 0 accept
+		oifname "wan0" ip daddr 192.0.2.20 udp sport 51820 jump allow_log
+		oifname "wan0" ip daddr 192.0.2.30 udp sport 51821 jump allow_log
+		oifname "wan0" udp sport 51822 jump allow_log
+		oifname "dmz0" ip saddr 10.10.10.1 ip daddr 10.10.60.10 tcp dport 6514 ct state new jump allow_log
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		jump drop_log
+	}
+}
+table ip bekom_nat {
+	chain prerouting {
+		type nat hook prerouting priority dstnat; policy accept;
+		iifname "wan0" ip daddr 192.0.2.10 tcp dport 443 counter packets 0 bytes 0 dnat to 10.10.10.20:443
+	}
+
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+	}
+}

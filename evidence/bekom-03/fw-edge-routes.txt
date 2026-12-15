@@ -1,0 +1,7 @@
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1
+10.10.20.0/24 via 10.10.10.254 dev dmz0
+10.10.30.0/24 via 10.10.10.254 dev dmz0
+10.10.40.0/24 via 10.10.10.254 dev dmz0
+10.10.50.0/24 via 10.10.10.254 dev dmz0
+10.10.60.0/24 via 10.10.10.254 dev dmz0
+192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10

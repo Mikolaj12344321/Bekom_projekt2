@@ -1,0 +1,45 @@
+reading from file /tmp/nflog.pcap, link-type NFLOG (Linux netfilter log messages), snapshot length 262144
+15:54:20.244687 IP (tos 0x0, ttl 64, id 13273, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.10.1.49388 > 10.10.60.10.6514: Flags [S], cksum 0x5a4d (incorrect -> 0xdf52), seq 853954492, win 64240, options [mss 1460,sackOK,TS val 3724269725 ecr 0,nop,wscale 10], length 0
+15:54:21.460763 IP (tos 0x0, ttl 63, id 44074, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.57466 > 10.10.10.20.443: Flags [S], cksum 0xd6b0 (incorrect -> 0xa475), seq 188399353, win 64240, options [mss 1460,sackOK,TS val 261690898 ecr 0,nop,wscale 10], length 0
+15:56:01.044837 IP (tos 0x0, ttl 63, id 34492, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.50898 > 10.10.20.10.443: Flags [S], cksum 0xe0a6 (incorrect -> 0x2846), seq 2478218604, win 64240, options [mss 1460,sackOK,TS val 2201143146 ecr 0,nop,wscale 10], length 0
+15:56:02.068634 IP (tos 0x0, ttl 63, id 34493, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.50898 > 10.10.20.10.443: Flags [S], cksum 0xe0a6 (incorrect -> 0x2457), seq 2478218604, win 64240, options [mss 1460,sackOK,TS val 2201144153 ecr 0,nop,wscale 10], length 0
+15:56:03.284829 IP (tos 0x0, ttl 63, id 40721, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.52598 > 10.10.30.10.22: Flags [S], cksum 0xeaa6 (incorrect -> 0xf1de), seq 462021001, win 64240, options [mss 1460,sackOK,TS val 2286362062 ecr 0,nop,wscale 10], length 0
+15:56:04.308698 IP (tos 0x0, ttl 63, id 40722, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.52598 > 10.10.30.10.22: Flags [S], cksum 0xeaa6 (incorrect -> 0xedbe), seq 462021001, win 64240, options [mss 1460,sackOK,TS val 2286363118 ecr 0,nop,wscale 10], length 0
+15:56:05.460818 IP (tos 0x0, ttl 63, id 36171, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.50746 > 10.10.40.10.5432: Flags [S], cksum 0xf4a6 (incorrect -> 0xa9a6), seq 2985139004, win 64240, options [mss 1460,sackOK,TS val 1820924359 ecr 0,nop,wscale 10], length 0
+15:56:06.484621 IP (tos 0x0, ttl 63, id 36172, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.50746 > 10.10.40.10.5432: Flags [S], cksum 0xf4a6 (incorrect -> 0xa594), seq 2985139004, win 64240, options [mss 1460,sackOK,TS val 1820925401 ecr 0,nop,wscale 10], length 0
+15:56:07.636782 IP (tos 0x0, ttl 63, id 22582, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.50264 > 10.10.50.10.22: Flags [S], cksum 0xfea6 (incorrect -> 0x5cbf), seq 991584489, win 64240, options [mss 1460,sackOK,TS val 178226883 ecr 0,nop,wscale 10], length 0
+15:56:08.660672 IP (tos 0x0, ttl 63, id 22583, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.50264 > 10.10.50.10.22: Flags [S], cksum 0xfea6 (incorrect -> 0x58d5), seq 991584489, win 64240, options [mss 1460,sackOK,TS val 178227885 ecr 0,nop,wscale 10], length 0
+15:56:09.876712 IP (tos 0x0, ttl 63, id 10152, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.41234 > 10.10.60.10.443: Flags [S], cksum 0x08a7 (incorrect -> 0x88ae), seq 3575603201, win 64240, options [mss 1460,sackOK,TS val 511165823 ecr 0,nop,wscale 10], length 0
+15:56:10.900692 IP (tos 0x0, ttl 63, id 10153, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.41234 > 10.10.60.10.443: Flags [S], cksum 0x08a7 (incorrect -> 0x8497), seq 3575603201, win 64240, options [mss 1460,sackOK,TS val 511166870 ecr 0,nop,wscale 10], length 0
+15:56:12.052848 IP (tos 0x0, ttl 63, id 33099, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.40806 > 10.10.10.20.443: Flags [S], cksum 0xd6b0 (incorrect -> 0x7748), seq 3587245429, win 64240, options [mss 1460,sackOK,TS val 910183577 ecr 0,nop,wscale 10], length 0
+15:56:13.076666 IP (tos 0x0, ttl 63, id 33100, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.40806 > 10.10.10.20.443: Flags [S], cksum 0xd6b0 (incorrect -> 0x733c), seq 3587245429, win 64240, options [mss 1460,sackOK,TS val 910184613 ecr 0,nop,wscale 10], length 0
+15:56:14.292845 IP (tos 0x0, ttl 63, id 28301, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.55132 > 10.10.10.20.22: Flags [S], cksum 0xd6b0 (incorrect -> 0x1c58), seq 4238080663, win 64240, options [mss 1460,sackOK,TS val 910185803 ecr 0,nop,wscale 10], length 0
+15:56:15.316703 IP (tos 0x0, ttl 63, id 28302, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.55132 > 10.10.10.20.22: Flags [S], cksum 0xd6b0 (incorrect -> 0x183e), seq 4238080663, win 64240, options [mss 1460,sackOK,TS val 910186853 ecr 0,nop,wscale 10], length 0
+15:56:16.404799 IP (tos 0x0, ttl 64, id 40830, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.37550 > 192.0.2.10.22: Flags [S], cksum 0x849d (incorrect -> 0xb1ea), seq 376342283, win 64240, options [mss 1460,sackOK,TS val 261805786 ecr 0,nop,wscale 10], length 0
+15:56:17.429675 IP (tos 0x0, ttl 64, id 40831, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.37550 > 192.0.2.10.22: Flags [S], cksum 0x849d (incorrect -> 0xadc7), seq 376342283, win 64240, options [mss 1460,sackOK,TS val 261806845 ecr 0,nop,wscale 10], length 0
+15:56:18.452853 IP (tos 0x0, ttl 64, id 55999, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.51176 > 192.0.2.10.80: Flags [S], cksum 0x849d (incorrect -> 0x03f4), seq 380172065, win 64240, options [mss 1460,sackOK,TS val 261807884 ecr 0,nop,wscale 10], length 0
+15:56:19.477623 IP (tos 0x0, ttl 64, id 56000, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.51176 > 192.0.2.10.80: Flags [S], cksum 0x849d (incorrect -> 0x0003), seq 380172065, win 64240, options [mss 1460,sackOK,TS val 261808893 ecr 0,nop,wscale 10], length 0
+15:56:20.564828 IP (tos 0x0, ttl 64, id 8437, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.34606 > 192.0.2.10.5432: Flags [S], cksum 0x849d (incorrect -> 0x9075), seq 246191680, win 64240, options [mss 1460,sackOK,TS val 261809978 ecr 0,nop,wscale 10], length 0
+15:56:21.588656 IP (tos 0x0, ttl 64, id 8438, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.100.34606 > 192.0.2.10.5432: Flags [S], cksum 0x849d (incorrect -> 0x8c72), seq 246191680, win 64240, options [mss 1460,sackOK,TS val 261811005 ecr 0,nop,wscale 10], length 0
