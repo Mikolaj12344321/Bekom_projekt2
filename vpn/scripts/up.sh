@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# BEKOM-06: uruchomienie lokalizacji zdalnych i podłączenie do WAN.
+# BEKOM-06/07: lokalizacje zdalne, WAN i tunele site-to-site.
 # Wymaga działającej infrastruktury lokalnej (make up): br-wan i FW-EDGE.
 
 set -Eeuo pipefail
@@ -226,6 +226,10 @@ for FW in "${FIREWALLS[@]}"; do
     echo "[OK] $FW: IP forwarding = 1"
 done
 
+echo "=== ETAP 7: Tunele site-to-site (BEKOM-07) ==="
+
+"$VPN/scripts/s2s-up.sh"
+
 trap - ERR EXIT INT TERM
 
 "${COMPOSE[@]}" ps
@@ -234,4 +238,5 @@ echo
 echo "========================================"
 echo "[OK] Lokalizacje zdalne uruchomione."
 echo "Testy: sudo ./vpn/tests/test-sites.sh"
+echo "       sudo ./vpn/tests/test-s2s.sh"
 echo "========================================"

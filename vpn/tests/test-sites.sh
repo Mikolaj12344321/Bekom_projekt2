@@ -119,11 +119,11 @@ drop_policy() {
 }
 
 udp_conntrack() {
-    # udp_conntrack FIREWALL SRC DPORT
+    # udp_conntrack FIREWALL ADRES_PEER PORT
     # Wpis conntrack powstaje tylko dla pakietu zaakceptowanego przez filtr.
-    docker exec "$1" conntrack -L -p udp \
-        --orig-src "$2" --orig-port-dst "$3" 2>/dev/null |
-        grep -F "dport=$3"
+    # Kierunek dowolny: po BEKOM-07 handshake może zainicjować każda strona.
+    docker exec "$1" conntrack -L -p udp 2>/dev/null |
+        grep -F "=$2 " | grep -F "port=$3 "
 }
 
 udp_send() {
