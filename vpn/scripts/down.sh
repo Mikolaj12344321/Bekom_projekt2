@@ -17,6 +17,17 @@ cd "$ROOT"
 
 echo "=== BEKOM VPN: zatrzymywanie ==="
 
+# Interfejsy tunelowe na FW-EDGE (kontener modułu A) usuwamy jawnie,
+# bo FW-EDGE działa dalej po zatrzymaniu modułu VPN.
+if [[ "$(docker inspect -f '{{.State.Running}}' fw-edge 2>/dev/null)" == "true" ]]; then
+    for IFACE in wg-branch wg-cloud; do
+        if docker exec fw-edge ip link show "$IFACE" >/dev/null 2>&1; then
+            docker exec fw-edge ip link del dev "$IFACE"
+            echo "[OK] FW-EDGE: usunięto $IFACE."
+        fi
+    done
+fi
+
 docker compose -f "$VPN/compose.yaml" down --remove-orphans
 
 ERRORS=0
