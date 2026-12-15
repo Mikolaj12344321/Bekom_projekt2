@@ -1,0 +1,30 @@
+#!/usr/sbin/nft -f
+
+# Host zarządzany - firewall hosta dla SSH (A.SEC.11, BEKOM-09).
+# SSH wyłącznie z JUMP-01. Pozostałe usługi hosta dodaje ich właściciel.
+
+flush ruleset
+
+define JUMP01 = 10.10.50.10
+
+table inet bekom_host {
+
+    chain input {
+        type filter hook input priority filter;
+        policy drop;
+
+        iifname "lo" accept
+        ct state invalid counter drop
+        ct state established,related counter accept
+
+        # F13: administracja wyłącznie z JUMP-01.
+        ip saddr $JUMP01 tcp dport 22 ct state new counter accept
+
+        counter drop
+    }
+
+    chain forward {
+        type filter hook forward priority filter;
+        policy drop;
+    }
+}
