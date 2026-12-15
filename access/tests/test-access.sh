@@ -39,7 +39,17 @@ PASSED=0
 FAILED=0
 TOTAL=0
 
+# KEEP=1: środowisko zostaje po teście (diagnostyka); usunięcie:
+#   sudo docker compose -f access/tests/compose.yaml down
+#   sudo ip link del br-acc-test
+KEEP="${KEEP:-0}"
+
 cleanup() {
+    if [[ "$KEEP" == "1" ]]; then
+        echo
+        echo "[INFO] KEEP=1 - środowisko testowe pozostawione."
+        return 0
+    fi
     echo
     echo "=== Sprzątanie środowiska testowego ==="
     "${COMPOSE[@]}" down --remove-orphans >/dev/null 2>&1
@@ -77,15 +87,50 @@ attach() {
     # attach KONTENER PORT ADRES
     local PID PEER="ta$$"
     PID=$(docker inspect -f '{{.State.Pid}}' "$1")
-    ip link add "$2" type veth peer name "$PEER"
-    ip link set dev "$2" alias BEKOM
-    ip link set dev "$2" master "$BRIDGE"
-    ip link set dev "$PEER" netns "$PID"
-    nsenter -t "$PID" -n ip link set dev "$PEER" name eth0
-    nsenter -t "$PID" -n ip addr add "$3/24" dev eth0
-    nsenter -t "$PID" -n ip link set dev lo up
-    nsenter -t "$PID" -n ip link set dev eth0 up
-    ip link set dev "$2" up
+    {
+        ip link add "$2" type veth peer name "$PEER" &&
+        ip link set dev "$2" alias BEKOM &&
+        ip link set dev "$2" master "$BRIDGE" &&
+        ip link set dev "$PEER" netns "$PID" &&
+        nsenter -t "$PID" -n ip link set dev "$PEER" name eth0 &&
+        nsenter -t "$PID" -n ip addr add "$3/24" dev eth0 &&
+        nsenter -t "$PID" -n ip link set dev lo up &&
+        nsenter -t "$PID" -n ip link set dev eth0 up &&
+        ip link set dev "$2" up
+    } || echo "[ERROR] attach $1 $2 $3 nie powiodło się."
+    echo "[OK] $1: eth0 $3 ($2)"
+}
+
+# Diagnostyka sieci środowiska testowego -> evidence/bekom-09/diag.txt
+diag() {
+    local F="$EVIDENCE/diag.txt" C PID
+    {
+        echo "### $(date -Is) $1"
+        echo "--- host"
+        uname -r
+        lsmod | grep -E '^br_netfilter' || echo "br_netfilter: brak"
+        sysctl net.bridge.bridge-nf-call-iptables \
+               net.bridge.bridge-nf-call-arptables 2>&1
+        echo "--- bridge"
+        ip -d link show "$BRIDGE" | head -n 3
+        bridge link show master "$BRIDGE"
+        bridge fdb show br "$BRIDGE" | grep -v permanent
+        for C in "$ADMIN" "$JUMP" "$TARGET" "$INTRUDER"; do
+            PID=$(docker inspect -f '{{.State.Pid}}' "$C")
+            echo "--- $C (pid $PID)"
+            nsenter -t "$PID" -n ip -br link
+            nsenter -t "$PID" -n ip -br addr
+            nsenter -t "$PID" -n ip neigh
+            nsenter -t "$PID" -n sysctl net.ipv4.conf.eth0.arp_ignore \
+                net.ipv4.conf.eth0.arp_filter net.ipv4.conf.all.rp_filter 2>&1
+        done
+        echo "--- arping ADMIN-01 -> JUMP-01 (L2, bez filtrów inet)"
+        docker exec "$ADMIN" arping -c 2 -w 3 -I eth0 10.10.50.10 2>&1
+        echo "--- ping INTRUDER -> JUMP-01 / TARGET (bez firewalla po stronie intruza)"
+        docker exec "$INTRUDER" ping -c 1 -W 1 10.10.50.10 2>&1 | tail -n 2
+        docker exec "$INTRUDER" ping -c 1 -W 1 10.10.50.1 2>&1 | tail -n 2
+        echo
+    } >> "$F" 2>&1
 }
 
 # ssh_as KONTENER ARGUMENTY... (użytkownik admin, bez interakcji)
@@ -154,7 +199,9 @@ if ! docker image inspect bekom/access-ssh:1.0 >/dev/null 2>&1; then
     "${COMPOSE[@]}" build
 fi
 
-ip link add name "$BRIDGE" type bridge stp_state 0
+# Parametry jak br-wan modułu A (działający przełącznik bez VLAN).
+ip link add name "$BRIDGE" type bridge \
+    vlan_filtering 0 vlan_default_pvid 0 stp_state 0
 ip link set dev "$BRIDGE" alias BEKOM
 sysctl -qw "net.ipv6.conf.$BRIDGE.disable_ipv6=1"
 ip link set dev "$BRIDGE" up
@@ -165,6 +212,11 @@ attach "$ADMIN"    v-acc-admin  10.10.50.20
 attach "$JUMP"     v-acc-jump   10.10.50.10
 attach "$TARGET"   v-acc-target 10.10.50.1
 attach "$INTRUDER" v-acc-intrud 10.10.50.40
+
+rm -f "$EVIDENCE/diag.txt"
+diag "po podłączeniu, przed wdrożeniem"
+echo "--- L2/L3 przed wdrożeniem (intruz -> JUMP-01):"
+docker exec "$INTRUDER" ping -c 1 -W 1 10.10.50.10 2>&1 | tail -n 2
 
 echo
 echo "=== Wdrożenie ==="
@@ -183,6 +235,8 @@ for F in id_ed25519 id_ed25519.pub known_hosts; do
 done
 # Intruz nie ma firewalla stacji administratora.
 nsenter -t "$(docker inspect -f '{{.State.Pid}}' "$INTRUDER")" -n nft flush ruleset
+
+diag "po wdrożeniu (sshd + firewalle hostów)"
 
 echo
 echo "=== A01: Konfiguracja sshd JUMP-01 (sshd -T) ==="
