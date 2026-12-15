@@ -6,11 +6,11 @@
 [OK] Utworzono br-core.
 
 === Stan przełączników ===
-br-2834f2df574e  DOWN           4e:c6:b0:68:ce:6f <NO-CARRIER,BROADCAST,MULTICAST,UP> 
-docker0          DOWN           7a:b7:fd:1a:0e:d1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
-br-wan           DOWN           12:07:9b:4a:29:be <NO-CARRIER,BROADCAST,MULTICAST,UP> 
-br-dmz           DOWN           9a:02:ef:49:99:81 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
-br-core          DOWN           de:ed:04:83:9a:2d <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-2834f2df574e  DOWN           4e:c6:b0:68:ce:6f <NO-CARRIER,BROADCAST,MULTICAST,UP>
+docker0          DOWN           7a:b7:fd:1a:0e:d1 <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-wan           DOWN           12:07:9b:4a:29:be <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-dmz           DOWN           9a:02:ef:49:99:81 <NO-CARRIER,BROADCAST,MULTICAST,UP>
+br-core          DOWN           de:ed:04:83:9a:2d <NO-CARRIER,BROADCAST,MULTICAST,UP>
 
 [OK] Konfiguracja zakończona.
 === Uruchamianie firewalli ===
@@ -111,23 +111,23 @@ VLAN-y: 20 30 40 50 60
 [OK] lan0.60: 10.10.60.1/24
 
 === Interfejsy ===
-lo               UNKNOWN        127.0.0.1/8 
-lan0.20@lan0     UP             10.10.20.1/24 
-lan0.30@lan0     UP             10.10.30.1/24 
-lan0.40@lan0     UP             10.10.40.1/24 
-lan0.50@lan0     UP             10.10.50.1/24 
-lan0.60@lan0     UP             10.10.60.1/24 
-dmz0@if141       UP             10.10.10.254/24 
-lan0@if143       UP             
+lo               UNKNOWN        127.0.0.1/8
+lan0.20@lan0     UP             10.10.20.1/24
+lan0.30@lan0     UP             10.10.30.1/24
+lan0.40@lan0     UP             10.10.40.1/24
+lan0.50@lan0     UP             10.10.50.1/24
+lan0.60@lan0     UP             10.10.60.1/24
+dmz0@if141       UP             10.10.10.254/24
+lan0@if143       UP
 
 === Tablica routingu ===
-default via 10.10.10.1 dev dmz0 
-10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.254 
-10.10.20.0/24 dev lan0.20 proto kernel scope link src 10.10.20.1 
-10.10.30.0/24 dev lan0.30 proto kernel scope link src 10.10.30.1 
-10.10.40.0/24 dev lan0.40 proto kernel scope link src 10.10.40.1 
-10.10.50.0/24 dev lan0.50 proto kernel scope link src 10.10.50.1 
-10.10.60.0/24 dev lan0.60 proto kernel scope link src 10.10.60.1 
+default via 10.10.10.1 dev dmz0
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.254
+10.10.20.0/24 dev lan0.20 proto kernel scope link src 10.10.20.1
+10.10.30.0/24 dev lan0.30 proto kernel scope link src 10.10.30.1
+10.10.40.0/24 dev lan0.40 proto kernel scope link src 10.10.40.1
+10.10.50.0/24 dev lan0.50 proto kernel scope link src 10.10.50.1
+10.10.60.0/24 dev lan0.60 proto kernel scope link src 10.10.60.1
 [OK] FW-INTERNAL skonfigurowany.
 === Konfiguracja FW-EDGE ===
 === Konfiguracja FW-EDGE ===
@@ -138,18 +138,18 @@ default via 10.10.10.1 dev dmz0
 [OK] Trasa do 10.10.60.0/24
 
 === Interfejsy ===
-lo               UNKNOWN        127.0.0.1/8 
-wan0@if137       UP             192.0.2.10/24 
-dmz0@if139       UP             10.10.10.1/24 
+lo               UNKNOWN        127.0.0.1/8
+wan0@if137       UP             192.0.2.10/24
+dmz0@if139       UP             10.10.10.1/24
 
 === Tablica routingu ===
-10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1 
-10.10.20.0/24 via 10.10.10.254 dev dmz0 
-10.10.30.0/24 via 10.10.10.254 dev dmz0 
-10.10.40.0/24 via 10.10.10.254 dev dmz0 
-10.10.50.0/24 via 10.10.10.254 dev dmz0 
-10.10.60.0/24 via 10.10.10.254 dev dmz0 
-192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10 
+10.10.10.0/24 dev dmz0 proto kernel scope link src 10.10.10.1
+10.10.20.0/24 via 10.10.10.254 dev dmz0
+10.10.30.0/24 via 10.10.10.254 dev dmz0
+10.10.40.0/24 via 10.10.10.254 dev dmz0
+10.10.50.0/24 via 10.10.10.254 dev dmz0
+10.10.60.0/24 via 10.10.10.254 dev dmz0
+192.0.2.0/24 dev wan0 proto kernel scope link src 192.0.2.10
 [OK] FW-EDGE skonfigurowany.
 === Konfiguracja parametrów jądra ===
 [OK] Parametry jądra: fw-edge

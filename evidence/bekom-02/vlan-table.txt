@@ -1,4 +1,4 @@
-port              vlan-id  
+port              vlan-id
 br-2834f2df574e   1 PVID Egress Untagged
 docker0           1 PVID Egress Untagged
 v-edge-dmz        10 PVID Egress Untagged
