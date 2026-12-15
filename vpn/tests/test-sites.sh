@@ -61,8 +61,13 @@ addr_is() {
 }
 
 only_addr() {
-    # Interfejs ma dokładnie jeden adres IPv4 (poza lo).
-    [[ "$(docker exec "$1" ip -o -4 addr show scope global | wc -l)" == "1" ]]
+    # only_addr KONTENER [INTERFEJS] - dokładnie jeden adres IPv4
+    # (wszystkie interfejsy poza lo albo wskazany interfejs).
+    if [[ -n "${2:-}" ]]; then
+        [[ "$(docker exec "$1" ip -o -4 addr show dev "$2" | wc -l)" == "1" ]]
+    else
+        [[ "$(docker exec "$1" ip -o -4 addr show scope global | wc -l)" == "1" ]]
+    fi
 }
 
 gw_is() {
@@ -200,7 +205,8 @@ fi
 
 check S02 "BRANCH-01 ma tylko adres lokalizacji" only_addr branch01
 check S02 "CLOUD-01 ma tylko adres lokalizacji" only_addr cloud01
-check S02 "REMOTE-01 ma tylko adres WAN" only_addr remote01
+# REMOTE-01 ma dodatkowo wg0 (BEKOM-08); w WAN wyłącznie jeden adres.
+check S02 "REMOTE-01 eth0 ma tylko adres WAN" only_addr remote01 eth0
 
 echo
 echo "=== S03: Przełączniki i porty ==="

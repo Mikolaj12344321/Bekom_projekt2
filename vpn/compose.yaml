@@ -73,5 +73,11 @@ services:
 
   remote01:
     <<: *host
+    build:
+      context: ./remote
+      dockerfile: Dockerfile
+    image: bekom/vpn-remote:1.0
+    cap_add:
+      - NET_ADMIN
     container_name: remote01
     hostname: remote01
