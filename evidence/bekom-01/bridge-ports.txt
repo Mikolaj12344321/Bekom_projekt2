@@ -1,0 +1,4 @@
+67: v-pc01@if66: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+69: v-pc02@if68: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+71: v-web01@if70: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+73: v-fwint@if72: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 

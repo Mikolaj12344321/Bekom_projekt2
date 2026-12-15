@@ -1,0 +1,54 @@
+name: bekom-l2-tests
+
+x-test-host: &test-host
+  image: alpine:3.22
+  network_mode: none
+  command: ["sleep", "2147483647"]
+  sysctls:
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+services:
+  wan01:
+    <<: *test-host
+    container_name: bekom-test-wan01
+
+  wan02:
+    <<: *test-host
+    container_name: bekom-test-wan02
+
+  dns01:
+    <<: *test-host
+    container_name: bekom-test-dns01
+
+  proxy01:
+    <<: *test-host
+    container_name: bekom-test-proxy01
+
+  web01:
+    <<: *test-host
+    container_name: bekom-test-web01
+
+  pc01:
+    <<: *test-host
+    container_name: bekom-test-pc01
+
+  pc02:
+    <<: *test-host
+    container_name: bekom-test-pc02
+
+  db01:
+    <<: *test-host
+    container_name: bekom-test-db01
+
+  jump01:
+    <<: *test-host
+    container_name: bekom-test-jump01
+
+  siem01:
+    <<: *test-host
+    container_name: bekom-test-siem01
+
+  fwint:
+    <<: *test-host
+    container_name: bekom-test-fwint

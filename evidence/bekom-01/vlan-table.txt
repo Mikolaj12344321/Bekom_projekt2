@@ -1,0 +1,11 @@
+port              vlan-id  
+br-2834f2df574e   1 PVID Egress Untagged
+docker0           1 PVID Egress Untagged
+v-pc01            30 PVID Egress Untagged
+v-pc02            30 PVID Egress Untagged
+v-web01           20 PVID Egress Untagged
+v-fwint           20
+                  30
+                  40
+                  50
+                  60

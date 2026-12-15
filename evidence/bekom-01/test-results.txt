@@ -1,0 +1,220 @@
+=== Tworzenie infrastruktury ===
+=== BEKOM: konfiguracja przełączników ===
+[INFO] Interfejs br-wan już istnieje.
+[INFO] Interfejs br-dmz już istnieje.
+[INFO] Interfejs br-core już istnieje.
+
+=== Stan przełączników ===
+br-2834f2df574e  DOWN           4e:c6:b0:68:ce:6f <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+docker0          DOWN           7a:b7:fd:1a:0e:d1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-wan           DOWN           12:07:9b:4a:29:be <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-dmz           DOWN           9a:02:ef:49:99:81 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-core          DOWN           de:ed:04:83:9a:2d <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+
+[OK] Konfiguracja zakończona.
+ Container bekom-test-pc02  Creating
+ Container bekom-test-wan02  Creating
+ Container bekom-test-pc01  Creating
+ Container bekom-test-db01  Creating
+ Container bekom-test-fwint  Creating
+ Container bekom-test-web01  Creating
+ Container bekom-test-proxy01  Creating
+ Container bekom-test-wan01  Creating
+ Container bekom-test-jump01  Creating
+ Container bekom-test-dns01  Creating
+ Container bekom-test-siem01  Creating
+ Container bekom-test-wan02  Created
+ Container bekom-test-db01  Created
+ Container bekom-test-wan01  Created
+ Container bekom-test-dns01  Created
+ Container bekom-test-web01  Created
+ Container bekom-test-siem01  Created
+ Container bekom-test-pc02  Created
+ Container bekom-test-pc01  Created
+ Container bekom-test-jump01  Created
+ Container bekom-test-proxy01  Created
+ Container bekom-test-fwint  Created
+ Container bekom-test-db01  Starting
+ Container bekom-test-wan02  Starting
+ Container bekom-test-web01  Starting
+ Container bekom-test-proxy01  Starting
+ Container bekom-test-wan01  Starting
+ Container bekom-test-pc01  Starting
+ Container bekom-test-siem01  Starting
+ Container bekom-test-pc02  Starting
+ Container bekom-test-jump01  Starting
+ Container bekom-test-dns01  Starting
+ Container bekom-test-fwint  Starting
+ Container bekom-test-wan02  Started
+ Container bekom-test-dns01  Started
+ Container bekom-test-pc02  Started
+ Container bekom-test-proxy01  Started
+ Container bekom-test-web01  Started
+ Container bekom-test-fwint  Started
+ Container bekom-test-pc01  Started
+ Container bekom-test-siem01  Started
+ Container bekom-test-jump01  Started
+ Container bekom-test-wan01  Started
+ Container bekom-test-db01  Started
+=== Podłączanie hostów ===
+=== Podłączanie bekom-test-wan01 ===
+Bridge: br-wan
+VLAN: 0
+Adres: 192.0.2.100/24
+PID: 34592
+[OK] Podłączono bekom-test-wan01 do br-wan.
+=== Podłączanie bekom-test-wan02 ===
+Bridge: br-wan
+VLAN: 0
+Adres: 192.0.2.101/24
+PID: 34305
+[OK] Podłączono bekom-test-wan02 do br-wan.
+=== Podłączanie bekom-test-dns01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.10/24
+PID: 34341
+[OK] Podłączono bekom-test-dns01 do br-dmz.
+=== Podłączanie bekom-test-proxy01 ===
+Bridge: br-dmz
+VLAN: 10
+Adres: 10.10.10.20/24
+PID: 34422
+[OK] Podłączono bekom-test-proxy01 do br-dmz.
+=== Podłączanie bekom-test-web01 ===
+Bridge: br-core
+VLAN: 20
+Adres: 10.10.20.10/24
+PID: 34500
+[OK] Podłączono bekom-test-web01 do br-core.
+=== Podłączanie bekom-test-pc01 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.10/24
+PID: 34647
+[OK] Podłączono bekom-test-pc01 do br-core.
+=== Podłączanie bekom-test-pc02 ===
+Bridge: br-core
+VLAN: 30
+Adres: 10.10.30.11/24
+PID: 34376
+[OK] Podłączono bekom-test-pc02 do br-core.
+=== Podłączanie bekom-test-db01 ===
+Bridge: br-core
+VLAN: 40
+Adres: 10.10.40.10/24
+PID: 34681
+[OK] Podłączono bekom-test-db01 do br-core.
+=== Podłączanie bekom-test-jump01 ===
+Bridge: br-core
+VLAN: 50
+Adres: 10.10.50.10/24
+PID: 34541
+[OK] Podłączono bekom-test-jump01 do br-core.
+=== Podłączanie bekom-test-siem01 ===
+Bridge: br-core
+VLAN: 60
+Adres: 10.10.60.10/24
+PID: 34609
+[OK] Podłączono bekom-test-siem01 do br-core.
+=== Konfiguracja trunku ===
+=== Konfiguracja trunk ===
+Kontener: bekom-test-fwint
+Bridge: br-core
+Port: v-t-fwint
+Interfejs: lan0
+VLAN-y: 20 30 40 50 60
+[OK] VLAN 20 dodany do trunku.
+[OK] VLAN 30 dodany do trunku.
+[OK] VLAN 40 dodany do trunku.
+[OK] VLAN 50 dodany do trunku.
+[OK] VLAN 60 dodany do trunku.
+[OK] Trunk skonfigurowany.
+=== Tablica VLAN ===
+port              vlan-id  
+br-2834f2df574e   1 PVID Egress Untagged
+docker0           1 PVID Egress Untagged
+v-t-dns01         10 PVID Egress Untagged
+v-t-proxy01       10 PVID Egress Untagged
+v-t-web01         20 PVID Egress Untagged
+v-t-pc01          30 PVID Egress Untagged
+v-t-pc02          30 PVID Egress Untagged
+v-t-db01          40 PVID Egress Untagged
+v-t-jump01        50 PVID Egress Untagged
+v-t-siem01        60 PVID Egress Untagged
+v-t-fwint         20
+                  30
+                  40
+                  50
+                  60
+=== Testy pozytywne ===
+[PASS] wan01 -> 192.0.2.101
+[PASS] dns01 -> 10.10.10.20
+[PASS] pc01 -> 10.10.30.11
+[PASS] web01 -> 10.10.20.1
+[PASS] pc01 -> 10.10.30.1
+[PASS] db01 -> 10.10.40.1
+[PASS] jump01 -> 10.10.50.1
+[PASS] siem01 -> 10.10.60.1
+=== Testy izolacji L2 ===
+[PASS] Izolacja: pc01 -> 10.10.30.100
+[PASS] Izolacja: pc01 -> 10.10.30.101
+[PASS] Izolacja: pc01 -> 10.10.30.102
+[PASS] Izolacja: pc01 -> 10.10.30.103
+[PASS] Izolacja: pc01 -> 10.10.30.104
+[PASS] Izolacja: pc01 -> 10.10.30.105
+
+=== PODSUMOWANIE ===
+PASSED: 14
+FAILED: 0
+TOTAL:  14
+[OK] Wszystkie testy zakończone poprawnie.
+ Container bekom-test-wan02  Stopping
+ Container bekom-test-db01  Stopping
+ Container bekom-test-siem01  Stopping
+ Container bekom-test-fwint  Stopping
+ Container bekom-test-pc02  Stopping
+ Container bekom-test-jump01  Stopping
+ Container bekom-test-web01  Stopping
+ Container bekom-test-wan01  Stopping
+ Container bekom-test-proxy01  Stopping
+ Container bekom-test-pc01  Stopping
+ Container bekom-test-dns01  Stopping
+ Container bekom-test-wan01  Stopped
+ Container bekom-test-wan01  Removing
+ Container bekom-test-wan02  Stopped
+ Container bekom-test-wan02  Removing
+ Container bekom-test-wan01  Removed
+ Container bekom-test-pc02  Stopped
+ Container bekom-test-pc02  Removing
+ Container bekom-test-wan02  Removed
+ Container bekom-test-pc02  Removed
+ Container bekom-test-pc01  Stopped
+ Container bekom-test-fwint  Stopped
+ Container bekom-test-fwint  Removing
+ Container bekom-test-pc01  Removing
+ Container bekom-test-jump01  Stopped
+ Container bekom-test-jump01  Removing
+ Container bekom-test-jump01  Removed
+ Container bekom-test-pc01  Removed
+ Container bekom-test-fwint  Removed
+ Container bekom-test-dns01  Stopped
+ Container bekom-test-dns01  Removing
+ Container bekom-test-db01  Stopped
+ Container bekom-test-db01  Removing
+ Container bekom-test-dns01  Removed
+ Container bekom-test-db01  Removed
+ Container bekom-test-proxy01  Stopped
+ Container bekom-test-proxy01  Removing
+ Container bekom-test-siem01  Stopped
+ Container bekom-test-siem01  Removing
+ Container bekom-test-web01  Stopped
+ Container bekom-test-web01  Removing
+ Container bekom-test-proxy01  Removed
+ Container bekom-test-siem01  Removed
+ Container bekom-test-web01  Removed
+=== BEKOM: usuwanie infrastruktury ===
+[OK] Usunięto br-core.
+[OK] Usunięto br-dmz.
+[OK] Usunięto br-wan.
+[OK] Infrastruktura sieciowa usunięta.

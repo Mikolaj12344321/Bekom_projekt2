@@ -1,0 +1,41 @@
+33:33:00:00:00:01 dev br-core self permanent
+01:00:5e:00:00:6a dev br-core self permanent
+33:33:00:00:00:6a dev br-core self permanent
+01:00:5e:00:00:01 dev br-core self permanent
+de:ed:04:83:9a:2d dev br-core master br-core permanent
+e2:5d:fb:49:e1:b6 dev v-pc01 vlan 30 master br-core 
+3a:fe:9d:7a:4b:b2 dev v-pc01 vlan 30 master br-core permanent
+3a:fe:9d:7a:4b:b2 dev v-pc01 master br-core permanent
+33:33:00:00:00:01 dev v-pc01 self permanent
+01:00:5e:00:00:01 dev v-pc01 self permanent
+33:33:ff:7a:4b:b2 dev v-pc01 self permanent
+33:33:00:00:00:fb dev v-pc01 self permanent
+96:07:63:14:fe:73 dev v-pc02 vlan 30 master br-core 
+b6:e1:fe:74:36:02 dev v-pc02 vlan 30 master br-core permanent
+b6:e1:fe:74:36:02 dev v-pc02 master br-core permanent
+33:33:00:00:00:01 dev v-pc02 self permanent
+01:00:5e:00:00:01 dev v-pc02 self permanent
+33:33:ff:74:36:02 dev v-pc02 self permanent
+33:33:00:00:00:fb dev v-pc02 self permanent
+de:51:6c:42:a4:91 dev v-web01 vlan 20 master br-core 
+52:29:53:28:53:a7 dev v-web01 vlan 20 master br-core permanent
+52:29:53:28:53:a7 dev v-web01 master br-core permanent
+33:33:00:00:00:01 dev v-web01 self permanent
+01:00:5e:00:00:01 dev v-web01 self permanent
+33:33:ff:28:53:a7 dev v-web01 self permanent
+33:33:00:00:00:fb dev v-web01 self permanent
+fe:c7:f9:df:f2:5f dev v-fwint vlan 60 master br-core 
+fe:c7:f9:df:f2:5f dev v-fwint vlan 50 master br-core 
+fe:c7:f9:df:f2:5f dev v-fwint vlan 40 master br-core 
+fe:c7:f9:df:f2:5f dev v-fwint vlan 30 master br-core 
+fe:c7:f9:df:f2:5f dev v-fwint vlan 20 master br-core 
+ca:b3:83:0a:2d:8d dev v-fwint vlan 60 master br-core permanent
+ca:b3:83:0a:2d:8d dev v-fwint vlan 50 master br-core permanent
+ca:b3:83:0a:2d:8d dev v-fwint vlan 40 master br-core permanent
+ca:b3:83:0a:2d:8d dev v-fwint vlan 30 master br-core permanent
+ca:b3:83:0a:2d:8d dev v-fwint vlan 20 master br-core permanent
+ca:b3:83:0a:2d:8d dev v-fwint master br-core permanent
+33:33:00:00:00:01 dev v-fwint self permanent
+01:00:5e:00:00:01 dev v-fwint self permanent
+33:33:ff:0a:2d:8d dev v-fwint self permanent
+33:33:00:00:00:fb dev v-fwint self permanent
