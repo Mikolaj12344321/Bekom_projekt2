@@ -205,9 +205,11 @@ for FW in "${FIREWALLS[@]}"; do
     docker exec -i "$FW" nft -c -f - < "$CONFIG"
     docker exec -i "$FW" nft -f - < "$CONFIG"
 
+    # Wynik zapisywany do zmiennej: grep -q w potoku z pipefail
+    # kończy się przed docker exec, który dostaje SIGPIPE (fałszywy błąd).
     for CHAIN in input output forward; do
-        if ! docker exec "$FW" nft list chain inet bekom_filter "$CHAIN" |
-                grep -q 'policy drop;'; then
+        RULES=$(docker exec "$FW" nft list chain inet bekom_filter "$CHAIN")
+        if ! grep -q 'policy drop;' <<< "$RULES"; then
             echo "[ERROR] $FW: brak polityki DROP w $CHAIN."
             exit 1
         fi
