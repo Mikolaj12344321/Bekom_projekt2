@@ -1,0 +1,26 @@
+--- fw-edge wg-remote ---
+interface: wg-remote
+  public key: OF/oQuj6dMQuieAbMnXOgDTyYLg9NZMsiJw/WZ17xUo=
+  private key: (hidden)
+  listening port: 51822
+
+peer: VaPX28vqJZ/oMzDDN1m7Xvmg6QRKg0hfsdOSX01FjnQ=
+  preshared key: (hidden)
+  endpoint: 192.0.2.40:48005
+  allowed ips: 10.40.10.10/32
+  latest handshake: Now
+  transfer: 660 B received, 572 B sent
+
+--- remote01 wg0 ---
+interface: wg0
+  public key: VaPX28vqJZ/oMzDDN1m7Xvmg6QRKg0hfsdOSX01FjnQ=
+  private key: (hidden)
+  listening port: 48005
+
+peer: OF/oQuj6dMQuieAbMnXOgDTyYLg9NZMsiJw/WZ17xUo=
+  preshared key: (hidden)
+  endpoint: 192.0.2.10:51822
+  allowed ips: 10.40.10.1/32, 10.10.10.20/32
+  latest handshake: Now
+  transfer: 572 B received, 660 B sent
+  persistent keepalive: every 25 seconds
