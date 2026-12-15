@@ -1,9 +1,9 @@
 # Moduł B – VPN i lokalizacje zdalne
 
 Właściciel: Montjoje. Zakres: **BEKOM-06 – lokalizacje zdalne i WAN**,
-**BEKOM-07 – WireGuard site-to-site (A.SEC.1)**.
-Kolejne etapy (BEKOM-08 Remote Access VPN, BEKOM-09 Jump Server)
-rozszerzają ten katalog.
+**BEKOM-07 – WireGuard site-to-site (A.SEC.1)**,
+**BEKOM-08 – Remote Access VPN (A.SEC.2)**.
+BEKOM-09 (Jump Server) rozszerzy ten katalog.
 
 ## 1. Zakres BEKOM-06
 
@@ -75,17 +75,21 @@ vpn/
 ├── compose.yaml
 ├── tunnels.csv                 # parametry tuneli site-to-site
 ├── keys/                       # klucze WireGuard (generowane, poza git)
+├── remote/                     # obraz i firewall hosta REMOTE-01
 ├── firewall/
 │   ├── branch/nftables.conf
 │   └── cloud/nftables.conf
 ├── scripts/
 │   ├── up.sh
 │   ├── down.sh
+│   ├── lib-wg.sh               # wspólne funkcje WireGuard
 │   ├── s2s-up.sh
+│   ├── ra-up.sh
 │   └── connect-site-access.sh
 └── tests/
     ├── test-sites.sh
-    └── test-s2s.sh
+    ├── test-s2s.sh
+    └── test-ra.sh
 scripts/hooks/pre-down/20-vpn.sh   # zatrzymanie modułu przy make down
 ```
 
@@ -95,10 +99,12 @@ Z katalogu głównego repozytorium:
 
 ```bash
 make build                       # buduje obrazy wspólne z modułem A
+                                 # (obraz REMOTE-01 buduje vpn/scripts/up.sh)
 make up                          # infrastruktura lokalna (br-wan, FW-EDGE)
 sudo ./vpn/scripts/up.sh         # lokalizacje zdalne + tunele
 sudo ./vpn/tests/test-sites.sh   # testy BEKOM-06
 sudo ./vpn/tests/test-s2s.sh     # testy BEKOM-07
+sudo ./vpn/tests/test-ra.sh      # testy BEKOM-08
 ```
 
 Zatrzymanie:
@@ -210,3 +216,15 @@ niebieskiej, zielonej, czerwonej i SOC na peerach) oraz nftables
 
 Dowody: `evidence/bekom-07/` – `test-results.txt`, `wan-branch.pcap/.txt`,
 `wg0-branch.pcap/.txt`, `wg-show.txt` (klucze publiczne, bez prywatnych).
+
+## 10. Remote Access VPN (BEKOM-08, A.SEC.2)
+
+REMOTE-01 (`wg0` 10.40.10.10/32) ↔ FW-EDGE (`wg-remote` 10.40.10.1/24,
+UDP 51822). Split tunnel: klient osiąga wyłącznie PROXY-01:443 (F03);
+PROXY-01 osiąga klienta na TCP 8443 (F04). REMOTE-01 ma własny obraz
+(`vpn/remote/Dockerfile`, klient WireGuard) i firewall hosta
+(`vpn/remote/nftables.conf`, input drop).
+
+Projekt, zarządzanie kluczami, porównanie z ZTNA, model operacyjny
+i scenariusze testowe: [docs/vpn/remote-access.md](../docs/vpn/remote-access.md).
+Testy: `vpn/tests/test-ra.sh` → `evidence/bekom-08/`.

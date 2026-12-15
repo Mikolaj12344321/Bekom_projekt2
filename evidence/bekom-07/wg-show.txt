@@ -8,7 +8,7 @@ peer: GlVDMqegHb6ubiK2pRM+VvvfsHAgMX4/W6+/zvONcjU=
   preshared key: (hidden)
   endpoint: 192.0.2.20:51820
   allowed ips: 10.255.1.2/32, 10.20.10.0/24
-  latest handshake: 49 seconds ago
+  latest handshake: 53 seconds ago
   transfer: 1.14 KiB received, 1.06 KiB sent
 
 interface: wg-cloud
@@ -20,8 +20,20 @@ peer: pF31zNDxqN3phOKycja9bBZCvi6Z38w0L/kiE2syy3Q=
   preshared key: (hidden)
   endpoint: 192.0.2.30:51821
   allowed ips: 10.255.2.2/32, 10.30.10.0/24
-  latest handshake: 47 seconds ago
-  transfer: 1.18 KiB received, 1.15 KiB sent
+  latest handshake: 52 seconds ago
+  transfer: 1.14 KiB received, 1.06 KiB sent
+
+interface: wg-remote
+  public key: OF/oQuj6dMQuieAbMnXOgDTyYLg9NZMsiJw/WZ17xUo=
+  private key: (hidden)
+  listening port: 51822
+
+peer: VaPX28vqJZ/oMzDDN1m7Xvmg6QRKg0hfsdOSX01FjnQ=
+  preshared key: (hidden)
+  endpoint: 192.0.2.40:48005
+  allowed ips: 10.40.10.10/32
+  latest handshake: 50 seconds ago
+  transfer: 212 B received, 92 B sent
 
 --- fw-branch ---
 interface: wg0
@@ -33,7 +45,7 @@ peer: o7UlvpSNcOD9/1GdQY2FB8exvaZ685EmIK2mxthQEi8=
   preshared key: (hidden)
   endpoint: 192.0.2.10:51820
   allowed ips: 10.255.1.1/32, 10.10.10.0/24, 10.10.50.0/24
-  latest handshake: 49 seconds ago
+  latest handshake: 53 seconds ago
   transfer: 1.06 KiB received, 1.14 KiB sent
   persistent keepalive: every 25 seconds
 
@@ -47,7 +59,7 @@ peer: cqbjxzH5HAAzeapctOTN+qVtqpfDsmLG3JX+nAI3EFU=
   preshared key: (hidden)
   endpoint: 192.0.2.10:51821
   allowed ips: 10.255.2.1/32, 10.10.10.0/24, 10.10.50.0/24
-  latest handshake: 47 seconds ago
-  transfer: 1.15 KiB received, 1.18 KiB sent
+  latest handshake: 52 seconds ago
+  transfer: 1.06 KiB received, 1.14 KiB sent
   persistent keepalive: every 25 seconds
 
