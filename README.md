@@ -43,6 +43,8 @@ Przed uruchomieniem testów modułowych:
 
 ## Dokumentacja
 
+- [Architektura sieciowa – ARCH.2–ARCH.5](docs/network/architecture.md)
+
 - [Adresacja](docs/addressing.csv)
 - [Macierz przepływów](docs/flows.csv)
 - [Routing](docs/network/routing.md)
