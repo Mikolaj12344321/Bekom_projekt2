@@ -1,0 +1,53 @@
+--- fw-edge ---
+interface: wg-branch
+  public key: o7UlvpSNcOD9/1GdQY2FB8exvaZ685EmIK2mxthQEi8=
+  private key: (hidden)
+  listening port: 51820
+
+peer: GlVDMqegHb6ubiK2pRM+VvvfsHAgMX4/W6+/zvONcjU=
+  preshared key: (hidden)
+  endpoint: 192.0.2.20:51820
+  allowed ips: 10.255.1.2/32, 10.20.10.0/24
+  latest handshake: 49 seconds ago
+  transfer: 1.14 KiB received, 1.06 KiB sent
+
+interface: wg-cloud
+  public key: cqbjxzH5HAAzeapctOTN+qVtqpfDsmLG3JX+nAI3EFU=
+  private key: (hidden)
+  listening port: 51821
+
+peer: pF31zNDxqN3phOKycja9bBZCvi6Z38w0L/kiE2syy3Q=
+  preshared key: (hidden)
+  endpoint: 192.0.2.30:51821
+  allowed ips: 10.255.2.2/32, 10.30.10.0/24
+  latest handshake: 47 seconds ago
+  transfer: 1.18 KiB received, 1.15 KiB sent
+
+--- fw-branch ---
+interface: wg0
+  public key: GlVDMqegHb6ubiK2pRM+VvvfsHAgMX4/W6+/zvONcjU=
+  private key: (hidden)
+  listening port: 51820
+
+peer: o7UlvpSNcOD9/1GdQY2FB8exvaZ685EmIK2mxthQEi8=
+  preshared key: (hidden)
+  endpoint: 192.0.2.10:51820
+  allowed ips: 10.255.1.1/32, 10.10.10.0/24, 10.10.50.0/24
+  latest handshake: 49 seconds ago
+  transfer: 1.06 KiB received, 1.14 KiB sent
+  persistent keepalive: every 25 seconds
+
+--- fw-cloud ---
+interface: wg0
+  public key: pF31zNDxqN3phOKycja9bBZCvi6Z38w0L/kiE2syy3Q=
+  private key: (hidden)
+  listening port: 51821
+
+peer: cqbjxzH5HAAzeapctOTN+qVtqpfDsmLG3JX+nAI3EFU=
+  preshared key: (hidden)
+  endpoint: 192.0.2.10:51821
+  allowed ips: 10.255.2.1/32, 10.10.10.0/24, 10.10.50.0/24
+  latest handshake: 47 seconds ago
+  transfer: 1.15 KiB received, 1.18 KiB sent
+  persistent keepalive: every 25 seconds
+
