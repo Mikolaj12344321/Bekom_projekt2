@@ -1,0 +1,58 @@
+[PASS] hosts/base/entrypoint.sh: poprawna składnia bash -n (LF)
+[PASS] hosts/scripts/build.sh: poprawna składnia bash -n (LF)
+[PASS] hosts/scripts/apply-host-firewalls.sh: poprawna składnia bash -n (LF)
+[PASS] hosts/tests/test-base-hosts.sh: poprawna składnia bash -n (LF)
+[PASS] bekom/host-base:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/host-pc:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/host-vault:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] hosts/pc/nftables.conf: walidacja i załadowanie w jądrze Linux
+[PASS] hosts/vault/nftables.conf: walidacja i załadowanie w jądrze Linux (INPUT/OUTPUT drop)
+[PASS] hosts/compose.yaml: uruchomiono dokładnie pc01, pc02, vault01 (pc01,pc02,vault01)
+[PASS] pc01: network_mode=none
+[PASS] pc01: brak opublikowanych portów na hoście
+[PASS] pc01: brak eth0 przed podłączeniem veth
+[PASS] pc01: sshd działa i nasłuchuje na TCP/22 w network_mode=none
+[PASS] pc01: sysctl ip_forward=0, disable_ipv6=1, send_redirects=0, accept_source_route=0 (0,1,0,0)
+[PASS] pc02: network_mode=none
+[PASS] pc02: brak opublikowanych portów na hoście
+[PASS] pc02: brak eth0 przed podłączeniem veth
+[PASS] pc02: sshd działa i nasłuchuje na TCP/22 w network_mode=none
+[PASS] pc02: sysctl ip_forward=0, disable_ipv6=1, send_redirects=0, accept_source_route=0 (0,1,0,0)
+[PASS] vault01: network_mode=none
+[PASS] vault01: brak opublikowanych portów na hoście
+[PASS] vault01: brak eth0 przed podłączeniem veth
+[PASS] vault01: sshd działa i nasłuchuje na TCP/22 w network_mode=none
+[PASS] vault01: sysctl ip_forward=0, disable_ipv6=1, send_redirects=0, accept_source_route=0 (0,1,0,0)
+[PASS] sshd -T: PermitRootLogin=no, PasswordAuthentication=no, AllowUsers=admin@10.10.50.10
+[PASS] pc01: narzędzie ip
+[PASS] pc01: narzędzie ss
+[PASS] pc01: narzędzie ping
+[PASS] pc01: narzędzie curl
+[PASS] pc01: narzędzie dig
+[PASS] pc01: narzędzie nc
+[PASS] pc01: narzędzie tcpdump
+[PASS] pc01: narzędzie traceroute
+[PASS] pc01: narzędzie nft
+[PASS] pc01: narzędzie openssl
+[PASS] pc01: narzędzie python3
+[PASS] pc01: narzędzie ssh
+[PASS] pc01: narzędzie sshd
+[PASS] pc01: narzędzie psql
+[PASS] pc01: narzędzie smbclient
+[PASS] vault01: narzędzie ip
+[PASS] vault01: narzędzie ss
+[PASS] vault01: narzędzie ping
+[PASS] vault01: narzędzie curl
+[PASS] vault01: narzędzie dig
+[PASS] vault01: narzędzie nc
+[PASS] vault01: narzędzie tcpdump
+[PASS] vault01: narzędzie traceroute
+[PASS] vault01: narzędzie nft
+[PASS] vault01: narzędzie openssl
+[PASS] vault01: narzędzie python3
+[PASS] vault01: narzędzie ssh
+[PASS] vault01: narzędzie sshd
+[PASS] pc01: konta nieuprzywilejowane admin i worker istnieją
+PASSED: 55
+FAILED: 0
+TOTAL:  55
