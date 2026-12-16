@@ -1,0 +1,26 @@
+{
+  "service": "app01",
+  "database": "bekom",
+  "db_user": "app_reader",
+  "count": 3,
+  "records": [
+    {
+      "id": 1,
+      "code": "BEKOM-REC-01",
+      "title": "Rejestr konfiguracji nowego biura",
+      "classification": "INTERNAL"
+    },
+    {
+      "id": 2,
+      "code": "BEKOM-REC-02",
+      "title": "Raport zgodnosci segmentacji sieci",
+      "classification": "CONFIDENTIAL"
+    },
+    {
+      "id": 3,
+      "code": "BEKOM-REC-03",
+      "title": "Harmonogram okien serwisowych SOC",
+      "classification": "INTERNAL"
+    }
+  ]
+}

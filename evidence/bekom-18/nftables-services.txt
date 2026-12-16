@@ -1,0 +1,150 @@
+=== bekom-svcdev-proxy01 ===
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 60 bytes 18606 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr 10.10.0.0/16 tcp dport 443 counter packets 2 bytes 120 drop
+		tcp dport 443 ct state new counter packets 5 bytes 300 accept
+		ip saddr { 10.10.10.0/24, 10.10.50.10 } icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 52 bytes 27032 accept
+		ip daddr 10.10.20.10 tcp dport 443 ct state new counter packets 2 bytes 120 accept
+		ip daddr { 10.20.10.10, 10.30.10.10, 10.40.10.10 } tcp dport 8443 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.10.10 udp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.10.10 tcp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+}
+
+=== bekom-svcdev-web01 ===
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 44 bytes 16183 accept
+		ip saddr { 10.10.10.20, 10.10.30.10, 10.10.30.11, 10.10.60.40 } tcp dport 443 ct state new counter packets 4 bytes 240 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr { 10.10.20.0/24, 10.10.50.10 } icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 44 bytes 20806 accept
+		ip daddr 10.10.30.20 tcp dport 8443 ct state new counter packets 2 bytes 120 accept
+		ip daddr 10.10.60.10 tcp dport 6514 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.20.53 udp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.20.53 tcp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		counter packets 1 bytes 60 drop
+	}
+}
+
+=== bekom-svcdev-app01 ===
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 113 bytes 43885 accept
+		ip saddr { 10.10.20.10, 10.10.60.40 } tcp dport 8443 ct state new counter packets 2 bytes 120 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr { 10.10.30.0/24, 10.10.50.10 } icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 2 bytes 120 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 130 bytes 33289 accept
+		ip daddr 10.10.40.10 tcp dport 5432 ct state new counter packets 8 bytes 480 accept
+		ip daddr 10.10.20.53 udp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.20.53 tcp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.60.20 tcp dport { 1514, 1515 } ct state new counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+}
+
+=== bekom-svcdev-db01 ===
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 118 bytes 26357 accept
+		ip saddr 10.10.30.20 tcp dport 5432 ct state new counter packets 8 bytes 480 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr 10.10.50.10 icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 1 bytes 60 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 99 bytes 39172 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+}
+
+=== bekom-svcdev-shared01 ===
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 32 bytes 5661 accept
+		ip saddr { 10.10.30.10, 10.10.30.11, 10.10.60.40 } tcp dport 445 ct state new counter packets 3 bytes 180 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr { 10.10.20.0/24, 10.10.50.10 } icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 31 bytes 5483 accept
+		ip daddr 10.10.60.10 tcp dport 6514 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.20.53 udp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip daddr 10.10.20.53 tcp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		counter packets 2 bytes 120 drop
+	}
+}

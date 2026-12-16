@@ -1,0 +1,26 @@
+=== proxy01 ===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                       
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=23,fd=7)) 
+tcp   LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=24,fd=6))
+
+=== web01 ===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                       
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=22,fd=7)) 
+tcp   LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=23,fd=6))
+
+=== app01 ===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                      
+tcp   LISTEN 0      5            0.0.0.0:8443      0.0.0.0:*                                
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=23,fd=7))
+
+=== db01 ===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                      
+tcp   LISTEN 0      200          0.0.0.0:5432      0.0.0.0:*                                
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=55,fd=7))
+tcp   LISTEN 0      200             [::]:5432         [::]:*
+
+=== shared01 ===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                       
+tcp   LISTEN 0      50           0.0.0.0:445       0.0.0.0:*    users:(("smbd",pid=27,fd=27))
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=26,fd=7)) 
+tcp   LISTEN 0      50              [::]:445          [::]:*    users:(("smbd",pid=27,fd=26))
