@@ -1,0 +1,57 @@
+[PASS] hosts/services/scripts/init-runtime.sh: poprawna składnia bash -n
+[PASS] hosts/services/scripts/build.sh: poprawna składnia bash -n
+[PASS] hosts/services/scripts/apply-service-firewalls.sh: poprawna składnia bash -n
+[PASS] hosts/services/tests/test-services.sh: poprawna składnia bash -n
+[PASS] hosts/services/proxy/entrypoint.sh: poprawna składnia bash -n
+[PASS] hosts/services/web/entrypoint.sh: poprawna składnia bash -n
+[PASS] hosts/services/app/entrypoint.sh: poprawna składnia bash -n
+[PASS] hosts/services/db/entrypoint.sh: poprawna składnia bash -n
+[PASS] hosts/services/shared/entrypoint.sh: poprawna składnia bash -n
+[PASS] bekom/service-proxy:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/service-proxy:1.0: poprawna składnia /etc/nftables.d/host.nft
+[PASS] bekom/service-web:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/service-web:1.0: poprawna składnia /etc/nftables.d/host.nft
+[PASS] bekom/service-app:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/service-app:1.0: poprawna składnia /etc/nftables.d/host.nft
+[PASS] bekom/service-db:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/service-db:1.0: poprawna składnia /etc/nftables.d/host.nft
+[PASS] bekom/service-shared:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] bekom/service-shared:1.0: poprawna składnia /etc/nftables.d/host.nft
+[PASS] proxy01: uruchamia się w network_mode=none
+[PASS] proxy01: nasłuchuje dokładnie na uzgodnionych portach w network_mode=none
+[PASS] web01: uruchamia się w network_mode=none
+[PASS] web01: nasłuchuje dokładnie na uzgodnionych portach w network_mode=none
+[PASS] app01: uruchamia się w network_mode=none
+[PASS] app01: nasłuchuje dokładnie na uzgodnionych portach w network_mode=none
+[PASS] db01: uruchamia się w network_mode=none
+[PASS] db01: nasłuchuje dokładnie na uzgodnionych portach w network_mode=none
+[PASS] shared01: uruchamia się w network_mode=none
+[PASS] shared01: nasłuchuje dokładnie na uzgodnionych portach w network_mode=none
+[PASS] proxy01: proces roboczy nginx działa na koncie nginx
+[PASS] web01: proces roboczy nginx działa na koncie nginx
+[PASS] app01: proces python3 działa na nieuprzywilejowanym koncie app_svc
+[PASS] db01: proces postgres działa na koncie postgres
+[PASS] PROXY-01 /health zwraca 200 OK po zweryfikowanym TLS
+[PASS] WEB-01 /health zwraca 200 OK po zweryfikowanym TLS
+[PASS] WAN -> PROXY-01 -> WEB-01 (/public): zwraca stronę publiczną po TLS bez dostępu do DB
+[PASS] WAN -> PROXY-01 (/app): odrzucone przez listę źródeł VPN (403 Forbidden) (403)
+[PASS] VPN (10.40.10.10) -> PROXY-01 (/app bez logowania): odrzucone (401 Unauthorized) (401)
+[PASS] Pełny łańcuch VPN -> PROXY-01 -> WEB-01 -> APP-01 -> DB-01 (/app): zwraca 3 rekordy z bazy bekom na koncie app_reader
+[PASS] Łańcuch biurowy PC-01 -> WEB-01 -> APP-01 -> DB-01 (/app): działa po zweryfikowanym TLS
+[PASS] Test negatywny (VLAN 30): bezpośredni ruch PC-01 -> APP-01:8443 zablokowany przez nftables na APP-01
+[PASS] Test negatywny: bezpośredni ruch PC-01 -> DB-01:5432 zablokowany przez nftables na DB-01
+[PASS] Test negatywny (VLAN 10): ruch boczny DNS-01 -> PROXY-01:443 zablokowany przez nftables na PROXY-01
+[PASS] Test negatywny (VLAN 20): ruch boczny SHARED-01 -> WEB-01:443 zablokowany przez nftables na WEB-01
+[PASS] Test negatywny (VLAN 20): ruch boczny WEB-01 -> SHARED-01:445 zablokowany przez nftables na SHARED-01
+[PASS] DB-01 (app_reader): instrukcja SELECT po TLS 1.3 (verify-full) dozwolona
+[PASS] DB-01 (app_reader): instrukcja INSERT odrzucona (tylko SELECT)
+[PASS] DB-01 (app_reader): instrukcja UPDATE odrzucona (tylko SELECT)
+[PASS] DB-01 (app_reader): instrukcja DELETE odrzucona (tylko SELECT)
+[PASS] DB-01 (app_reader): instrukcja DROP odrzucona (tylko SELECT)
+[PASS] DB-01 (pg_hba.conf): zdalne logowanie na konto postgres po sieci odrzucone
+[PASS] SHARED-01: dostęp anonimowy SMB (-N) odrzucony
+[PASS] SHARED-01: przestarzały protokół SMBv1 (NT1) odrzucony
+[PASS] SHARED-01: uwierzytelniony dostęp SMB3 z szyfrowaniem (smb_user) działa
+PASSED: 54
+FAILED: 0
+TOTAL:  54
