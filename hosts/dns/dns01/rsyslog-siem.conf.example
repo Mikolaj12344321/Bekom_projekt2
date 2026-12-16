@@ -1,0 +1,30 @@
+# Szablon przekazywania logów zapytań Unbound po TLS (TCP/6514) do SIEM-01 (10.10.60.10).
+# Aktywowany podczas integracji modułu logowania i SIEM (przepływ F16).
+
+module(load="imfile")
+
+global(
+    DefaultNetstreamDriver="gtls"
+    DefaultNetstreamDriverCAFile="/etc/ssl/bekom/ca.crt"
+)
+
+input(
+    type="imfile"
+    File="/var/log/unbound/unbound.log"
+    Tag="unbound:"
+    Severity="info"
+    Facility="local0"
+)
+
+if ($syslogtag startswith "unbound:") then {
+    action(
+        type="omfwd"
+        Target="10.10.60.10"
+        Port="6514"
+        Protocol="tcp"
+        StreamDriver="gtls"
+        StreamDriverMode="1"
+        StreamDriverAuthMode="x509/name"
+        StreamDriverPermittedPeers="siem01.bekom.test"
+    )
+}

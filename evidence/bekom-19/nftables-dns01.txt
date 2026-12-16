@@ -1,0 +1,27 @@
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 0 bytes 0 accept
+		ip saddr { 10.10.10.20, 10.10.20.53 } udp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip saddr { 10.10.10.20, 10.10.20.53 } tcp dport 53 ct state new counter packets 0 bytes 0 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr { 10.10.10.0/24, 10.10.50.10 } icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 0 bytes 0 accept
+		ip daddr 10.10.60.10 tcp dport 6514 ct state new counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+}
