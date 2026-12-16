@@ -1,0 +1,42 @@
+Dec 16 07:11:32 unbound[25:0] notice: init module 0: iterator
+Dec 16 07:11:32 unbound[25:0] info: start of service (unbound 1.25.2).
+Dec 16 07:11:36 unbound[25:0] query: 10.10.30.10 dns01.bekom.test. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.30.10 dns01.bekom.test. A IN NOERROR 0.000674 0 61
+Dec 16 07:11:36 unbound[25:0] query: 10.10.30.10 proxy01.bekom.test. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.30.10 proxy01.bekom.test. A IN NOERROR 0.000481 0 63
+Dec 16 07:11:36 unbound[25:0] query: 10.10.30.10 web01.bekom.test. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.30.10 web01.bekom.test. A IN NOERROR 0.000550 0 61
+Dec 16 07:11:36 unbound[25:0] query: 10.10.30.10 shared01.bekom.test. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.30.10 shared01.bekom.test. A IN NOERROR 0.000614 0 64
+Dec 16 07:11:37 unbound[25:0] query: 10.10.30.10 dns02.bekom.test. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.30.10 dns02.bekom.test. A IN NOERROR 0.000530 0 61
+Dec 16 07:11:37 unbound[25:0] query: 10.10.30.10 pc01.bekom.test. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.30.10 pc01.bekom.test. A IN NOERROR 0.000599 0 60
+Dec 16 07:11:37 unbound[25:0] query: 10.10.30.10 app01.bekom.test. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.30.10 app01.bekom.test. A IN NOERROR 0.000481 0 61
+Dec 16 07:11:37 unbound[25:0] query: 10.10.30.10 db01.bekom.test. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.30.10 db01.bekom.test. A IN NOERROR 0.000365 0 60
+Dec 16 07:11:38 unbound[25:0] query: 10.10.30.10 vault01.bekom.test. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.30.10 vault01.bekom.test. A IN NOERROR 0.000527 0 63
+Dec 16 07:11:38 unbound[25:0] query: 10.10.30.10 jump01.bekom.test. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.30.10 jump01.bekom.test. A IN NOERROR 0.000484 0 62
+Dec 16 07:11:38 unbound[25:0] query: 10.10.30.10 siem01.bekom.test. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.30.10 siem01.bekom.test. A IN NOERROR 0.000487 0 62
+Dec 16 07:11:38 unbound[25:0] query: 10.10.30.10 branch01.bekom.test. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.30.10 branch01.bekom.test. A IN NOERROR 0.000544 0 64
+Dec 16 07:11:39 unbound[25:0] query: 10.10.30.10 cloud01.bekom.test. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.30.10 cloud01.bekom.test. A IN NOERROR 0.008273 0 63
+Dec 16 07:11:39 unbound[25:0] query: 10.10.30.10 remote01.bekom.test. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.30.10 remote01.bekom.test. A IN NOERROR 0.000464 0 64
+Dec 16 07:11:39 unbound[25:0] query: 10.10.30.10 web-01.bekom.test. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.30.10 web-01.bekom.test. A IN NOERROR 0.000453 0 62
+Dec 16 07:11:39 unbound[25:0] query: 10.10.30.10 20.30.10.10.in-addr.arpa. PTR IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.30.10 20.30.10.10.in-addr.arpa. PTR IN NOERROR 0.000571 0 83
+Dec 16 07:11:40 unbound[25:0] query: 10.10.30.10 scan01.bekom.test. A IN
+Dec 16 07:11:40 unbound[25:0] reply: 10.10.30.10 scan01.bekom.test. A IN NOERROR 0.000504 0 62
+Dec 16 07:11:41 unbound[25:0] query: 10.10.30.10 scan01.bekom.test. A IN
+Dec 16 07:11:41 unbound[25:0] reply: 10.10.30.10 scan01.bekom.test. A IN NOERROR 0.000000 1 62
+Dec 16 07:11:41 unbound[25:0] query: 10.10.30.10 exfil.external.example. A IN
+Dec 16 07:11:41 unbound[25:0] reply: 10.10.30.10 exfil.external.example. A IN NXDOMAIN 0.000480 0 51
+Dec 16 07:11:42 unbound[25:0] query: 10.10.30.10 version.bind. TXT CH
+Dec 16 07:11:42 unbound[25:0] reply: 10.10.30.10 version.bind. TXT CH REFUSED 0.000000 0 41

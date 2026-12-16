@@ -1,0 +1,41 @@
+[PASS] docker compose -f hosts/dns/compose.yaml build
+[PASS] hosts/dns/entrypoint.sh: poprawna składnia bash -n
+[PASS] hosts/dns/scripts/build.sh: poprawna składnia bash -n
+[PASS] hosts/dns/scripts/apply-dns-firewalls.sh: poprawna składnia bash -n
+[PASS] hosts/dns/tests/test-dns.sh: poprawna składnia bash -n
+[PASS] bekom/host-dns:1.0: brak zaszytych kluczy hosta SSH w obrazie
+[PASS] dns01: unbound-checkconf bez błędów
+[PASS] dns01: walidacja i załadowanie nftables w jądrze Linux
+[PASS] dns02: unbound-checkconf bez błędów
+[PASS] dns02: walidacja i załadowanie nftables w jądrze Linux
+[PASS] dns01: uruchamia się w network_mode=none
+[PASS] dns01: unbound (użytkownik unbound, UDP/TCP 53) oraz sshd (TCP 22) działają bez eth0
+[PASS] dns02: uruchamia się w network_mode=none
+[PASS] dns02: unbound (użytkownik unbound, UDP/TCP 53) oraz sshd (TCP 22) działają bez eth0
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): dns01.bekom.test == 10.10.10.10 (10.10.10.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): proxy01.bekom.test == 10.10.10.20 (10.10.10.20)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): web01.bekom.test == 10.10.20.10 (10.10.20.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): shared01.bekom.test == 10.10.20.20 (10.10.20.20)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): dns02.bekom.test == 10.10.20.53 (10.10.20.53)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): pc01.bekom.test == 10.10.30.10 (10.10.30.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): app01.bekom.test == 10.10.30.20 (10.10.30.20)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): db01.bekom.test == 10.10.40.10 (10.10.40.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): vault01.bekom.test == 10.10.40.20 (10.10.40.20)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): jump01.bekom.test == 10.10.50.10 (10.10.50.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): siem01.bekom.test == 10.10.60.10 (10.10.60.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): branch01.bekom.test == 10.20.10.10 (10.20.10.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): cloud01.bekom.test == 10.30.10.10 (10.30.10.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (UDP A): remote01.bekom.test == 10.40.10.10 (10.40.10.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (TCP A): web-01.bekom.test == 10.10.20.10 (10.10.20.10)
+[PASS] PC-01 -> DNS-02 -> DNS-01 (PTR): 10.10.30.20 == app01.bekom.test. (app01.bekom.test.)
+[PASS] PROXY-01 -> DNS-01 (lokalny VLAN 10): web01.bekom.test == 10.10.20.10 (10.10.20.10)
+[PASS] DNS-02 cache: 1. zapytanie przekazane do DNS-01, 2. obsłużone z cache DNS-02 (wpisy na DNS-01: przed=0, po_1=2, po_2=2)
+[PASS] Domena spoza bekom.test: natychmiastowy NXDOMAIN bez wychodzenia do WAN
+[PASS] Ukrycie wersji serwera (CHAOS TXT version.bind)
+[PASS] Test negatywny: bezpośrednie zapytanie PC-01 -> DNS-01 zablokowane
+[PASS] Test negatywny: zapytanie ze strefy RED -> DNS-02 zablokowane
+[PASS] DNS-01: logi zapytań i odpowiedzi zapisane w /var/log/unbound/unbound.log
+[PASS] DNS-02: logi zapytań klienta 10.10.30.10 zapisane w /var/log/unbound/unbound.log
+PASSED: 38
+FAILED: 0
+TOTAL:  38
