@@ -1,0 +1,11 @@
+[PASS] Walidacja tests/matrix_cases.csv wzgledem addressing.csv i flows.csv zwraca kod 0 (rc=0)
+[PASS] Katalog testow pokrywa wszystkie przeplywy F01-F18 oraz F99 (liczba_przypadkow=87)
+[PASS] Scenariusz zgodnej polityki konczy sie kodem wyjscia 0 (rc=0)
+[PASS] Raport JSON zawiera 6 PASS, 0 FAIL i 1 PLANNED ({'PASS': 6, 'FAIL': 0, 'SKIP': 0, 'PLANNED': 1, 'TOTAL': 7})
+[PASS] Test DROP potwierdza precheck=UP oraz inkrementacje licznika nftables drop_log (before=0 after=2)
+[PASS] Wygenerowano results.csv, results.json, summary.md oraz zrzuty nftables
+[PASS] Wylaczona usluga przed testem DROP wykryta jako PRECHECK_SERVICE_DOWN (kod wyjscia 1) (rc=1, actual=PRECHECK_SERVICE_DOWN)
+[PASS] Przepuszczony zakazany ruch wykryty jako FAIL actual=ALLOW (kod wyjscia 1) (rc=1, actual=ALLOW)
+PASSED: 8
+FAILED: 0
+TOTAL:  8
