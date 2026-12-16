@@ -1,0 +1,55 @@
+name: bekom-hosts
+
+x-hardened-host: &hardened-host
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_source_route: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+services:
+
+  host-base:
+    build:
+      context: ./base
+      dockerfile: Dockerfile
+    image: bekom/host-base:1.0
+    network_mode: none
+    deploy:
+      replicas: 0
+
+  pc01:
+    <<: *hardened-host
+    build:
+      context: ./pc
+      dockerfile: Dockerfile
+      additional_contexts:
+        bekom/host-base:1.0: service:host-base
+    image: bekom/host-pc:1.0
+    container_name: pc01
+    hostname: pc01
+
+  pc02:
+    <<: *hardened-host
+    image: bekom/host-pc:1.0
+    depends_on:
+      - pc01
+    container_name: pc02
+    hostname: pc02
+
+  vault01:
+    <<: *hardened-host
+    build:
+      context: ./vault
+      dockerfile: Dockerfile
+      additional_contexts:
+        bekom/host-base:1.0: service:host-base
+    image: bekom/host-vault:1.0
+    container_name: vault01
+    hostname: vault01
