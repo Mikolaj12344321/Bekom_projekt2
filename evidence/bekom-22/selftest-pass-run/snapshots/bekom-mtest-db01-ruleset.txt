@@ -1,0 +1,17 @@
+table inet bekom_filter {
+	chain allow_log {
+		counter packets 1 bytes 60 accept
+	}
+
+	chain drop_log {
+		counter packets 3 bytes 204 drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state established,related accept
+		ip saddr 10.10.30.20 tcp dport 5432 ct state new jump allow_log
+		jump drop_log
+	}
+}
