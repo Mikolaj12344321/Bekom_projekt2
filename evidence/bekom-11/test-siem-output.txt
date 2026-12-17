@@ -1,0 +1,3 @@
+[OK] Wyslano probke plaintext (zweryfikuj, ze 10.10.30.99 NIE pojawilo sie w firewall.log)
+[OK] Wyslano 17 zdarzen mTLS.
+Oczekiwany wynik w alerts.json: alert rule.id=100110 dla 10.10.30.11; BRAK 100110 dla 10.10.30.10 i 10.10.20.10.

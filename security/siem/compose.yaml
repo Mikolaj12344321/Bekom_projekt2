@@ -17,6 +17,7 @@ services:
       - ./certs/siem01.key:/etc/rsyslog-certs/siem01.key:ro
       - siem_logs:/var/log/bekom
     networks:
+      - siem_dev_ingest
       - siem_internal
 
   wazuh-manager:
@@ -35,5 +36,7 @@ volumes:
   siem_logs:
 
 networks:
+  siem_dev_ingest:
+    driver: bridge
   siem_internal:
     internal: true
