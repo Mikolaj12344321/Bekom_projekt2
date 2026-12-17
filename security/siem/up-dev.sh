@@ -7,14 +7,19 @@ cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 docker compose up -d
 
 READY=0
-for _ in $(seq 1 24); do
+for _ in $(seq 1 30); do
+    ST="$(docker exec bekom-wazuh-manager \
+        /var/ossec/bin/wazuh-control status 2>/dev/null || true)"
     if docker exec bekom-wazuh-manager test -s /var/ossec/etc/ossec.conf 2>/dev/null \
-       && docker exec bekom-wazuh-manager /var/ossec/bin/wazuh-control status >/dev/null 2>&1; then
+       && grep -q "wazuh-analysisd is running" <<< "$ST" \
+       && grep -q "wazuh-logcollector is running" <<< "$ST" \
+       && grep -q "wazuh-db is running" <<< "$ST"; then
         READY=1; break
     fi
     sleep 5
 done
 (( READY == 1 )) || { echo "[ERROR] Wazuh nie uruchomil sie w czasie." >&2; exit 1; }
+echo "[OK] Wazuh gotowy."
 
 docker exec siem-collector sh -c \
     'mkdir -p /var/log/bekom && touch /var/log/bekom/firewall.log && chmod 644 /var/log/bekom/firewall.log'
@@ -32,7 +37,12 @@ awk '
   END {
     if (!last) exit 2
     for (i=1; i<=NR; i++) {
-      if (i==last) printf "  <localfile>\n    <log_format>syslog</log_format>\n    <location>/var/log/bekom/firewall.log</location>\n  </localfile>\n"
+      if (i==last) {
+        print "  <localfile>"
+        print "    <log_format>syslog</log_format>"
+        print "    <location>/var/log/bekom/firewall.log</location>"
+        print "  </localfile>"
+      }
       print a[i]
     }
   }' "$CONF" > "$TMP"
