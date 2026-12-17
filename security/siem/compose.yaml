@@ -1,0 +1,39 @@
+name: bekom-siem-dev
+
+services:
+  siem-collector:
+    build:
+      context: ./rsyslog
+      dockerfile: Dockerfile
+    image: bekom/siem-collector:1.0
+    container_name: siem-collector
+    hostname: siem01
+    restart: "no"
+    ports:
+      - "127.0.0.1:6514:6514"
+    volumes:
+      - ./certs/ca.crt:/etc/rsyslog-certs/ca.crt:ro
+      - ./certs/siem01.crt:/etc/rsyslog-certs/siem01.crt:ro
+      - ./certs/siem01.key:/etc/rsyslog-certs/siem01.key:ro
+      - siem_logs:/var/log/bekom
+    networks:
+      - siem_internal
+
+  wazuh-manager:
+    image: ${WAZUH_IMAGE}
+    container_name: bekom-wazuh-manager
+    hostname: wazuh-manager
+    restart: "no"
+    volumes:
+      - ./wazuh/decoders/local_decoder.xml:/var/ossec/etc/decoders/local_decoder.xml:ro
+      - ./wazuh/rules/local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
+      - siem_logs:/var/log/bekom:ro
+    networks:
+      - siem_internal
+
+volumes:
+  siem_logs:
+
+networks:
+  siem_internal:
+    internal: true

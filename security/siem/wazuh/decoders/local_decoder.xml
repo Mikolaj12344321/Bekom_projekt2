@@ -1,0 +1,15 @@
+<decoder name="bekom-firewall">
+  <prematch type="pcre2">^BEKOM (?:FW-EDGE|FW-INTERNAL) (?:ALLOW|DROP)\s+</prematch>
+</decoder>
+
+<decoder name="bekom-firewall-fields">
+  <parent>bekom-firewall</parent>
+  <regex type="pcre2">^BEKOM (FW-EDGE|FW-INTERNAL) (ALLOW|DROP)\s+.*?\bIN=([^\s]*)\s+OUT=([^\s]*)\s+.*?\bSRC=([0-9.]+)\s+DST=([0-9.]+)\s+.*?\bPROTO=([^\s]+)</regex>
+  <order>firewall_id, action, in_if, out_if, srcip, dstip, protocol</order>
+</decoder>
+
+<decoder name="bekom-firewall-ports">
+  <parent>bekom-firewall</parent>
+  <regex type="pcre2">\bSPT=(\d+)\s+DPT=(\d+)</regex>
+  <order>srcport, dstport</order>
+</decoder>
