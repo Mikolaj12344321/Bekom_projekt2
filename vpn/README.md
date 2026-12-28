@@ -1,8 +1,9 @@
 # Moduł B – VPN i lokalizacje zdalne
 
-Właściciel: Montjoje. Zakres bieżący: **BEKOM-06 – lokalizacje zdalne i WAN**.
-Kolejne etapy (BEKOM-07 WireGuard site-to-site, BEKOM-08 Remote Access VPN,
-BEKOM-09 Jump Server) rozszerzają ten katalog.
+Właściciel: Montjoje. Zakres: **BEKOM-06 – lokalizacje zdalne i WAN**,
+**BEKOM-07 – WireGuard site-to-site (A.SEC.1)**.
+Kolejne etapy (BEKOM-08 Remote Access VPN, BEKOM-09 Jump Server)
+rozszerzają ten katalog.
 
 ## 1. Zakres BEKOM-06
 
@@ -12,9 +13,8 @@ BEKOM-09 Jump Server) rozszerzają ten katalog.
 - podłączenie firewalli zdalnych i REMOTE-01 do symulowanego WAN 192.0.2.0/24,
 - polityka bazowa nftables firewalli zdalnych (default drop).
 
-Tunele WireGuard nie są częścią tego etapu. Polityka bazowa dopuszcza już
-ruch UDP WireGuard między firewallami zdalnymi a FW-EDGE (przepływ F01),
-co pozwala zweryfikować ścieżkę WAN przed konfiguracją tuneli.
+Polityka bazowa dopuszcza ruch UDP WireGuard wyłącznie między firewallami
+zdalnymi a FW-EDGE (przepływ F01). Tunele opisuje sekcja 9.
 
 ## 2. Topologia
 
@@ -73,15 +73,19 @@ skrypty modułu czytają ten plik.
 vpn/
 ├── README.md
 ├── compose.yaml
+├── tunnels.csv                 # parametry tuneli site-to-site
+├── keys/                       # klucze WireGuard (generowane, poza git)
 ├── firewall/
 │   ├── branch/nftables.conf
 │   └── cloud/nftables.conf
 ├── scripts/
 │   ├── up.sh
 │   ├── down.sh
+│   ├── s2s-up.sh
 │   └── connect-site-access.sh
 └── tests/
-    └── test-sites.sh
+    ├── test-sites.sh
+    └── test-s2s.sh
 scripts/hooks/pre-down/20-vpn.sh   # zatrzymanie modułu przy make down
 ```
 
@@ -92,8 +96,9 @@ Z katalogu głównego repozytorium:
 ```bash
 make build                       # buduje obrazy wspólne z modułem A
 make up                          # infrastruktura lokalna (br-wan, FW-EDGE)
-sudo ./vpn/scripts/up.sh         # lokalizacje zdalne
+sudo ./vpn/scripts/up.sh         # lokalizacje zdalne + tunele
 sudo ./vpn/tests/test-sites.sh   # testy BEKOM-06
+sudo ./vpn/tests/test-s2s.sh     # testy BEKOM-07
 ```
 
 Zatrzymanie:
@@ -134,5 +139,74 @@ Wyniki: patrz `evidence/bekom-06/` po uruchomieniu testów.
   w uzgodnieniu z modułem A.
 - `make healthcheck` przy uruchomionym module VPN zgłosi FAIL dla liczby
   portów `br-wan` (oczekiwane do czasu BEKOM-24).
-- Interfejsy tunelowe (wiersze `VPN-*` i `REMOTE` w addressing.csv) są
-  pomijane w tym etapie.
+- Tunele są konfigurowane na działającym kontenerze FW-EDGE (moduł A) przez
+  `vpn/scripts/s2s-up.sh`; pliki modułu A nie są zmieniane. Reguły FW-EDGE
+  dla F01, F03, F04 i F13 oraz antyspoofing `wg-branch`/`wg-cloud` pochodzą
+  z `network/firewall/edge/nftables.conf`.
+- F13 (JUMP-01 → adres LAN firewalla zdalnego, TCP 22) ma regułę na
+  FW-BRANCH/FW-CLOUD i FW-EDGE; FW-INTERNAL oraz serwer SSH na firewallach
+  zdalnych – BEKOM-09/25.
+- `test-s2s.sh` uruchamia testową usługę TCP 22 na JUMP-01; po wdrożeniu
+  sshd (BEKOM-09) test zostanie dostosowany.
+
+## 9. WireGuard site-to-site (BEKOM-07, A.SEC.1)
+
+### Topologia i adresacja
+
+Hub-and-spoke: FW-EDGE jest jedynym koncentratorem, brak tunelu
+FW-BRANCH ↔ FW-CLOUD.
+
+```text
+ BRANCH-01 ── FW-BRANCH wg0 10.255.1.2 ══UDP 51820══ wg-branch 10.255.1.1 ─┐
+                                                                         FW-EDGE ── strefa żółta / MGMT
+ CLOUD-01 ─── FW-CLOUD  wg0 10.255.2.2 ══UDP 51821══ wg-cloud  10.255.2.1 ─┘
+```
+
+| Tunel | EDGE | Peer | UDP | AllowedIPs na EDGE | AllowedIPs na peerze |
+|---|---|---|---|---|---|
+| branch | wg-branch 10.255.1.1/30 | FW-BRANCH wg0 10.255.1.2/30 | 51820 | 10.255.1.2/32, 10.20.10.0/24 | 10.255.1.1/32, 10.10.10.0/24, 10.10.50.0/24 |
+| cloud | wg-cloud 10.255.2.1/30 | FW-CLOUD wg0 10.255.2.2/30 | 51821 | 10.255.2.2/32, 10.30.10.0/24 | 10.255.2.1/32, 10.10.10.0/24, 10.10.50.0/24 |
+
+Parametry w `vpn/tunnels.csv`. Trasy: FW-EDGE `10.20.10.0/24 dev wg-branch`,
+`10.30.10.0/24 dev wg-cloud`; peery `10.10.10.0/24` i `10.10.50.0/24 dev wg0`.
+Bez NAT; hosty żółte trafiają do lokalizacji przez bramę domyślną FW-EDGE.
+
+### Przepływy przez tunel
+
+| ID | Ruch | FW-EDGE | Firewall zdalny |
+|---|---|---|---|
+| F03 | BRANCH-01/CLOUD-01 → PROXY-01 TCP 443 | forward wg-* → dmz0 | forward lan0 → wg0 |
+| F04 | PROXY-01 → BRANCH-01/CLOUD-01 TCP 8443 | forward dmz0 → wg-* | forward wg0 → lan0 |
+| F13 | JUMP-01 → 10.20.10.1/10.30.10.1 TCP 22 | forward dmz0 → wg-* | input wg0 |
+
+Wszystko inne jest blokowane na trzech poziomach: AllowedIPs (kryptograficzne
+powiązanie adresu źródłowego z kluczem), trasy (brak tras do stref
+niebieskiej, zielonej, czerwonej i SOC na peerach) oraz nftables
+(antyspoofing `wg0`, default drop).
+
+### Klucze
+
+| Element | Realizacja |
+|---|---|
+| Generowanie | `s2s-up.sh` przy pierwszym uruchomieniu, `wg genkey`/`wg genpsk` w kontenerze FW-EDGE |
+| Przechowywanie | `vpn/keys/` na hoście, katalog 700, pliki 600, wykluczony w `.gitignore` |
+| Separacja | osobna para kluczy dla każdego końca każdego tunelu (EDGE ma inny klucz na `wg-branch` i `wg-cloud`) + PSK na tunel |
+| Przekazanie | `wg setconf` przez stdin – klucz prywatny trafia do jądra, nie do systemu plików kontenera |
+| Rotacja | usunięcie plików tunelu w `vpn/keys/` i ponowne `vpn/scripts/up.sh` |
+| Odebranie dostępu | `wg set wg-<tunel> peer <klucz publiczny> remove` na FW-EDGE i usunięcie plików peera |
+
+### Testy (`vpn/tests/test-s2s.sh`)
+
+| ID | Weryfikacja | Oczekiwanie |
+|---|---|---|
+| T01 | Adresy interfejsów tunelowych | PASS |
+| T02 | Handshake < 180 s na obu końcach obu tuneli | PASS |
+| T03 | AllowedIPs dokładnie wg tabeli, trasy przez interfejsy tunelowe | PASS |
+| T04 | Uprawnienia `vpn/keys`, brak kluczy w repozytorium, 4 różne klucze publiczne | PASS |
+| T05 | F03, F04 przez oba tunele (usługi testowe `probe.py`) | ALLOW |
+| T06 | PCAP: w WAN tylko UDP 51820, brak TCP; TCP 443 widoczny wyłącznie w `wg0` | PASS |
+| T07 | Lokalizacje → WEB-01, DB-01, JUMP-01 przy działającej usłudze (kontrola z autoryzowanego źródła) | DROP |
+| T08 | BRANCH-01 ↔ CLOUD-01 (spoke-to-spoke) | DROP |
+
+Dowody: `evidence/bekom-07/` – `test-results.txt`, `wan-branch.pcap/.txt`,
+`wg0-branch.pcap/.txt`, `wg-show.txt` (klucze publiczne, bez prywatnych).

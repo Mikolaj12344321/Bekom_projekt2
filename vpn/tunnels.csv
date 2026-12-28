@@ -1,0 +1,3 @@
+name,edge_if,edge_ip,port,peer_fw,peer_if,peer_ip,peer_wan,peer_lan,peer_routes
+branch,wg-branch,10.255.1.1/30,51820,fw-branch,wg0,10.255.1.2/30,192.0.2.20,10.20.10.0/24,10.10.10.0/24 10.10.50.0/24
+cloud,wg-cloud,10.255.2.1/30,51821,fw-cloud,wg0,10.255.2.2/30,192.0.2.30,10.30.10.0/24,10.10.10.0/24 10.10.50.0/24

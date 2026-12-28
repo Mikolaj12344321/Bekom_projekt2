@@ -1,0 +1,20 @@
+00:11:18.120935 IP 10.20.10.10.56672 > 10.10.10.20.443: Flags [S], seq 100624544, win 32120, options [mss 1460,sackOK,TS val 199031732 ecr 0,nop,wscale 7], length 0
+00:11:18.121510 IP 10.10.10.20.443 > 10.20.10.10.56672: Flags [S.], seq 966166345, ack 100624545, win 31856, options [mss 1460,sackOK,TS val 409560934 ecr 199031732,nop,wscale 7], length 0
+00:11:18.121541 IP 10.20.10.10.56672 > 10.10.10.20.443: Flags [.], ack 1, win 251, options [nop,nop,TS val 199031732 ecr 409560934], length 0
+00:11:18.121733 IP 10.20.10.10.56672 > 10.10.10.20.443: Flags [P.], seq 1:11, ack 1, win 251, options [nop,nop,TS val 199031733 ecr 409560934], length 10
+00:11:18.121898 IP 10.10.10.20.443 > 10.20.10.10.56672: Flags [.], ack 11, win 249, options [nop,nop,TS val 409560935 ecr 199031733], length 0
+00:11:18.122268 IP 10.10.10.20.443 > 10.20.10.10.56672: Flags [P.], seq 1:9, ack 11, win 249, options [nop,nop,TS val 409560935 ecr 199031733], length 8
+00:11:18.122285 IP 10.20.10.10.56672 > 10.10.10.20.443: Flags [.], ack 9, win 251, options [nop,nop,TS val 199031733 ecr 409560935], length 0
+00:11:18.122342 IP 10.10.10.20.443 > 10.20.10.10.56672: Flags [F.], seq 9, ack 11, win 249, options [nop,nop,TS val 409560935 ecr 199031733], length 0
+00:11:18.122374 IP 10.20.10.10.56672 > 10.10.10.20.443: Flags [F.], seq 11, ack 10, win 251, options [nop,nop,TS val 199031733 ecr 409560935], length 0
+00:11:18.122737 IP 10.10.10.20.443 > 10.20.10.10.56672: Flags [.], ack 12, win 249, options [nop,nop,TS val 409560935 ecr 199031733], length 0
+00:11:18.323108 IP 10.10.10.20.44380 > 10.20.10.10.8443: Flags [S], seq 2665210043, win 32120, options [mss 1460,sackOK,TS val 409561136 ecr 0,nop,wscale 7], length 0
+00:11:18.323140 IP 10.20.10.10.8443 > 10.10.10.20.44380: Flags [S.], seq 2222403003, ack 2665210044, win 31856, options [mss 1460,sackOK,TS val 199031934 ecr 409561136,nop,wscale 7], length 0
+00:11:18.323847 IP 10.10.10.20.44380 > 10.20.10.10.8443: Flags [.], ack 1, win 251, options [nop,nop,TS val 409561136 ecr 199031934], length 0
+00:11:18.323866 IP 10.10.10.20.44380 > 10.20.10.10.8443: Flags [P.], seq 1:11, ack 1, win 251, options [nop,nop,TS val 409561136 ecr 199031934], length 10
+00:11:18.323873 IP 10.20.10.10.8443 > 10.10.10.20.44380: Flags [.], ack 11, win 249, options [nop,nop,TS val 199031935 ecr 409561136], length 0
+00:11:18.324355 IP 10.20.10.10.8443 > 10.10.10.20.44380: Flags [P.], seq 1:9, ack 11, win 249, options [nop,nop,TS val 199031935 ecr 409561136], length 8
+00:11:18.324368 IP 10.20.10.10.8443 > 10.10.10.20.44380: Flags [F.], seq 9, ack 11, win 249, options [nop,nop,TS val 199031935 ecr 409561136], length 0
+00:11:18.324906 IP 10.10.10.20.44380 > 10.20.10.10.8443: Flags [.], ack 9, win 251, options [nop,nop,TS val 409561137 ecr 199031935], length 0
+00:11:18.325169 IP 10.10.10.20.44380 > 10.20.10.10.8443: Flags [F.], seq 11, ack 10, win 251, options [nop,nop,TS val 409561138 ecr 199031935], length 0
+00:11:18.325187 IP 10.20.10.10.8443 > 10.10.10.20.44380: Flags [.], ack 12, win 249, options [nop,nop,TS val 199031936 ecr 409561138], length 0
