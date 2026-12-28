@@ -1,0 +1,40 @@
+name: bekom-access-tests
+
+# Izolowane środowisko testowe BEKOM-09 (bez infrastruktury modułu A).
+# Adresy jak w kontrakcie; target zajmuje adres FW-INTERNAL w MGMT
+# (10.10.50.1) - zarządzany cel z allowlisty JUMP-01.
+
+x-node: &node
+  build:
+    context: ..
+    dockerfile: Dockerfile
+  image: bekom/access-ssh:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+  command: ["sleep", "2147483647"]
+
+services:
+
+  admin:
+    <<: *node
+    container_name: bekom-acctest-admin
+    hostname: admin01
+
+  jump:
+    <<: *node
+    container_name: bekom-acctest-jump
+    hostname: jump01
+
+  target:
+    <<: *node
+    container_name: bekom-acctest-target
+    hostname: managed01
+
+  intruder:
+    <<: *node
+    container_name: bekom-acctest-intruder
+    hostname: intruder

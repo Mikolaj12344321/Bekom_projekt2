@@ -1,0 +1,179 @@
+### 2026-12-16T00:43:33+01:00 po podłączeniu, przed wdrożeniem
+--- host
+6.8.0-31-generic
+br_netfilter: brak
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-arptables: No such file or directory
+--- bridge
+228: br-acc-test: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether f6:68:7d:70:e9:48 brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65535 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.f6:68:7d:70:e9:48 designated_root 8000.f6:68:7d:70:e9:48 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  298.70 vlan_default_pvid 0 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 
+71: v-edge-wan@if70: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+73: v-edge-dmz@if72: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+75: v-int-dmz@if74: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+77: v-int-core@if76: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+79: v-dns01@if78: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+81: v-proxy01@if80: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+83: v-web01@if82: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+85: v-shared01@if84: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+87: v-dns02@if86: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+89: v-pc01@if88: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+91: v-pc02@if90: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+93: v-app01@if92: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+95: v-db01@if94: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+97: v-vault01@if96: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+99: v-jump01@if98: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+101: v-admin01@if100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+103: v-siem01@if102: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+105: v-hids01@if104: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+107: v-nids01@if106: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+109: v-scan01@if108: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+195: v-fwbranch-wan@if194: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+197: v-fwbranch-lan@if196: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-branch state forwarding priority 32 cost 2 
+199: v-branch01@if198: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-branch state forwarding priority 32 cost 2 
+201: v-fwcloud-wan@if200: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+203: v-fwcloud-lan@if202: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-cloud state forwarding priority 32 cost 2 
+205: v-cloud01@if204: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-cloud state forwarding priority 32 cost 2 
+207: v-remote01@if206: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+230: v-acc-admin@if229: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+232: v-acc-jump@if231: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+234: v-acc-target@if233: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+236: v-acc-intrud@if235: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+--- bekom-acctest-admin (pid 55561)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if230       UP             02:86:85:80:f8:e7 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if230       UP             10.10.50.20/24 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- bekom-acctest-jump (pid 55647)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if232       UP             02:41:0f:21:21:4a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if232       UP             10.10.50.10/24 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- bekom-acctest-target (pid 55516)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if234       UP             02:fb:c4:6c:b5:40 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if234       UP             10.10.50.1/24 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- bekom-acctest-intruder (pid 55605)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if236       UP             02:b5:9b:82:c5:ac <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if236       UP             10.10.50.40/24 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- arping ADMIN-01 -> JUMP-01 (L2, bez filtrów inet)
+ARPING 10.10.50.10 from 10.10.50.20 eth0
+Unicast reply from 10.10.50.10 [02:41:0F:21:21:4A]  0.636ms
+Unicast reply from 10.10.50.10 [02:41:0F:21:21:4A]  0.528ms
+Sent 2 probes (1 broadcast(s))
+Received 2 response(s)
+--- ping INTRUDER -> JUMP-01 / TARGET (bez firewalla po stronie intruza)
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.116/0.116/0.116/0.000 ms
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.746/0.746/0.746/0.000 ms
+
+### 2026-12-16T00:43:43+01:00 po wdrożeniu (sshd + firewalle hostów)
+--- host
+6.8.0-31-generic
+br_netfilter: brak
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-arptables: No such file or directory
+--- bridge
+228: br-acc-test: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether f6:68:7d:70:e9:48 brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65535 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.f6:68:7d:70:e9:48 designated_root 8000.f6:68:7d:70:e9:48 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  289.03 vlan_default_pvid 0 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 
+71: v-edge-wan@if70: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+73: v-edge-dmz@if72: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+75: v-int-dmz@if74: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+77: v-int-core@if76: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+79: v-dns01@if78: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+81: v-proxy01@if80: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-dmz state forwarding priority 32 cost 2 
+83: v-web01@if82: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+85: v-shared01@if84: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+87: v-dns02@if86: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+89: v-pc01@if88: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+91: v-pc02@if90: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+93: v-app01@if92: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+95: v-db01@if94: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+97: v-vault01@if96: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+99: v-jump01@if98: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+101: v-admin01@if100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+103: v-siem01@if102: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+105: v-hids01@if104: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+107: v-nids01@if106: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+109: v-scan01@if108: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-core state forwarding priority 32 cost 2 
+195: v-fwbranch-wan@if194: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+197: v-fwbranch-lan@if196: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-branch state forwarding priority 32 cost 2 
+199: v-branch01@if198: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-branch state forwarding priority 32 cost 2 
+201: v-fwcloud-wan@if200: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+203: v-fwcloud-lan@if202: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-cloud state forwarding priority 32 cost 2 
+205: v-cloud01@if204: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-cloud state forwarding priority 32 cost 2 
+207: v-remote01@if206: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 2 
+230: v-acc-admin@if229: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+232: v-acc-jump@if231: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+234: v-acc-target@if233: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+236: v-acc-intrud@if235: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-acc-test state forwarding priority 32 cost 2 
+02:86:85:80:f8:e7 dev v-acc-admin master br-acc-test 
+02:41:0f:21:21:4a dev v-acc-jump master br-acc-test 
+02:fb:c4:6c:b5:40 dev v-acc-target master br-acc-test 
+02:b5:9b:82:c5:ac dev v-acc-intrud master br-acc-test 
+--- bekom-acctest-admin (pid 55561)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if230       UP             02:86:85:80:f8:e7 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if230       UP             10.10.50.20/24 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- bekom-acctest-jump (pid 55647)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if232       UP             02:41:0f:21:21:4a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if232       UP             10.10.50.10/24 
+10.10.50.40 dev eth0 lladdr 02:b5:9b:82:c5:ac REACHABLE 
+10.10.50.20 dev eth0 lladdr 02:86:85:80:f8:e7 STALE 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- bekom-acctest-target (pid 55516)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if234       UP             02:fb:c4:6c:b5:40 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if234       UP             10.10.50.1/24 
+10.10.50.40 dev eth0 lladdr 02:b5:9b:82:c5:ac REACHABLE 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- bekom-acctest-intruder (pid 55605)
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if236       UP             02:b5:9b:82:c5:ac <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if236       UP             10.10.50.40/24 
+10.10.50.1 dev eth0 lladdr 02:fb:c4:6c:b5:40 REACHABLE 
+10.10.50.10 dev eth0 lladdr 02:41:0f:21:21:4a REACHABLE 
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.all.rp_filter = 2
+--- arping ADMIN-01 -> JUMP-01 (L2, bez filtrów inet)
+ARPING 10.10.50.10 from 10.10.50.20 eth0
+Unicast reply from 10.10.50.10 [02:41:0F:21:21:4A]  1.206ms
+Unicast reply from 10.10.50.10 [02:41:0F:21:21:4A]  0.536ms
+Sent 2 probes (1 broadcast(s))
+Received 2 response(s)
+--- ping INTRUDER -> JUMP-01 / TARGET (bez firewalla po stronie intruza)
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+

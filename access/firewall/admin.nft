@@ -1,0 +1,46 @@
+#!/usr/sbin/nft -f
+
+# ADMIN-01 - firewall stacji administratora (A.SEC.11, BEKOM-09).
+# Brak usług przychodzących. Wyjście SSH wyłącznie do JUMP-01:
+# administracja zawsze przez bastion, także gdy sieć by na to pozwalała.
+
+flush ruleset
+
+define JUMP01 = 10.10.50.10
+
+table inet bekom_host {
+
+    chain input {
+        type filter hook input priority filter;
+        policy drop;
+
+        iifname "lo" accept
+        ct state invalid counter drop
+        ct state established,related counter accept
+
+        counter drop
+    }
+
+    chain forward {
+        type filter hook forward priority filter;
+        policy drop;
+    }
+
+    chain output {
+        type filter hook output priority filter;
+        policy drop;
+
+        oifname "lo" accept
+        ct state invalid counter drop
+        ct state established,related counter accept
+
+        # F12: ADMIN-01 -> JUMP-01 SSH.
+        oifname "eth0" ip daddr $JUMP01 tcp dport 22 \
+            ct state new counter accept
+
+        oifname "eth0" ip daddr $JUMP01 icmp type echo-request \
+            counter accept
+
+        counter drop
+    }
+}
