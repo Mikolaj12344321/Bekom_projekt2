@@ -26,13 +26,15 @@
 | make help | Lista poleceń |
 | make preflight | Weryfikacja wymagań |
 | make build | Budowanie obrazów |
-| make up | Uruchomienie |
+| make up | Uruchomienie centrali, VPN i usług biznesowych |
+| make up-local | Uruchomienie samej centrali z usługami |
 | make down | Zatrzymanie |
 | make restart | Ponowne uruchomienie |
 | make status | Diagnostyka |
 | make healthcheck | Kontrola gotowości |
 | make logs | Logi kontenerów |
-| make test | Testy sieciowe |
+| make test | Izolowane testy sieciowe (po make down) |
+| make test-integration | Test rzeczywistych usług po make up |
 
 ## Testowanie
 
@@ -51,13 +53,21 @@ Przed uruchomieniem testów modułowych:
 - [Firewalle](docs/network/firewall.md)
 - [Orkiestracja](docs/network/orchestration.md)
 
-## Aktualny zakres
+## Integracja usług i VPN
 
-Bazowa infrastruktura lokalna obejmuje 18 kontenerów,
-2 firewalle, 3 przełączniki i 6 VLAN-ów.
+`make up` uruchamia centralę (18 kontenerów) oraz trzy lokalizacje
+zdalne (5 kontenerów). Kontenery są przyłączane przez veth do
+przełączników Linux bridge, bez domyślnych sieci Docker i portów
+publikowanych na hoście. Uruchamiane są DNS, HTTPS, PostgreSQL, SMB,
+WireGuard oraz administracja SSH przez jump server. HIDS, NIDS i skaner
+pozostają elementami projektowymi; integracja monitoringu SIEM jest
+osobnym krokiem.
 
-Właściwe usługi aplikacyjne, VPN oraz monitoring są
-integrowane jako osobne moduły.
+`make up-local` pomija VPN i jego usługi; w tym trybie należy użyć
+`sudo env BEKOM_LOCAL_ONLY=1 ./scripts/healthcheck.sh` oraz
+`sudo ./tests/test-integration.sh --local-only`.
+
+Szczegóły uruchomienia i weryfikacji: [Integracja laboratorium](docs/integration.md).
 
 ## Materiały dowodowe
 

@@ -47,6 +47,7 @@ echo "=== Wymagane narzędzia ==="
 for CMD in \
     docker \
     ip \
+    ss \
     bridge \
     nsenter \
     nft \

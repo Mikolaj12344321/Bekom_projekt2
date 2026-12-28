@@ -138,7 +138,30 @@ check "br-dmz: VLAN filtering włączony" \
 check "br-core: VLAN filtering włączony" \
     bridge_filtering br-core 1
 
-check "br-wan: 1 port" bridge_ports br-wan 1
+# W trybie lokalnym nie ma jeszcze zdalnych lokalizacji.
+if [[ "${BEKOM_LOCAL_ONLY:-0}" != 1 ]]; then
+    check "br-wan: 4 porty" bridge_ports br-wan 4
+    for BRIDGE in br-branch br-cloud; do
+        check "$BRIDGE: istnieje i należy do BEKOM" bridge_exists "$BRIDGE"
+        check "$BRIDGE: VLAN filtering włączony" bridge_filtering "$BRIDGE" 1
+        check "$BRIDGE: 2 porty" bridge_ports "$BRIDGE" 2
+    done
+    for HOST in fw-branch fw-cloud branch01 cloud01 remote01; do
+        check "$HOST: kontener działa" container_running "$HOST"
+        check "$HOST: network_mode=none" network_none "$HOST"
+    done
+    for FW in fw-branch fw-cloud; do
+        check "$FW: IP forwarding" forwarding_enabled "$FW"
+        for CHAIN in input output forward; do
+            check "$FW: $CHAIN policy DROP" drop_policy "$FW" "$CHAIN"
+        done
+    done
+    for IFACE in wg-branch wg-cloud wg-remote; do
+        check "FW-EDGE: $IFACE istnieje" docker exec fw-edge ip link show "$IFACE"
+    done
+else
+    check "br-wan: 1 port" bridge_ports br-wan 1
+fi
 check "br-dmz: 4 porty" bridge_ports br-dmz 4
 check "br-core: 15 portów" bridge_ports br-core 15
 

@@ -1,0 +1,72 @@
+# Uruchomienie i weryfikacja zintegrowanego laboratorium
+
+## Zakres integracji
+
+Główny plik Compose uruchamia obrazy modułów `hosts/`, `access/`
+i `network/`, zachowując adresację oraz porty access z `docs/addressing.csv`.
+`scripts/up.sh` uruchamia następnie moduł VPN (trzy tunele WireGuard).
+Firewall hosta jest konfigurowany przed dołączeniem veth; osobny tryb
+`managed-ssh` wdraża SSH bez kasowania reguł nftables urządzenia.
+Reguły FW-INTERNAL F13 obejmują także adresy LAN firewalli zdalnych.
+
+Usługi zdalne F04 udostępniają jedynie stan `/health` po HTTPS/8443
+na adresach prywatnych. Jest to minimalny demonstrator przyjętego
+w projekcie przepływu, nie usługa biznesowa przechowująca dane.
+
+PKI i hasła są generowane lokalnie i nie wchodzą do kontekstu budowania
+obrazów. Każda usługa otrzymuje tylko swój klucz, certyfikat, publiczny
+certyfikat CA i niezbędne poświadczenia. Administracja wymaga klucza
+użytkownika admin z ADMIN-01, przejścia przez JUMP-01 oraz przypiętego
+klucza serwera. Dostęp do powłoki nie oznacza uprawnień root.
+
+## Uruchomienie
+
+Na Ubuntu 24.04 z Docker Engine i Docker Compose v2:
+
+```bash
+make preflight
+make build
+make up
+make status
+make healthcheck
+```
+
+Budowanie obrazów może wymagać dostępu do rejestrów i repozytoriów
+pakietów. Po starcie komunikacja usług odbywa się w izolowanej topologii.
+Uruchomienie zakończy się niepowodzeniem i sprzątaniem, jeśli etap
+konfiguracji nie powiedzie się. Danych środowiska nie należy traktować
+jako trwałych zasobów produkcyjnych.
+
+## Odbiór techniczny zakresu BEKOM-23–25
+
+```bash
+mkdir -p evidence/integration
+set -o pipefail
+sudo ./scripts/status.sh 2>&1 | tee evidence/integration/status.txt
+sudo ./tests/test-integration.sh 2>&1 | tee evidence/integration/hosts-vpn-access.txt
+python3 tests/run_matrix.py --validate-only
+```
+
+Test integracyjny sprawdza realne nasłuchy i odpowiedzi, weryfikuje
+certyfikaty usług oraz przejście przez ProxyJump. Negatywne testy TCP
+wymagają działającej usługi docelowej i timeoutu, nie uznają błędu
+lokalnego ani odmowy połączenia za udowodniony DROP. Stare testy
+modułu VPN uruchamiają zastępcze serwery na portach zajętych przez
+rzeczywiste usługi; nie należy ich stosować na zintegrowanym
+środowisku. Macierz końcowa wymaga odrębnego odbioru.
+
+Nie generujemy fałszywych odbiorników w SOC. SIEM, korelacja i komplet
+macierzy wymagają etapu BEKOM-26–28. HIDS, NIDS i skaner pozostają
+w zakresie projektowym; usługi na tych hostach nie są jeszcze wdrażane.
+
+## Sprzątanie
+
+```bash
+make down
+```
+
+Usuwane są wyłącznie kontenery modułów i przełączniki oznaczone jako
+BEKOM. Klucze, certyfikaty i hasła runtime pozostają lokalne; nie należy
+ich dodawać do Git ani archiwum dowodowego. Aby ponownie wygenerować
+całą PKI, administrator musi najpierw zatrzymać środowisko i świadomie
+usunąć lokalny katalog runtime wraz z poświadczeniami.

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+# Poczekaj na gotowość oryginalnych entrypointów (zwłaszcza initdb).
+# To eliminuje wyścig z restartem sshd w deploy.sh.
+wait_port() {
+    local c="$1" port="$2" proto="${3:-t}" pid sockets
+    for ((i=0; i<90; i++)); do
+        pid=$(docker inspect -f '{{.State.Pid}}' "$c")
+        if (( pid <= 0 )); then
+            docker logs --tail 40 "$c" >&2
+            return 1
+        fi
+        sockets=$(nsenter -t "$pid" -n ss -H -l -n "-$proto" "sport = :$port")
+        if [[ -n "$sockets" ]]; then return 0; fi
+        sleep 1
+    done
+    echo "[ERROR] $c: brak nasłuchu $port" >&2
+    docker logs --tail 40 "$c" >&2
+    return 1
+}
+for host in dns01 dns02 pc01 pc02 vault01 proxy01 web01 app01 db01 shared01; do
+    wait_port "$host" 22
+done
+wait_port dns01 53 u
+wait_port dns02 53 u
+wait_port proxy01 443
+wait_port web01 443
+wait_port app01 8443
+wait_port db01 5432
+wait_port shared01 445
+
+# Uruchamiane przed dołączeniem veth. Reguły używają iifname/oifname.
+./hosts/scripts/apply-host-firewalls.sh
+./hosts/dns/scripts/apply-dns-firewalls.sh
+./hosts/services/scripts/apply-service-firewalls.sh
+./access/scripts/deploy.sh admin admin01
+./access/scripts/deploy.sh jump jump01 admin01
+for host in dns01 proxy01 web01 shared01 dns02 pc01 pc02 app01 db01 vault01 fw-edge fw-internal; do
+    ./access/scripts/deploy.sh managed-ssh "$host" admin01
+done
+# Hosty SOC pozostają szkieletami do integracji monitoringu; żadnych
+# fikcyjnych nasłuchów. Dostęp wyłącznie administracyjny.
+for host in siem01 hids01 nids01 scan01; do
+    ./access/scripts/deploy.sh managed "$host" admin01
+done

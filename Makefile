@@ -4,14 +4,16 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 .PHONY: help preflight build up down restart status healthcheck logs \
-        test test-vlan test-routing test-firewall check-stopped
+        test test-vlan test-routing test-firewall check-stopped test-integration
 
 help:
 	@echo "BEKOM - zarządzanie infrastrukturą"
 	@echo ""
 	@echo "make preflight      - sprawdzenie środowiska"
 	@echo "make build          - budowanie obrazów"
-	@echo "make up             - uruchomienie infrastruktury"
+	@echo "make up             - uruchomienie centrali i VPN"
+	@echo "make up-local       - uruchomienie samej centrali"
+	@echo "make test-integration - test rzeczywistych usług i VPN"
 	@echo "make down           - zatrzymanie infrastruktury"
 	@echo "make restart        - ponowne uruchomienie"
 	@echo "make status         - stan infrastruktury"
@@ -26,10 +28,14 @@ preflight:
 	sudo ./scripts/preflight.sh
 
 build:
-	sudo docker compose build
+	sudo ./scripts/build.sh
 
 up:
 	sudo ./scripts/up.sh
+
+.PHONY: up-local
+up-local:
+	sudo ./scripts/up.sh --local-only
 
 down:
 	sudo ./scripts/down.sh
@@ -46,13 +52,14 @@ healthcheck:
 
 logs:
 	sudo docker compose logs --tail=100
+	sudo docker compose -f vpn/compose.yaml logs --tail=100
 
 check-stopped:
 	@if [ -n "$$(sudo docker compose ps -aq)" ]; then \
 		echo "[ERROR] Najpierw wykonaj make down."; \
 		exit 1; \
 	fi
-	@for BRIDGE in br-wan br-dmz br-core; do \
+	@for BRIDGE in br-wan br-dmz br-core br-branch br-cloud; do \
 		if ip link show "$$BRIDGE" >/dev/null 2>&1; then \
 			echo "[ERROR] Istnieje $$BRIDGE."; \
 			exit 1; \
@@ -76,3 +83,6 @@ test:
 	$(MAKE) test-vlan
 	$(MAKE) test-routing
 	$(MAKE) test-firewall
+
+test-integration:
+	sudo ./tests/test-integration.sh

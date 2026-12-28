@@ -6,6 +6,7 @@
 #   deploy.sh admin   KONTENER
 #   deploy.sh jump    KONTENER KONTENER_ADMIN
 #   deploy.sh managed KONTENER KONTENER_ADMIN
+#   deploy.sh managed-ssh KONTENER KONTENER_ADMIN (bez zmiany nftables)
 #   deploy.sh known-hosts KONTENER_ADMIN ADRES=KONTENER...
 #
 # Klucz użytkownika admin powstaje na ADMIN-01 i nie opuszcza go:
@@ -65,6 +66,7 @@ sshd_role() {
     running "$ADMIN"
 
     docker exec "$C" sh -c '
+        mkdir -p /run/sshd /var/log
         [ -s /etc/ssh/ssh_host_ed25519_key ] ||
             ssh-keygen -q -t ed25519 -N "" -f /etc/ssh/ssh_host_ed25519_key
         rm -f /etc/ssh/ssh_host_rsa_key* /etc/ssh/ssh_host_ecdsa_key*
@@ -82,7 +84,9 @@ sshd_role() {
     docker exec "$C" /usr/sbin/sshd -t
 
     docker exec "$C" sh -c '
-        [ -f /run/sshd.pid ] && kill "$(cat /run/sshd.pid)" 2>/dev/null
+        if [ -f /run/sshd.pid ]; then
+            kill "$(cat /run/sshd.pid)" 2>/dev/null || true
+        fi
         sleep 0.3
         /usr/sbin/sshd -E /var/log/sshd.log
     '
@@ -112,6 +116,11 @@ case "$CMD" in
         # Klucz: tylko przekierowanie portów (ProxyJump), tylko z ADMIN-01.
         sshd_role jump "$1" "$2" "restrict,port-forwarding,from=\"$ADMIN01_IP\""
         firewall "$1" "$ACCESS/firewall/jump.nft"
+        ;;
+
+    managed-ssh)
+        # Zachowaj istniejące reguły urządzenia (np. routera lub usługi).
+        sshd_role managed "$1" "$2" "restrict,pty,from=\"$JUMP01_IP\""
         ;;
 
     managed)
