@@ -1,0 +1,19 @@
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 0 bytes 0 accept
+		ip saddr 10.10.50.10 tcp dport 22 ct state new counter packets 0 bytes 0 accept
+		ip saddr { 10.10.30.0/24, 10.10.50.10 } icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}

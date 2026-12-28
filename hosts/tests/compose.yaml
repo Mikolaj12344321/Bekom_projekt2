@@ -1,0 +1,57 @@
+name: bekom-hosts-tests
+
+x-test-host: &test-host
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_source_route: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+services:
+
+  pc01:
+    <<: *test-host
+    image: bekom/host-pc:1.0
+    container_name: bekom-hosttest-pc01
+    hostname: pc01
+
+  pc02:
+    <<: *test-host
+    image: bekom/host-pc:1.0
+    container_name: bekom-hosttest-pc02
+    hostname: pc02
+
+  vault01:
+    <<: *test-host
+    image: bekom/host-vault:1.0
+    container_name: bekom-hosttest-vault01
+    hostname: vault01
+
+  red-peer:
+    <<: *test-host
+    image: bekom/host-base:1.0
+    container_name: bekom-hosttest-redpeer
+    hostname: db01-sim
+
+  jump-sim:
+    <<: *test-host
+    image: bekom/host-base:1.0
+    container_name: bekom-hosttest-jump
+    hostname: jump01-sim
+
+  router-sim:
+    image: bekom/host-base:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv4.ip_forward: "1"
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    container_name: bekom-hosttest-router
+    hostname: fw-sim

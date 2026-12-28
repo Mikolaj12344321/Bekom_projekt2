@@ -1,0 +1,14 @@
+addressfamily inet
+allowagentforwarding no
+allowtcpforwarding no
+allowusers admin@10.10.50.10
+authenticationmethods publickey
+disableforwarding yes
+kbdinteractiveauthentication no
+listenaddress 0.0.0.0:22
+loglevel VERBOSE
+passwordauthentication no
+permitrootlogin no
+port 22
+pubkeyauthentication yes
+x11forwarding no
