@@ -1,0 +1,201 @@
+
+Starting wazuh-logtest v4.14.11
+Type one log per line
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:01 fw-edge bekom-fw: BEKOM FW-EDGE ALLOW IN=wan0 OUT=dmz0 SRC=192.0.2.100 DST=10.10.10.20 LEN=60 PROTO=TCP SPT=51234 DPT=443'
+	timestamp: 'Dec 17 20:35:01'
+	hostname: 'fw-edge'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'ALLOW'
+	dstip: '10.10.10.20'
+	dstport: '443'
+	firewall_id: 'FW-EDGE'
+	in_if: 'wan0'
+	out_if: 'dmz0'
+	protocol: 'TCP'
+	srcip: '192.0.2.100'
+	srcport: '51234'
+
+**Phase 3: Completed filtering (rules).
+	id: '100101'
+	level: '3'
+	description: 'BEKOM FW-EDGE ALLOW 192.0.2.100:51234 -> 10.10.10.20:443 (TCP)'
+	groups: '['bekom_firewall']'
+	firedtimes: '1'
+	mail: 'False'
+
+**Alert to be generated.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:02 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP IN=lan0.30 OUT=lan0.40 SRC=10.10.30.88 DST=10.10.40.10 LEN=84 PROTO=ICMP TYPE=8 CODE=0'
+	timestamp: 'Dec 17 20:35:02'
+	hostname: 'fw-internal'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'DROP'
+	dstip: '10.10.40.10'
+	firewall_id: 'FW-INTERNAL'
+	in_if: 'lan0.30'
+	out_if: 'lan0.40'
+	protocol: 'ICMP'
+	srcip: '10.10.30.88'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '7'
+	description: 'BEKOM matrix violation: GREEN -> RED blocked from 10.10.30.88 to 10.10.40.10:'
+	groups: '['bekom_firewall']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:03 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP IN=lan0.30 OUT=lan0.40 SRC=10.10.30.90 DST=10.10.40.10 LEN=60 PROTO=TCP SPT=44000 DPT=5432'
+	timestamp: 'Dec 17 20:35:03'
+	hostname: 'fw-internal'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'DROP'
+	dstip: '10.10.40.10'
+	dstport: '5432'
+	firewall_id: 'FW-INTERNAL'
+	in_if: 'lan0.30'
+	out_if: 'lan0.40'
+	protocol: 'TCP'
+	srcip: '10.10.30.90'
+	srcport: '44000'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '7'
+	description: 'BEKOM matrix violation: GREEN -> RED blocked from 10.10.30.90 to 10.10.40.10:5432'
+	groups: '['bekom_firewall']'
+	firedtimes: '2'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:04 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP IN=lan0.30 OUT=lan0.40 SRC=10.10.30.90 DST=10.10.40.10 LEN=60 PROTO=TCP SPT=44001 DPT=5432'
+	timestamp: 'Dec 17 20:35:04'
+	hostname: 'fw-internal'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'DROP'
+	dstip: '10.10.40.10'
+	dstport: '5432'
+	firewall_id: 'FW-INTERNAL'
+	in_if: 'lan0.30'
+	out_if: 'lan0.40'
+	protocol: 'TCP'
+	srcip: '10.10.30.90'
+	srcport: '44001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '7'
+	description: 'BEKOM matrix violation: GREEN -> RED blocked from 10.10.30.90 to 10.10.40.10:5432'
+	groups: '['bekom_firewall']'
+	firedtimes: '3'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:05 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP IN=lan0.30 OUT=lan0.40 SRC=10.10.30.90 DST=10.10.40.10 LEN=60 PROTO=TCP SPT=44002 DPT=5432'
+	timestamp: 'Dec 17 20:35:05'
+	hostname: 'fw-internal'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'DROP'
+	dstip: '10.10.40.10'
+	dstport: '5432'
+	firewall_id: 'FW-INTERNAL'
+	in_if: 'lan0.30'
+	out_if: 'lan0.40'
+	protocol: 'TCP'
+	srcip: '10.10.30.90'
+	srcport: '44002'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '7'
+	description: 'BEKOM matrix violation: GREEN -> RED blocked from 10.10.30.90 to 10.10.40.10:5432'
+	groups: '['bekom_firewall']'
+	firedtimes: '4'
+	mail: 'False'
+
+**Alert to be generated.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:06 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP IN=lan0.30 OUT=lan0.40 SRC=10.10.30.90 DST=10.10.40.10 LEN=60 PROTO=TCP SPT=44003 DPT=5432'
+	timestamp: 'Dec 17 20:35:06'
+	hostname: 'fw-internal'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'DROP'
+	dstip: '10.10.40.10'
+	dstport: '5432'
+	firewall_id: 'FW-INTERNAL'
+	in_if: 'lan0.30'
+	out_if: 'lan0.40'
+	protocol: 'TCP'
+	srcip: '10.10.30.90'
+	srcport: '44003'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '7'
+	description: 'BEKOM matrix violation: GREEN -> RED blocked from 10.10.30.90 to 10.10.40.10:5432'
+	groups: '['bekom_firewall']'
+	firedtimes: '5'
+	mail: 'False'
+
+**Alert to be generated.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec 17 20:35:07 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP IN=lan0.30 OUT=lan0.40 SRC=10.10.30.90 DST=10.10.40.10 LEN=60 PROTO=TCP SPT=44004 DPT=5432'
+	timestamp: 'Dec 17 20:35:07'
+	hostname: 'fw-internal'
+	program_name: 'bekom-fw'
+
+**Phase 2: Completed decoding.
+	name: 'bekom-firewall'
+	action: 'DROP'
+	dstip: '10.10.40.10'
+	dstport: '5432'
+	firewall_id: 'FW-INTERNAL'
+	in_if: 'lan0.30'
+	out_if: 'lan0.40'
+	protocol: 'TCP'
+	srcip: '10.10.30.90'
+	srcport: '44004'
+
+**Phase 3: Completed filtering (rules).
+	id: '100110'
+	level: '12'
+	description: 'BEKOM CORRELATION: >=5 GREEN -> RED blocks from 10.10.30.90 within 60s'
+	groups: '['bekom_firewall', 'bekom_correlation']'
+	firedtimes: '1'
+	frequency: '5'
+	mail: 'True'
+	mitre.id: '['T1046']'
+	mitre.tactic: '['Discovery']'
+	mitre.technique: '['Network Service Discovery']'
+**Alert to be generated.
+

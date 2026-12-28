@@ -1,0 +1,8 @@
+certs/
+logs/
+*.crt
+*.csr
+*.srl
+*.key
+*.pem
+.env

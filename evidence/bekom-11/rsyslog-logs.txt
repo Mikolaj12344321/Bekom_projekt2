@@ -1,0 +1,4 @@
+rsyslogd: gnutls returned error on handshake: An unexpected TLS packet was received.  [v8.2302.0 try https://www.rsyslog.com/e/2083 ]
+rsyslogd: tcpsrv listener (inputname: 'imtcp') failed to process incoming connection with error -2083 [v8.2302.0 try https://www.rsyslog.com/e/2083 ]
+rsyslogd: unexpected GnuTLS error -110 in nsd_gtls.c:606: The TLS connection was non-properly terminated.  [v8.2302.0 try https://www.rsyslog.com/e/2078 ]
+rsyslogd: netstream session 0x7f770001cf50 from 172.18.0.1 will be closed due to error [v8.2302.0 try https://www.rsyslog.com/e/2078 ]
