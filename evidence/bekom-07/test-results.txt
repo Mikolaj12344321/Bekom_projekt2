@@ -1,64 +1,64 @@
 ========================================
 BEKOM-07 - WireGuard site-to-site
-Start: 2026-12-16T00:11:13+01:00
+Start: 2026-12-16T00:22:00+01:00
 ========================================
 
 === T01: Interfejsy i adresacja tuneli ===
-[PASS] T01 FW-EDGE wg-branch = 10.255.1.1/30 | 2026-12-16T00:11:13+01:00
-[PASS] T01 FW-EDGE wg-cloud = 10.255.2.1/30 | 2026-12-16T00:11:13+01:00
-[PASS] T01 FW-BRANCH wg0 = 10.255.1.2/30 | 2026-12-16T00:11:13+01:00
-[PASS] T01 FW-CLOUD wg0 = 10.255.2.2/30 | 2026-12-16T00:11:13+01:00
+[PASS] T01 FW-EDGE wg-branch = 10.255.1.1/30 | 2026-12-16T00:22:00+01:00
+[PASS] T01 FW-EDGE wg-cloud = 10.255.2.1/30 | 2026-12-16T00:22:00+01:00
+[PASS] T01 FW-BRANCH wg0 = 10.255.1.2/30 | 2026-12-16T00:22:00+01:00
+[PASS] T01 FW-CLOUD wg0 = 10.255.2.2/30 | 2026-12-16T00:22:00+01:00
 
 === T02: Handshake ===
-[PASS] T02 FW-EDGE wg-branch: handshake < 180 s | 2026-12-16T00:11:13+01:00
-[PASS] T02 FW-EDGE wg-cloud: handshake < 180 s | 2026-12-16T00:11:13+01:00
-[PASS] T02 FW-BRANCH wg0: handshake < 180 s | 2026-12-16T00:11:14+01:00
-[PASS] T02 FW-CLOUD wg0: handshake < 180 s | 2026-12-16T00:11:14+01:00
+[PASS] T02 FW-EDGE wg-branch: handshake < 180 s | 2026-12-16T00:22:01+01:00
+[PASS] T02 FW-EDGE wg-cloud: handshake < 180 s | 2026-12-16T00:22:01+01:00
+[PASS] T02 FW-BRANCH wg0: handshake < 180 s | 2026-12-16T00:22:01+01:00
+[PASS] T02 FW-CLOUD wg0: handshake < 180 s | 2026-12-16T00:22:01+01:00
 
 === T03: AllowedIPs i routing ===
-[PASS] T03 FW-EDGE wg-branch AllowedIPs = 10.255.1.2/32 10.20.10.0/24 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-EDGE wg-cloud AllowedIPs = 10.255.2.2/32 10.30.10.0/24 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-BRANCH AllowedIPs = 10.255.1.1/32 10.10.10.0/24 10.10.50.0/24 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-CLOUD AllowedIPs = 10.255.2.1/32 10.10.10.0/24 10.10.50.0/24 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-EDGE: 10.20.10.0/24 dev wg-branch | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-EDGE: 10.30.10.0/24 dev wg-cloud | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-BRANCH: 10.10.10.0/24 dev wg0 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-BRANCH: 10.10.50.0/24 dev wg0 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-CLOUD: 10.10.10.0/24 dev wg0 | 2026-12-16T00:11:14+01:00
-[PASS] T03 FW-CLOUD: 10.10.50.0/24 dev wg0 | 2026-12-16T00:11:14+01:00
+[PASS] T03 FW-EDGE wg-branch AllowedIPs = 10.255.1.2/32 10.20.10.0/24 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-EDGE wg-cloud AllowedIPs = 10.255.2.2/32 10.30.10.0/24 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-BRANCH AllowedIPs = 10.255.1.1/32 10.10.10.0/24 10.10.50.0/24 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-CLOUD AllowedIPs = 10.255.2.1/32 10.10.10.0/24 10.10.50.0/24 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-EDGE: 10.20.10.0/24 dev wg-branch | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-EDGE: 10.30.10.0/24 dev wg-cloud | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-BRANCH: 10.10.10.0/24 dev wg0 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-BRANCH: 10.10.50.0/24 dev wg0 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-CLOUD: 10.10.10.0/24 dev wg0 | 2026-12-16T00:22:01+01:00
+[PASS] T03 FW-CLOUD: 10.10.50.0/24 dev wg0 | 2026-12-16T00:22:01+01:00
 
 === T04: Klucze ===
-[PASS] T04 vpn/keys: katalog 700, pliki 600 | 2026-12-16T00:11:14+01:00
-[PASS] T04 vpn/keys poza repozytorium (.gitignore, brak w indeksie) | 2026-12-16T00:11:14+01:00
-[PASS] T04 Osobne klucze: 4 różne klucze publiczne | 2026-12-16T00:11:15+01:00
+[PASS] T04 vpn/keys: katalog 700, pliki 600 | 2026-12-16T00:22:01+01:00
+[PASS] T04 vpn/keys poza repozytorium (.gitignore, brak w indeksie) | 2026-12-16T00:22:01+01:00
+[PASS] T04 Osobne klucze: 4 różne klucze publiczne | 2026-12-16T00:22:02+01:00
 
 === Usługi testowe (probe.py) ===
 
 === T05: Ruch dozwolony przez tunel (F03, F04) ===
-[PASS] T05 F03 BRANCH-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:18+01:00
-[PASS] T05 F03 CLOUD-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:18+01:00
-[PASS] T05 F04 PROXY-01 -> BRANCH-01 TCP 8443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:18+01:00
-[PASS] T05 F04 PROXY-01 -> CLOUD-01 TCP 8443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:18+01:00
+[PASS] T05 F03 BRANCH-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:05+01:00
+[PASS] T05 F03 CLOUD-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:05+01:00
+[PASS] T05 F04 PROXY-01 -> BRANCH-01 TCP 8443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:05+01:00
+[PASS] T05 F04 PROXY-01 -> CLOUD-01 TCP 8443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:06+01:00
 
 === T06: PCAP - w WAN tylko zaszyfrowany UDP ===
 WAN UDP/51820: 20 pakietów, WAN TCP: 0, wg0 TCP/443: 10
-[PASS] T06 WAN FW-BRANCH: pakiety UDP 51820 obecne | 2026-12-16T00:11:25+01:00
-[PASS] T06 WAN FW-BRANCH: brak TCP (HTTPS niewidoczny w WAN) | 2026-12-16T00:11:25+01:00
-[PASS] T06 wg0 FW-BRANCH: TCP 443 widoczny wewnątrz tunelu | 2026-12-16T00:11:25+01:00
+[PASS] T06 WAN FW-BRANCH: pakiety UDP 51820 obecne | 2026-12-16T00:22:12+01:00
+[PASS] T06 WAN FW-BRANCH: brak TCP (HTTPS niewidoczny w WAN) | 2026-12-16T00:22:12+01:00
+[PASS] T06 wg0 FW-BRANCH: TCP 443 widoczny wewnątrz tunelu | 2026-12-16T00:22:12+01:00
 
 === T07: Ruch niedozwolony (kontrola: ta sama usługa działa) ===
-[PASS] T07 kontrola: PC-01 -> WEB-01 TCP 443 (F07) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:25+01:00
-[PASS] T07 BRANCH-01 -> WEB-01 TCP 443 (niebieski) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:11:25+01:00
-[PASS] T07 CLOUD-01 -> WEB-01 TCP 443 (niebieski) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:11:25+01:00
-[PASS] T07 kontrola: APP-01 -> DB-01 TCP 5432 (F11) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:25+01:00
-[PASS] T07 BRANCH-01 -> DB-01 TCP 5432 (czerwony) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:11:25+01:00
-[PASS] T07 kontrola: ADMIN-01 -> JUMP-01 TCP 22 (F12) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:11:26+01:00
-[PASS] T07 BRANCH-01 -> JUMP-01 TCP 22 (MGMT) [DROP: TIMEOUT] | 2026-12-16T00:11:28+01:00
-[PASS] T07 CLOUD-01 -> JUMP-01 TCP 22 (MGMT) [DROP: TIMEOUT] | 2026-12-16T00:11:30+01:00
+[PASS] T07 kontrola: PC-01 -> WEB-01 TCP 443 (F07) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:13+01:00
+[PASS] T07 BRANCH-01 -> WEB-01 TCP 443 (niebieski) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:13+01:00
+[PASS] T07 CLOUD-01 -> WEB-01 TCP 443 (niebieski) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:13+01:00
+[PASS] T07 kontrola: APP-01 -> DB-01 TCP 5432 (F11) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:13+01:00
+[PASS] T07 BRANCH-01 -> DB-01 TCP 5432 (czerwony) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:13+01:00
+[PASS] T07 kontrola: ADMIN-01 -> JUMP-01 TCP 22 (F12) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:13+01:00
+[PASS] T07 BRANCH-01 -> JUMP-01 TCP 22 (MGMT) [DROP: TIMEOUT] | 2026-12-16T00:22:15+01:00
+[PASS] T07 CLOUD-01 -> JUMP-01 TCP 22 (MGMT) [DROP: TIMEOUT] | 2026-12-16T00:22:17+01:00
 
 === T08: Brak spoke-to-spoke ===
-[PASS] T08 BRANCH-01 -> CLOUD-01 TCP 8443 [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:11:30+01:00
-[PASS] T08 CLOUD-01 -> BRANCH-01 TCP 8443 [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:11:30+01:00
+[PASS] T08 BRANCH-01 -> CLOUD-01 TCP 8443 [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:18+01:00
+[PASS] T08 CLOUD-01 -> BRANCH-01 TCP 8443 [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:18+01:00
 
 === Stan tuneli (bez kluczy prywatnych) ===
 --- fw-edge ---
@@ -71,7 +71,7 @@ peer: GlVDMqegHb6ubiK2pRM+VvvfsHAgMX4/W6+/zvONcjU=
   preshared key: (hidden)
   endpoint: 192.0.2.20:51820
   allowed ips: 10.255.1.2/32, 10.20.10.0/24
-  latest handshake: 49 seconds ago
+  latest handshake: 53 seconds ago
   transfer: 1.14 KiB received, 1.06 KiB sent
 
 interface: wg-cloud
@@ -83,8 +83,20 @@ peer: pF31zNDxqN3phOKycja9bBZCvi6Z38w0L/kiE2syy3Q=
   preshared key: (hidden)
   endpoint: 192.0.2.30:51821
   allowed ips: 10.255.2.2/32, 10.30.10.0/24
-  latest handshake: 47 seconds ago
-  transfer: 1.18 KiB received, 1.15 KiB sent
+  latest handshake: 52 seconds ago
+  transfer: 1.14 KiB received, 1.06 KiB sent
+
+interface: wg-remote
+  public key: OF/oQuj6dMQuieAbMnXOgDTyYLg9NZMsiJw/WZ17xUo=
+  private key: (hidden)
+  listening port: 51822
+
+peer: VaPX28vqJZ/oMzDDN1m7Xvmg6QRKg0hfsdOSX01FjnQ=
+  preshared key: (hidden)
+  endpoint: 192.0.2.40:48005
+  allowed ips: 10.40.10.10/32
+  latest handshake: 50 seconds ago
+  transfer: 212 B received, 92 B sent
 
 --- fw-branch ---
 interface: wg0
@@ -96,7 +108,7 @@ peer: o7UlvpSNcOD9/1GdQY2FB8exvaZ685EmIK2mxthQEi8=
   preshared key: (hidden)
   endpoint: 192.0.2.10:51820
   allowed ips: 10.255.1.1/32, 10.10.10.0/24, 10.10.50.0/24
-  latest handshake: 49 seconds ago
+  latest handshake: 53 seconds ago
   transfer: 1.06 KiB received, 1.14 KiB sent
   persistent keepalive: every 25 seconds
 
@@ -110,15 +122,15 @@ peer: cqbjxzH5HAAzeapctOTN+qVtqpfDsmLG3JX+nAI3EFU=
   preshared key: (hidden)
   endpoint: 192.0.2.10:51821
   allowed ips: 10.255.2.1/32, 10.10.10.0/24, 10.10.50.0/24
-  latest handshake: 47 seconds ago
-  transfer: 1.15 KiB received, 1.18 KiB sent
+  latest handshake: 52 seconds ago
+  transfer: 1.06 KiB received, 1.14 KiB sent
   persistent keepalive: every 25 seconds
 
 
 === Liczniki nftables ===
 --- fw-edge ---
-		counter packets 10 bytes 748 log prefix "BEKOM FW-EDGE ALLOW " group 10
-		counter packets 6 bytes 504
+		counter packets 15 bytes 1164 log prefix "BEKOM FW-EDGE ALLOW " group 10
+		counter packets 8 bytes 672
 --- fw-branch ---
 		counter packets 4 bytes 380 log prefix "BEKOM FW-BRANCH ALLOW " group 30
 		counter packets 9 bytes 663
@@ -131,5 +143,5 @@ BEKOM-07 TEST RESULTS
 PASSED: 38
 FAILED: 0
 TOTAL:  38
-Koniec: 2026-12-16T00:11:31+01:00
+Koniec: 2026-12-16T00:22:18+01:00
 ========================================

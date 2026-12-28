@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# BEKOM-06/07: lokalizacje zdalne, WAN i tunele site-to-site.
+# BEKOM-06/07/08: lokalizacje zdalne, WAN, tunele site-to-site, Remote Access.
 # Wymaga działającej infrastruktury lokalnej (make up): br-wan i FW-EDGE.
 
 set -Eeuo pipefail
@@ -117,6 +117,11 @@ done
 
 echo "=== ETAP 3: Uruchamianie kontenerów ==="
 
+# Obraz REMOTE-01 (klient WireGuard) budowany przy pierwszym uruchomieniu.
+if ! docker image inspect bekom/vpn-remote:1.0 >/dev/null 2>&1; then
+    "${COMPOSE[@]}" build remote01
+fi
+
 "${COMPOSE[@]}" up -d --no-build
 
 for FW in "${FIREWALLS[@]}"; do
@@ -230,6 +235,10 @@ echo "=== ETAP 7: Tunele site-to-site (BEKOM-07) ==="
 
 "$VPN/scripts/s2s-up.sh"
 
+echo "=== ETAP 8: Remote Access VPN (BEKOM-08) ==="
+
+"$VPN/scripts/ra-up.sh"
+
 trap - ERR EXIT INT TERM
 
 "${COMPOSE[@]}" ps
@@ -239,4 +248,5 @@ echo "========================================"
 echo "[OK] Lokalizacje zdalne uruchomione."
 echo "Testy: sudo ./vpn/tests/test-sites.sh"
 echo "       sudo ./vpn/tests/test-s2s.sh"
+echo "       sudo ./vpn/tests/test-ra.sh"
 echo "========================================"

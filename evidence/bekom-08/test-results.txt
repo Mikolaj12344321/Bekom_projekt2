@@ -1,0 +1,97 @@
+========================================
+BEKOM-08 - Remote Access VPN
+Start: 2026-12-16T00:22:22+01:00
+========================================
+
+=== R01: Interfejsy i adresacja ===
+[PASS] R01 FW-EDGE wg-remote = 10.40.10.1/24 | 2026-12-16T00:22:23+01:00
+[PASS] R01 REMOTE-01 wg0 = 10.40.10.10/32 | 2026-12-16T00:22:23+01:00
+
+=== R02: Handshake ===
+[PASS] R02 FW-EDGE wg-remote: handshake < 180 s | 2026-12-16T00:22:23+01:00
+[PASS] R02 REMOTE-01 wg0: handshake < 180 s | 2026-12-16T00:22:23+01:00
+
+=== R03: AllowedIPs, split tunnel ===
+[PASS] R03 FW-EDGE wg-remote AllowedIPs = 10.40.10.10/32 | 2026-12-16T00:22:23+01:00
+[PASS] R03 REMOTE-01 AllowedIPs = 10.40.10.1/32 10.10.10.20/32 | 2026-12-16T00:22:23+01:00
+[PASS] R03 REMOTE-01: brak trasy domyślnej przez tunel (split tunnel) | 2026-12-16T00:22:23+01:00
+
+=== R04: Klucze i firewall klienta ===
+[PASS] R04 6 różnych kluczy publicznych (indywidualne klucze) | 2026-12-16T00:22:23+01:00
+[PASS] R04 Klucz prywatny klienta nie jest zapisany w kontenerze | 2026-12-16T00:22:24+01:00
+[PASS] R04 REMOTE-01: firewall hosta, input policy DROP | 2026-12-16T00:22:24+01:00
+
+=== Usługi testowe (probe.py) ===
+
+=== R05: Dozwolony dostęp (F03, F04) ===
+[PASS] R05 F03 REMOTE-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:25+01:00
+[PASS] R05 F04 PROXY-01 -> REMOTE-01 TCP 8443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:25+01:00
+
+=== R06: Brak dostępu poza PROXY-01 (kontrola: usługa działa) ===
+[PASS] R06 kontrola: PC-01 -> WEB-01 TCP 443 (F07) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:25+01:00
+[PASS] R06 REMOTE-01 -> WEB-01 TCP 443 (niebieski) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:25+01:00
+[PASS] R06 kontrola: APP-01 -> DB-01 TCP 5432 (F11) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:26+01:00
+[PASS] R06 REMOTE-01 -> DB-01 TCP 5432 (czerwony) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:26+01:00
+[PASS] R06 kontrola: ADMIN-01 -> JUMP-01 TCP 22 (F12) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:26+01:00
+[PASS] R06 REMOTE-01 -> JUMP-01 TCP 22 (MGMT) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:26+01:00
+[PASS] R06 kontrola: PROXY-01 -> BRANCH-01 TCP 8443 (F04) [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:26+01:00
+[PASS] R06 REMOTE-01 -> BRANCH-01 TCP 8443 (zdalny -> Biuro 2) [DROP: ERROR: [Errno 101] Network unreachable] | 2026-12-16T00:22:26+01:00
+
+=== R07: Skradziony klucz / zmodyfikowany klient ===
+[PASS] R07 Zmodyfikowany klient -> WEB-01 TCP 443 (blokada FW-EDGE) [DROP: TIMEOUT] | 2026-12-16T00:22:28+01:00
+[PASS] R07 Zmodyfikowany klient -> DB-01 TCP 5432 (blokada FW-EDGE) [DROP: TIMEOUT] | 2026-12-16T00:22:30+01:00
+[PASS] R07 Zmodyfikowany klient -> JUMP-01 TCP 22 (blokada FW-EDGE) [DROP: TIMEOUT] | 2026-12-16T00:22:32+01:00
+[PASS] R07 Źródło 10.40.10.99 -> PROXY-01 TCP 443 (AllowedIPs EDGE) [DROP: TIMEOUT] | 2026-12-16T00:22:35+01:00
+[PASS] R07 Po przywróceniu: REMOTE-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:35+01:00
+
+=== R08: Port poza zatwierdzoną usługą ===
+[PASS] R08 PROXY-01 -> REMOTE-01 TCP 2222 (tylko 8443) [DROP: TIMEOUT] | 2026-12-16T00:22:37+01:00
+
+=== R09: Odebranie dostępu (usunięcie peera) ===
+[PASS] R09 Peer REMOTE-01 usunięty z FW-EDGE | 2026-12-16T00:22:37+01:00
+[PASS] R09 Po odebraniu: REMOTE-01 -> PROXY-01 TCP 443 [DROP: TIMEOUT] | 2026-12-16T00:22:39+01:00
+[PASS] R09 Po ponownym nadaniu: REMOTE-01 -> PROXY-01 TCP 443 [ALLOW: ALLOW: BEKOM-OK] | 2026-12-16T00:22:40+01:00
+
+=== Stan tunelu (bez kluczy prywatnych) ===
+--- fw-edge wg-remote ---
+interface: wg-remote
+  public key: OF/oQuj6dMQuieAbMnXOgDTyYLg9NZMsiJw/WZ17xUo=
+  private key: (hidden)
+  listening port: 51822
+
+peer: VaPX28vqJZ/oMzDDN1m7Xvmg6QRKg0hfsdOSX01FjnQ=
+  preshared key: (hidden)
+  endpoint: 192.0.2.40:48005
+  allowed ips: 10.40.10.10/32
+  latest handshake: Now
+  transfer: 660 B received, 572 B sent
+
+--- remote01 wg0 ---
+interface: wg0
+  public key: VaPX28vqJZ/oMzDDN1m7Xvmg6QRKg0hfsdOSX01FjnQ=
+  private key: (hidden)
+  listening port: 48005
+
+peer: OF/oQuj6dMQuieAbMnXOgDTyYLg9NZMsiJw/WZ17xUo=
+  preshared key: (hidden)
+  endpoint: 192.0.2.10:51822
+  allowed ips: 10.40.10.1/32, 10.10.10.20/32
+  latest handshake: Now
+  transfer: 572 B received, 660 B sent
+  persistent keepalive: every 25 seconds
+
+=== Liczniki ===
+		counter packets 16 bytes 1152
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 42 bytes 3822 accept
+		iifname "eth0" ip saddr 192.0.2.10 udp sport 51822 counter packets 0 bytes 0 accept
+		iifname "wg0" ip saddr 10.10.10.20 tcp dport 8443 ct state new counter packets 1 bytes 60 accept
+		counter packets 0 bytes 0 drop
+
+========================================
+BEKOM-08 TEST RESULTS
+PASSED: 29
+FAILED: 0
+TOTAL:  29
+Koniec: 2026-12-16T00:22:40+01:00
+========================================
