@@ -5,6 +5,9 @@ Właściciel: Montjoje. Zakres: **BEKOM-06 – lokalizacje zdalne i WAN**,
 **BEKOM-08 – Remote Access VPN (A.SEC.2)**.
 BEKOM-09 (Jump Server) rozszerzy ten katalog.
 
+Dokumentacja projektowa (diagramy, hardening, klucze, model operacyjny,
+uzasadnienia): [docs/vpn/README.md](../docs/vpn/README.md).
+
 ## 1. Zakres BEKOM-06
 
 - FW-BRANCH i BRANCH-01 (Biuro 2, VLAN 110),
