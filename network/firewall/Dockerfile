@@ -17,6 +17,9 @@ RUN apt-get update \
         netcat-openbsd \
         traceroute \
         ulogd2 \
+        rsyslog \
+        rsyslog-gnutls \
+        openssl \
         openssh-server \
         ca-certificates \
     && useradd -m -s /bin/bash admin \

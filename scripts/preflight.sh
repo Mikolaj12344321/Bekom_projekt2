@@ -53,6 +53,7 @@ for CMD in \
     nft \
     sysctl \
     python3 \
+    openssl \
     tcpdump \
     make \
     git \

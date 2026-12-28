@@ -94,7 +94,14 @@ echo "=== ETAP 3: Infrastruktura L2 ==="
 
 echo "=== ETAP 4: Uruchamianie kontenerów ==="
 
-docker compose up -d --no-build --pull never
+SERVICES=$(docker compose config --services)
+
+mapfile -t CORE_SERVICES < <(
+    printf '%s\n' "$SERVICES" |
+        grep -Fxv 'bekom-wazuh-manager'
+)
+
+docker compose up -d --no-build --pull never --no-deps "${CORE_SERVICES[@]}"
 
 # Nie podłączamy hostów, zanim ich firewalle i dostęp SSH są gotowe.
 "$ROOT/scripts/configure-local-security.sh"

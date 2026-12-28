@@ -55,9 +55,10 @@ modułu VPN uruchamiają zastępcze serwery na portach zajętych przez
 rzeczywiste usługi; nie należy ich stosować na zintegrowanym
 środowisku. Macierz końcowa wymaga odrębnego odbioru.
 
-Nie generujemy fałszywych odbiorników w SOC. SIEM, korelacja i komplet
-macierzy wymagają etapu BEKOM-26–28. HIDS, NIDS i skaner pozostają
-w zakresie projektowym; usługi na tych hostach nie są jeszcze wdrażane.
+SIEM-01 odbiera rzeczywiste logi firewalli (F15) i przekazuje je do
+Wazuh Manager. Instrukcja i odrębny test: [integracja SIEM](network/siem-integration.md).
+Odbiór wymaga wykonania testów. F14, F16 i pełna macierz wymagają
+dalszej integracji. HIDS, NIDS i skaner nie są zastępowane atrapami.
 
 ## Sprzątanie
 

@@ -13,8 +13,13 @@ RUN apt-get update \
         iputils-ping \
         curl \
         procps \
+        openssh-server \
+        nftables \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /var/log/bekom /etc/rsyslog-certs
+    && mkdir -p /var/log/bekom /etc/rsyslog-certs \
+    && useradd -m -s /bin/bash admin \
+    && usermod -p "*" admin \
+    && rm -f /etc/ssh/ssh_host_*
 
 COPY rsyslog-siem.conf /etc/rsyslog.conf
 

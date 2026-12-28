@@ -268,6 +268,23 @@ for FW in fw-edge fw-internal; do
 done
 
 echo
+echo "=== SIEM ==="
+check "SIEM-01: rsyslog działa" docker exec siem01 pgrep -x rsyslogd
+for FW in fw-edge fw-internal; do
+    check "$FW: ulogd działa" docker exec "$FW" pgrep -x ulogd
+    check "$FW: rsyslog działa" docker exec "$FW" pgrep -x rsyslogd
+done
+wazuh_ready() {
+    local state
+    state=$(docker exec bekom-wazuh-manager /var/ossec/bin/wazuh-control status 2>&1 || true)
+    grep -Fq 'wazuh-analysisd is running' <<< "$state" &&
+    grep -Fq 'wazuh-logcollector is running' <<< "$state" &&
+    grep -Fq 'wazuh-db is running' <<< "$state"
+}
+check "Wazuh: analysisd, logcollector i db" wazuh_ready
+check "SIEM-01: plik logów" docker exec siem01 test -f /var/log/bekom/firewall.log
+
+echo
 echo "=== Testy komunikacji ==="
 
 check "PC-01 -> PC-02: ICMP ALLOW" \

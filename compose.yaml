@@ -266,9 +266,45 @@ services:
 
   siem01:
     <<: *host
-    image: bekom/access-ssh:1.0
+    image: bekom/siem-collector:1.0
+    build:
+      context: ./security/siem/rsyslog
+      dockerfile: Dockerfile
     container_name: siem01
     hostname: siem01
+    volumes:
+      - type: bind
+        source: ./security/siem/.runtime/certs/ca.crt
+        target: /etc/rsyslog-certs/ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./security/siem/.runtime/certs/siem01.crt
+        target: /etc/rsyslog-certs/siem01.crt
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./security/siem/.runtime/certs/siem01.key
+        target: /etc/rsyslog-certs/siem01.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./security/siem/rsyslog/rsyslog-integrated.conf:/etc/rsyslog.conf:ro
+      - siem_logs:/var/log/bekom
+
+  # Część analityczna SIEM-01, bez własnego portu sieciowego.
+  bekom-wazuh-manager:
+    image: ${BEKOM_WAZUH_IMAGE:-wazuh/wazuh-manager:4.14.11}
+    container_name: bekom-wazuh-manager
+    hostname: wazuh-manager
+    network_mode: none
+    restart: "no"
+    volumes:
+      - ./security/siem/wazuh/decoders/local_decoder.xml:/var/ossec/etc/decoders/local_decoder.xml:ro
+      - ./security/siem/wazuh/rules/local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
+      - siem_logs:/var/log/bekom:ro
 
   hids01:
     <<: *host
@@ -287,3 +323,6 @@ services:
     image: bekom/access-ssh:1.0
     container_name: scan01
     hostname: scan01
+
+volumes:
+  siem_logs:
