@@ -1,0 +1,77 @@
+name: bekom-vpn
+
+# Moduł B – lokalizacje zdalne i WAN (BEKOM-06).
+# Obrazy są wspólne z modułem sieciowym (make build w katalogu głównym).
+# Kontenery startują bez sieci; interfejsy dołącza vpn/scripts/up.sh.
+
+x-host: &host
+  build:
+    context: ../orchestration/base
+    dockerfile: Dockerfile
+  image: bekom/base-host:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    # Hosty nie routują (kontrakt §4); wartość jawna, niezależna od jądra.
+    net.ipv4.ip_forward: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+  command: ["sleep", "2147483647"]
+
+x-firewall: &firewall
+  build:
+    context: ../network/firewall
+    dockerfile: Dockerfile
+  image: bekom/firewall:1.0
+  network_mode: none
+  restart: "no"
+  cap_add:
+    - NET_ADMIN
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+  command: ["sleep", "infinity"]
+
+services:
+
+  # ==========================
+  # BIURO 2 - VLAN 110
+  # ==========================
+
+  fw-branch:
+    <<: *firewall
+    container_name: fw-branch
+    hostname: fw-branch
+
+  branch01:
+    <<: *host
+    container_name: branch01
+    hostname: branch01
+
+  # ==========================
+  # CHMURA - VLAN 210
+  # ==========================
+
+  fw-cloud:
+    <<: *firewall
+    container_name: fw-cloud
+    hostname: fw-cloud
+
+  cloud01:
+    <<: *host
+    container_name: cloud01
+    hostname: cloud01
+
+  # ==========================
+  # PRACOWNIK ZDALNY - WAN
+  # ==========================
+
+  remote01:
+    <<: *host
+    container_name: remote01
+    hostname: remote01

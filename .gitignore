@@ -17,3 +17,6 @@ scripts/hooks/post-network/99-test-failure.sh
 # Temporary failure simulation
 Thumbs.db
 .vscode/
+# VPN keys (BEKOM-06+)
+vpn/**/keys/
+*.wgkey
