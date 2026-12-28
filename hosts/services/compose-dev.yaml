@@ -1,0 +1,93 @@
+name: bekom-services-dev
+
+# Tymczasowa sieć Docker do samodzielnego uruchamiania i testowania łańcucha
+# usług biznesowych (PROXY-01 -> WEB-01 -> APP-01 -> DB-01 oraz SHARED-01)
+# z zachowaniem dokładnych adresów IP z docs/addressing.csv.
+
+x-dev-host: &dev-host
+  restart: "no"
+  cap_add:
+    - NET_ADMIN
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+  volumes:
+    - ./.runtime/pki:/run/bekom-pki:ro
+    - ./.runtime/secrets:/run/bekom-secrets:ro
+
+services:
+
+  db01:
+    <<: *dev-host
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    image: bekom/service-db:1.0
+    container_name: bekom-svcdev-db01
+    hostname: db01
+    networks:
+      svcnet:
+        ipv4_address: 10.10.40.10
+
+  app01:
+    <<: *dev-host
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: bekom/service-app:1.0
+    depends_on:
+      - db01
+    container_name: bekom-svcdev-app01
+    hostname: app01
+    networks:
+      svcnet:
+        ipv4_address: 10.10.30.20
+
+  web01:
+    <<: *dev-host
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: bekom/service-web:1.0
+    depends_on:
+      - app01
+    container_name: bekom-svcdev-web01
+    hostname: web01
+    networks:
+      svcnet:
+        ipv4_address: 10.10.20.10
+
+  proxy01:
+    <<: *dev-host
+    build:
+      context: .
+      dockerfile: proxy/Dockerfile
+    image: bekom/service-proxy:1.0
+    depends_on:
+      - web01
+    container_name: bekom-svcdev-proxy01
+    hostname: proxy01
+    networks:
+      svcnet:
+        ipv4_address: 10.10.10.20
+
+  shared01:
+    <<: *dev-host
+    build:
+      context: .
+      dockerfile: shared/Dockerfile
+    image: bekom/service-shared:1.0
+    container_name: bekom-svcdev-shared01
+    hostname: shared01
+    networks:
+      svcnet:
+        ipv4_address: 10.10.20.20
+
+networks:
+  svcnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/8
+          gateway: 10.0.0.1
