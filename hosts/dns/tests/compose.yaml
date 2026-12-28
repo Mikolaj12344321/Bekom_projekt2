@@ -1,0 +1,61 @@
+name: bekom-dns-tests
+
+x-node: &node
+  image: bekom/host-dns:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_source_route: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+services:
+
+  dns01:
+    <<: *node
+    container_name: bekom-dnstest-dns01
+    hostname: dns01
+    environment:
+      DNS_ROLE: dns01
+
+  dns02:
+    <<: *node
+    container_name: bekom-dnstest-dns02
+    hostname: dns02
+    environment:
+      DNS_ROLE: dns02
+
+  pc01:
+    <<: *node
+    container_name: bekom-dnstest-pc01
+    hostname: pc01
+    entrypoint: ["/bin/sh", "-c", "sleep 2147483647"]
+
+  proxy01:
+    <<: *node
+    container_name: bekom-dnstest-proxy01
+    hostname: proxy01
+    entrypoint: ["/bin/sh", "-c", "sleep 2147483647"]
+
+  red01:
+    <<: *node
+    container_name: bekom-dnstest-red01
+    hostname: db01
+    entrypoint: ["/bin/sh", "-c", "sleep 2147483647"]
+
+  router:
+    image: bekom/host-dns:1.0
+    network_mode: none
+    restart: "no"
+    sysctls:
+      net.ipv4.ip_forward: "1"
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    container_name: bekom-dnstest-router
+    hostname: fw-sim
+    entrypoint: ["/bin/sh", "-c", "sleep 2147483647"]

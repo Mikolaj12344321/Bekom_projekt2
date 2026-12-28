@@ -1,0 +1,40 @@
+Dec 16 07:11:32 unbound[25:0] notice: init module 0: iterator
+Dec 16 07:11:32 unbound[25:0] info: start of service (unbound 1.25.2).
+Dec 16 07:11:36 unbound[25:0] query: 10.10.20.53 DNS01.bekoM.TesT. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.20.53 DNS01.bekoM.TesT. A IN NOERROR 0.000000 1 61
+Dec 16 07:11:36 unbound[25:0] query: 10.10.20.53 PROXY01.BeKOM.TESt. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.20.53 PROXY01.BeKOM.TESt. A IN NOERROR 0.000000 1 63
+Dec 16 07:11:36 unbound[25:0] query: 10.10.20.53 WeB01.BEkOM.teSt. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.20.53 WeB01.BEkOM.teSt. A IN NOERROR 0.000000 1 61
+Dec 16 07:11:36 unbound[25:0] query: 10.10.20.53 ShAred01.BEKOm.TEst. A IN
+Dec 16 07:11:36 unbound[25:0] reply: 10.10.20.53 ShAred01.BEKOm.TEst. A IN NOERROR 0.000000 1 64
+Dec 16 07:11:37 unbound[25:0] query: 10.10.20.53 DNS02.bekom.tEst. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.20.53 DNS02.bekom.tEst. A IN NOERROR 0.000000 1 61
+Dec 16 07:11:37 unbound[25:0] query: 10.10.20.53 pC01.bEKOm.TeSt. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.20.53 pC01.bEKOm.TeSt. A IN NOERROR 0.000000 1 60
+Dec 16 07:11:37 unbound[25:0] query: 10.10.20.53 apP01.bEkOM.tEsT. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.20.53 apP01.bEkOM.tEsT. A IN NOERROR 0.000000 1 61
+Dec 16 07:11:37 unbound[25:0] query: 10.10.20.53 Db01.Bekom.teST. A IN
+Dec 16 07:11:37 unbound[25:0] reply: 10.10.20.53 Db01.Bekom.teST. A IN NOERROR 0.000000 1 60
+Dec 16 07:11:38 unbound[25:0] query: 10.10.20.53 VaulT01.BeKOM.tesT. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.20.53 VaulT01.BeKOM.tesT. A IN NOERROR 0.000000 1 63
+Dec 16 07:11:38 unbound[25:0] query: 10.10.20.53 jump01.BekOM.TEsT. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.20.53 jump01.BekOM.TEsT. A IN NOERROR 0.000000 1 62
+Dec 16 07:11:38 unbound[25:0] query: 10.10.20.53 SiEm01.BEKoM.Test. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.20.53 SiEm01.BEKoM.Test. A IN NOERROR 0.000000 1 62
+Dec 16 07:11:38 unbound[25:0] query: 10.10.20.53 BraNCH01.bekom.TESt. A IN
+Dec 16 07:11:38 unbound[25:0] reply: 10.10.20.53 BraNCH01.bekom.TESt. A IN NOERROR 0.000000 1 64
+Dec 16 07:11:39 unbound[25:0] query: 10.10.20.53 cloUd01.BekoM.TEsT. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.20.53 cloUd01.BekoM.TEsT. A IN NOERROR 0.000000 1 63
+Dec 16 07:11:39 unbound[25:0] query: 10.10.20.53 REMote01.bEkoM.tEst. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.20.53 REMote01.bEkoM.tEst. A IN NOERROR 0.000000 1 64
+Dec 16 07:11:39 unbound[25:0] query: 10.10.20.53 wEb-01.BekoM.TesT. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.20.53 wEb-01.BekoM.TesT. A IN NOERROR 0.000000 1 62
+Dec 16 07:11:39 unbound[25:0] query: 10.10.20.53 20.30.10.10.In-aDDR.aRpa. PTR IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.20.53 20.30.10.10.In-aDDR.aRpa. PTR IN NOERROR 0.000000 1 83
+Dec 16 07:11:39 unbound[25:0] query: 10.10.10.20 web01.bekom.test. A IN
+Dec 16 07:11:39 unbound[25:0] reply: 10.10.10.20 web01.bekom.test. A IN NOERROR 0.000000 1 61
+Dec 16 07:11:40 unbound[25:0] query: 10.10.20.53 scAn01.BeKoM.tEst. A IN
+Dec 16 07:11:40 unbound[25:0] reply: 10.10.20.53 scAn01.BeKoM.tEst. A IN NOERROR 0.000000 1 62
+Dec 16 07:11:41 unbound[25:0] query: 10.10.20.53 eXFil.eXTeRnal.EXaMple. A IN
+Dec 16 07:11:41 unbound[25:0] reply: 10.10.20.53 eXFil.eXTeRnal.EXaMple. A IN NXDOMAIN 0.000000 1 51

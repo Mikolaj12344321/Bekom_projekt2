@@ -1,0 +1,36 @@
+name: bekom-dns
+
+x-dns-host: &dns-host
+  image: bekom/host-dns:1.0
+  network_mode: none
+  restart: "no"
+  sysctls:
+    net.ipv4.ip_forward: "0"
+    net.ipv4.conf.all.accept_redirects: "0"
+    net.ipv4.conf.default.accept_redirects: "0"
+    net.ipv4.conf.all.send_redirects: "0"
+    net.ipv4.conf.default.send_redirects: "0"
+    net.ipv4.conf.all.accept_source_route: "0"
+    net.ipv6.conf.all.disable_ipv6: "1"
+    net.ipv6.conf.default.disable_ipv6: "1"
+
+services:
+
+  dns01:
+    <<: *dns-host
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dns01
+    hostname: dns01
+    environment:
+      DNS_ROLE: dns01
+
+  dns02:
+    <<: *dns-host
+    depends_on:
+      - dns01
+    container_name: dns02
+    hostname: dns02
+    environment:
+      DNS_ROLE: dns02
