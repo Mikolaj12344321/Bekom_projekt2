@@ -1,0 +1,88 @@
+id,flow_id,scope,expected,source,destination,target_ip,protocol,port,method,method_arg,precheck_host,precheck_port,enforcement,evidence_hint,description
+T-F01a-POS,F01,vpn,ALLOW,FW-BRANCH,FW-EDGE,192.0.2.10,UDP,51820,wg_handshake,wg0,FW-EDGE,51820,FW-EDGE,fw-edge:nflog:10;wg-show,Handshake WireGuard Site-to-Site z FW-BRANCH do FW-EDGE UDP/51820
+T-F01b-POS,F01,vpn,ALLOW,FW-CLOUD,FW-EDGE,192.0.2.10,UDP,51821,wg_handshake,wg0,FW-EDGE,51821,FW-EDGE,fw-edge:nflog:10;wg-show,Handshake WireGuard Site-to-Site z FW-CLOUD do FW-EDGE UDP/51821
+T-F01c-POS,F01,vpn,ALLOW,REMOTE-01,FW-EDGE,192.0.2.10,UDP,51822,wg_handshake,wg0,FW-EDGE,51822,FW-EDGE,fw-edge:nflog:10;wg-show,Handshake WireGuard Remote Access z REMOTE-01 do FW-EDGE UDP/51822
+T-F01-NEG1,F01,vpn,DROP,REMOTE-01,FW-EDGE,192.0.2.10,UDP,51820,udp,192.0.2.40,FW-EDGE,51820,FW-EDGE,fw-edge:nflog:10,Odrzucenie nieuprawnionego adresu WAN (192.0.2.40) na porcie S2S UDP/51820
+T-F01-NEG2,F01,vpn,DROP,REMOTE-01,FW-EDGE,192.0.2.10,TCP,22,tcp,192.0.2.40,FW-EDGE,22,FW-EDGE,fw-edge:nflog:10,Blokada dostepu SSH do FW-EDGE od strony interfejsu WAN
+T-F02-POS,F02,vpn,ALLOW,REMOTE-01,PROXY-01,192.0.2.10,TCP,443,tcp,192.0.2.40,PROXY-01,443,FW-EDGE,fw-edge:nflog:10;bekom_nat,Publiczny dostep HTTPS z WAN przez DNAT na FW-EDGE (192.0.2.10:443 -> PROXY-01:443)
+T-F02-L7-POS,F02,services,ALLOW,REMOTE-01,PROXY-01,192.0.2.10,TCP,443,https_status,200:/public:192.0.2.40,PROXY-01,443,PROXY-01,proxy01:access.log,Pobranie zasobu /public z WAN przez DNAT po TLS (HTTP 200)
+T-F02-NEG1,F02,vpn,DROP,REMOTE-01,PROXY-01,10.10.10.20,TCP,443,tcp,192.0.2.40,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Blokada bezposredniego polaczenia z WAN do prywatnego IP PROXY-01 z pominieciem DNAT
+T-F02-L7-NEG,F02,services,DROP,REMOTE-01,PROXY-01,192.0.2.10,TCP,443,https_deny_status,403:/app:192.0.2.40,PROXY-01,443,PROXY-01,proxy01:access.log,Odmowa dostepu z WAN do wewnetrznej sciezki /app na PROXY-01 (HTTP 403)
+T-F03a-POS,F03,vpn,ALLOW,BRANCH-01,PROXY-01,10.10.10.20,TCP,443,tcp,,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Dostep z BRANCH-01 przez tunel wg-branch do PROXY-01 TCP/443
+T-F03b-POS,F03,vpn,ALLOW,CLOUD-01,PROXY-01,10.10.10.20,TCP,443,tcp,,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Dostep z CLOUD-01 przez tunel wg-cloud do PROXY-01 TCP/443
+T-F03c-POS,F03,vpn,ALLOW,REMOTE-01,PROXY-01,10.10.10.20,TCP,443,tcp,10.40.10.10,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Dostep z REMOTE-01 przez tunel wg-remote do PROXY-01 TCP/443
+T-F03-NEG1,F03,vpn,DROP,REMOTE-01,WEB-01,10.10.20.10,TCP,443,tcp,10.40.10.10,WEB-01,443,FW-EDGE,fw-edge:nflog:10,Blokada bezposredniego ruchu z tunelu REMOTE-01 do WEB-01 w strefie BLUE
+T-F03-NEG2,F03,vpn,DROP,BRANCH-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-EDGE,fw-edge:nflog:10,Blokada bezposredniego ruchu z BRANCH-01 do DB-01 w strefie RED
+T-F03-L7-NEG,F03,services,DROP,REMOTE-01,PROXY-01,10.10.10.20,TCP,443,https_deny_status,401:/app:10.40.10.10,PROXY-01,443,PROXY-01,proxy01:access.log,Odmowa dostepu z VPN do /app bez uwierzytelnienia uzytkownika (HTTP 401)
+T-F04a-POS,F04,vpn,ALLOW,PROXY-01,BRANCH-01,10.20.10.10,TCP,8443,tcp,,BRANCH-01,8443,FW-EDGE,fw-edge:nflog:10,Polaczenie zwrotne z PROXY-01 do zatwierdzonej uslugi na BRANCH-01 TCP/8443
+T-F04b-POS,F04,vpn,ALLOW,PROXY-01,CLOUD-01,10.30.10.10,TCP,8443,tcp,,CLOUD-01,8443,FW-EDGE,fw-edge:nflog:10,Polaczenie zwrotne z PROXY-01 do zatwierdzonej uslugi na CLOUD-01 TCP/8443
+T-F04c-POS,F04,vpn,ALLOW,PROXY-01,REMOTE-01,10.40.10.10,TCP,8443,tcp,,REMOTE-01,8443,FW-EDGE,fw-edge:nflog:10,Polaczenie zwrotne z PROXY-01 do zatwierdzonej uslugi na REMOTE-01 TCP/8443
+T-F04-NEG,F04,vpn,DROP,DNS-01,REMOTE-01,10.40.10.10,TCP,8443,tcp,,REMOTE-01,8443,FW-EDGE,fw-edge:nflog:10,Blokada polaczenia do REMOTE-01:8443 z nieuprawnionego hosta DNS-01 w strefie YELLOW
+T-F05-POS,F05,core,ALLOW,PROXY-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Przekazanie ruchu HTTPS z PROXY-01 do WEB-01 TCP/443
+T-F05-NEG1,F05,core,DROP,PROXY-01,APP-01,10.10.30.20,TCP,8443,tcp,,APP-01,8443,FW-INTERNAL,fw-internal:nflog:20,Blokada bezposredniego polaczenia z PROXY-01 do APP-01:8443 z pominieciem WEB-01
+T-F05-NEG2,F05,core,DROP,DNS-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Blokada polaczenia HTTPS z DNS-01 do WEB-01:443
+T-F06-POS,F06,core,ALLOW,WEB-01,APP-01,10.10.30.20,TCP,8443,tcp,,APP-01,8443,FW-INTERNAL,fw-internal:nflog:20,Polaczenie z WEB-01 do backendu APP-01 TCP/8443
+T-F06-NEG1,F06,core,DROP,WEB-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-INTERNAL,fw-internal:nflog:20,Blokada bezposredniego polaczenia z WEB-01 w DMZ do bazy DB-01:5432
+T-F06-NEG2,F06,core,DROP,SHARED-01,APP-01,10.10.30.20,TCP,8443,tcp,,APP-01,8443,FW-INTERNAL,fw-internal:nflog:20,Blokada polaczenia z SHARED-01 do backendu APP-01:8443
+T-F07a-POS,F07,core,ALLOW,PC-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Dostep HTTPS ze stacji PC-01 do serwera WEB-01 TCP/443
+T-F07b-POS,F07,core,ALLOW,PC-02,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Dostep HTTPS ze stacji PC-02 do serwera WEB-01 TCP/443
+T-F07-L7-POS,F07,services,ALLOW,PC-01,WEB-01,10.10.20.10,TCP,443,https_json_key,records:/app,WEB-01,443,WEB-01,web01:access.log,Pelny lancuch aplikacyjny PC-01 -> WEB-01 -> APP-01 -> DB-01 zwracajacy rekordy z bazy
+T-F07-NEG1,F07,core,DROP,PC-01,WEB-01,10.10.20.10,TCP,22,tcp,,WEB-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu SSH ze stacji PC-01 do serwera WEB-01:22
+T-F07-NEG2,F07,core,DROP,APP-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Blokada inicjowania polaczenia w kierunku odwrotnym APP-01 -> WEB-01:443
+T-F08a-POS,F08,core,ALLOW,PC-01,SHARED-01,10.10.20.20,TCP,445,tcp,,SHARED-01,445,FW-INTERNAL,fw-internal:nflog:20,Dostep SMB ze stacji PC-01 do serwera plikow SHARED-01 TCP/445
+T-F08b-POS,F08,core,ALLOW,PC-02,SHARED-01,10.10.20.20,TCP,445,tcp,,SHARED-01,445,FW-INTERNAL,fw-internal:nflog:20,Dostep SMB ze stacji PC-02 do serwera plikow SHARED-01 TCP/445
+T-F08-L7-NEG,F08,services,DROP,PC-01,SHARED-01,10.10.20.20,TCP,445,smb_anon_deny,office,SHARED-01,445,SHARED-01,shared01:smbd.log,Odrzucenie anonimowego logowania SMB (-N) ze stacji PC-01 na SHARED-01
+T-F08-NEG1,F08,core,DROP,PC-01,SHARED-01,10.10.20.20,TCP,22,tcp,,SHARED-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu SSH ze stacji PC-01 do SHARED-01:22
+T-F08-NEG2,F08,core,DROP,APP-01,SHARED-01,10.10.20.20,TCP,445,tcp,,SHARED-01,445,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu SMB z serwera APP-01 do SHARED-01:445
+T-F09a-POS,F09,core,ALLOW,PC-01,DNS-02,10.10.20.53,UDP,53,udp_dns,web01.bekom.test,DNS-02,53,FW-INTERNAL,fw-internal:nflog:20,Zapytanie DNS UDP/53 z PC-01 do forwardera DNS-02
+T-F09b-POS,F09,core,ALLOW,PC-02,DNS-02,10.10.20.53,TCP,53,tcp,,DNS-02,53,FW-INTERNAL,fw-internal:nflog:20,Polaczenie DNS TCP/53 z PC-02 do forwardera DNS-02
+T-F09c-POS,F09,core,ALLOW,APP-01,DNS-02,10.10.20.53,TCP,53,tcp,,DNS-02,53,FW-INTERNAL,fw-internal:nflog:20,Polaczenie DNS TCP/53 z APP-01 do forwardera DNS-02
+T-F09-DNS-POS,F09,dns,ALLOW,PC-01,DNS-02,10.10.20.53,UDP,53,dig_resolve,web01.bekom.test=10.10.20.10,DNS-02,53,DNS-02,dns02:unbound.log,Rozwiazanie rekordu A web01.bekom.test przez PC-01 -> DNS-02 -> DNS-01
+T-F09-NEG,F09,core,DROP,PC-01,DNS-01,10.10.10.10,TCP,53,tcp,,DNS-01,53,FW-INTERNAL,fw-internal:nflog:20,Blokada bezposredniego zapytania DNS ze strefy GREEN (PC-01) do DNS-01 w YELLOW
+T-F10a-POS,F10,core,ALLOW,DNS-02,DNS-01,10.10.10.10,UDP,53,udp_dns,db01.bekom.test,DNS-01,53,FW-INTERNAL,fw-internal:nflog:20,Przekazywanie zapytan DNS UDP/53 z DNS-02 do glownego serwera DNS-01
+T-F10b-POS,F10,core,ALLOW,DNS-02,DNS-01,10.10.10.10,TCP,53,tcp,,DNS-01,53,FW-INTERNAL,fw-internal:nflog:20,Przekazywanie zapytan DNS TCP/53 z DNS-02 do glownego serwera DNS-01
+T-F10-NEG1,F10,core,DROP,WEB-01,DNS-01,10.10.10.10,TCP,53,tcp,,DNS-01,53,FW-INTERNAL,fw-internal:nflog:20,Blokada bezposredniego zapytania DNS z WEB-01 w BLUE do DNS-01 z pominieciem DNS-02
+T-F10-NEG2,F10,core,DROP,DNS-01,DNS-02,10.10.20.53,TCP,53,tcp,,DNS-02,53,FW-INTERNAL,fw-internal:nflog:20,Blokada nowego polaczenia DNS w kierunku odwrotnym DNS-01 -> DNS-02:53
+T-F11-POS,F11,core,ALLOW,APP-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-INTERNAL,fw-internal:nflog:20,Autoryzowane polaczenie z backendu APP-01 do bazy PostgreSQL DB-01 TCP/5432
+T-F11-NEG1,F11,core,DROP,PC-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-INTERNAL,fw-internal:nflog:20;siem01:correlation,Blokada bezposredniego dostepu ze stacji biurowej PC-01 do bazy DB-01:5432
+T-F11-NEG2,F11,core,DROP,DB-01,APP-01,10.10.30.20,TCP,8443,tcp,,APP-01,8443,FW-INTERNAL,fw-internal:nflog:20,Blokada inicjowania nowego polaczenia ze strefy RED (DB-01) do GREEN (APP-01:8443)
+T-F11-NEG3,F11,core,DROP,APP-01,VAULT-01,10.10.40.20,TCP,22,tcp,,VAULT-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu z APP-01 do sasiedniego zasobu krytycznego VAULT-01 w strefie RED
+T-F12-POS,F12,access,ALLOW,ADMIN-01,JUMP-01,10.10.50.10,TCP,22,tcp,,JUMP-01,22,JUMP-01,jump01:sshd.log,Polaczenie administracyjne SSH ze stacji ADMIN-01 do bastionu JUMP-01 TCP/22
+T-F12-NEG,F12,core,DROP,PC-01,JUMP-01,10.10.50.10,TCP,22,tcp,,JUMP-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu SSH ze strefy GREEN (PC-01) do bastionu JUMP-01:22
+T-F13a-POS,F13,core,ALLOW,JUMP-01,FW-INTERNAL,10.10.50.1,TCP,22,tcp,,FW-INTERNAL,22,FW-INTERNAL,fw-internal:nflog:20,Dostep administracyjny SSH z JUMP-01 do FW-INTERNAL (10.10.50.1:22)
+T-F13b-POS,F13,core,ALLOW,JUMP-01,FW-EDGE,10.10.10.1,TCP,22,tcp,,FW-EDGE,22,FW-EDGE,fw-edge:nflog:10,Dostep administracyjny SSH z JUMP-01 do FW-EDGE (10.10.10.1:22)
+T-F13c-POS,F13,core,ALLOW,JUMP-01,DB-01,10.10.40.10,TCP,22,tcp,,DB-01,22,FW-INTERNAL,fw-internal:nflog:20,Dostep administracyjny SSH z JUMP-01 do zarzadzanego serwera DB-01:22
+T-F13d-POS,F13,core,ALLOW,JUMP-01,WEB-01,10.10.20.10,TCP,22,tcp,,WEB-01,22,FW-INTERNAL,fw-internal:nflog:20,Dostep administracyjny SSH z JUMP-01 do zarzadzanego serwera WEB-01:22
+T-D01-POS,F13,core,ALLOW,JUMP-01,FW-EDGE,10.10.10.1,ICMP,0,icmp,,FW-EDGE,icmp,FW-EDGE,fw-edge:nflog:10,Diagnostyka ICMP echo-request z JUMP-01 do FW-EDGE (D01)
+T-D02-POS,F13,core,ALLOW,JUMP-01,FW-INTERNAL,10.10.50.1,ICMP,0,icmp,,FW-INTERNAL,icmp,FW-INTERNAL,fw-internal:nflog:20,Diagnostyka ICMP echo-request z JUMP-01 do FW-INTERNAL (D02)
+T-F13-NEG1,F13,core,DROP,ADMIN-01,DB-01,10.10.40.10,TCP,22,tcp,,DB-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada bezposredniego SSH z ADMIN-01 do DB-01 z pominieciem bastionu JUMP-01
+T-F13-NEG2,F13,core,DROP,ADMIN-01,FW-INTERNAL,10.10.50.1,TCP,22,tcp,,FW-INTERNAL,22,FW-INTERNAL,fw-internal:nflog:20,Blokada bezposredniego SSH z ADMIN-01 do FW-INTERNAL:22 z pominieciem JUMP-01
+T-D02-NEG,F13,core,DROP,PC-01,FW-INTERNAL,10.10.30.1,ICMP,0,icmp,,FW-INTERNAL,icmp,FW-INTERNAL,fw-internal:nflog:20,Blokada ICMP echo-request ze stacji PC-01 do interfejsu bramy FW-INTERNAL
+T-F14-POS,F14,core,ALLOW,JUMP-01,SIEM-01,10.10.60.10,TCP,443,tcp,,SIEM-01,443,FW-INTERNAL,fw-internal:nflog:20,Dostep z bastionu JUMP-01 do panelu analitycznego SIEM-01 TCP/443
+T-F14-NEG1,F14,core,DROP,PC-01,SIEM-01,10.10.60.10,TCP,443,tcp,,SIEM-01,443,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu do panelu SIEM-01:443 ze strefy GREEN (PC-01)
+T-F14-NEG2,F14,core,DROP,ADMIN-01,SIEM-01,10.10.60.10,TCP,443,tcp,,SIEM-01,443,FW-INTERNAL,fw-internal:nflog:20,Blokada dostepu do panelu SIEM-01:443 bezposrednio z ADMIN-01 z pominieciem JUMP-01
+T-F15a-POS,F15,core,ALLOW,FW-EDGE,SIEM-01,10.10.60.10,TCP,6514,tcp,10.10.10.1,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20;siem01:firewall.log,Przesylanie logow z FW-EDGE (10.10.10.1) do kolektora SIEM-01 TCP/6514
+T-F15b-POS,F15,core,ALLOW,FW-INTERNAL,SIEM-01,10.10.60.10,TCP,6514,tcp,10.10.60.1,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20;siem01:firewall.log,Przesylanie logow z FW-INTERNAL (10.10.60.1) do kolektora SIEM-01 TCP/6514
+T-F15-NEG,F15,core,DROP,PC-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Blokada wstrzykiwania logow na kolektor SIEM-01:6514 ze stacji PC-01
+T-F16a-POS,F16,core,ALLOW,DNS-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Przesylanie logow zapytan DNS z DNS-01 do SIEM-01 TCP/6514
+T-F16b-POS,F16,core,ALLOW,WEB-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Przesylanie logow systemowych z WEB-01 (BLUE) do SIEM-01 TCP/6514
+T-F16c-POS,F16,core,ALLOW,SHARED-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Przesylanie logow systemowych z SHARED-01 (BLUE) do SIEM-01 TCP/6514
+T-F16d-POS,F16,core,ALLOW,DNS-02,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Przesylanie logow systemowych z DNS-02 (BLUE) do SIEM-01 TCP/6514
+T-F16-NEG1,F16,core,DROP,PROXY-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Blokada wysylania ruchu na SIEM-01:6514 z nieujetego w F16 hosta PROXY-01
+T-F16-NEG2,F16,core,DROP,DB-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Blokada wychodzacego polaczenia z DB-01 w strefie RED do SIEM-01:6514
+T-F17a-POS,F17,core,ALLOW,PC-01,HIDS-01,10.10.60.20,TCP,1514,tcp,,HIDS-01,1514,FW-INTERNAL,fw-internal:nflog:20,Regula FW-INTERNAL dla kanalu telemetrii agenta HIDS PC-01 -> HIDS-01 TCP/1514
+T-F17b-POS,F17,core,ALLOW,APP-01,HIDS-01,10.10.60.20,TCP,1515,tcp,,HIDS-01,1515,FW-INTERNAL,fw-internal:nflog:20,Regula FW-INTERNAL dla rejestracji agenta HIDS APP-01 -> HIDS-01 TCP/1515
+T-F17-PROJ,F17,project,ALLOW,PC-01,HIDS-01,10.10.60.20,TCP,1514,project_plan,wazuh_fim_alert,HIDS-01,1514,HIDS-01,hids01:alerts.json;siem01,Planowany test projektowy: alert FIM z agenta Wazuh na PC-01 przekazany do SIEM-01
+T-F17-NEG,F17,core,DROP,WEB-01,HIDS-01,10.10.60.20,TCP,1514,tcp,,HIDS-01,1514,FW-INTERNAL,fw-internal:nflog:20,Blokada podlaczenia nieautoryzowanego hosta ze strefy BLUE (WEB-01) do HIDS-01:1514
+T-F18-PROJ,F18,project,ALLOW,SCAN-01,WEB-01,10.10.20.10,TCP,443,project_plan,greenbone_window,WEB-01,443,FW-INTERNAL,scan01:report;fw-internal:nflog:20,Planowany test projektowy: skan podatnosci VLAN 20/30 w zatwierdzonym oknie serwisowym
+T-F18-NEG1,F18,core,DROP,SCAN-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-INTERNAL,fw-internal:nflog:20,Bezwzgledna blokada skanowania strefy krytycznej RED z hosta SCAN-01
+T-F18-NEG2,F18,core,DROP,SCAN-01,JUMP-01,10.10.50.10,TCP,22,tcp,,JUMP-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada skanowania strefy zarzadzania MGMT z hosta SCAN-01
+T-F99-POS,F99,core,ALLOW,PC-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Kontrolny test pozytywny przed weryfikacja domyslnej polityki odmowy F99
+T-F99-NEG1,F99,core,DROP,PC-01,WEB-01,10.10.20.10,TCP,9999,tcp,,WEB-01,9999,FW-INTERNAL,fw-internal:nflog:20,Domyslna blokada F99 dla nieujetego w macierzy portu TCP/9999 miedzy GREEN i BLUE
+T-F99-NEG2,F99,core,DROP,SIEM-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Blokada inicjowania nowych polaczen ze strefy SOC (SIEM-01) do strefy BLUE
+T-F99-NEG3,F99,vpn,DROP,BRANCH-01,CLOUD-01,10.30.10.10,TCP,8443,tcp,,CLOUD-01,8443,FW-EDGE,fw-edge:nflog:10,Blokada komunikacji spoke-to-spoke miedzy Drugim Biurem a Chmura na FW-EDGE
+T-F99-NEG4,F99,vpn,DROP,REMOTE-01,BRANCH-01,10.20.10.10,TCP,8443,tcp,10.40.10.10,BRANCH-01,8443,FW-EDGE,fw-edge:nflog:10,Blokada komunikacji spoke-to-spoke miedzy pracownikiem zdalnym a Drugim Biurem
+T-L2-V30-NEG,F99,services,DROP,PC-01,APP-01,10.10.30.20,TCP,8443,tcp,,APP-01,8443,APP-01,app01:nftables,Mikro-segmentacja wewnatrz VLAN 30: blokada bezposredniego ruchu PC-01 -> APP-01:8443
+T-L2-V20-NEG,F99,services,DROP,SHARED-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,WEB-01,web01:nftables,Mikro-segmentacja wewnatrz VLAN 20: blokada ruchu bocznego SHARED-01 -> WEB-01:443
+T-L2-V40-NEG,F99,services,DROP,DB-01,VAULT-01,10.10.40.20,TCP,22,tcp,,VAULT-01,22,VAULT-01,vault01:nftables,Mikro-segmentacja wewnatrz VLAN 40: blokada ruchu miedzy DB-01 i VAULT-01
+T-L2-V60-NEG,F99,siem,DROP,SCAN-01,SIEM-01,10.10.60.10,TCP,443,tcp,,SIEM-01,443,SIEM-01,siem01:nftables,Mikro-segmentacja wewnatrz VLAN 60: blokada dostepu do panelu SIEM-01:443 z SCAN-01

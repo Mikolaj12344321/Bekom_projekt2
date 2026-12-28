@@ -1,0 +1,8 @@
+id,flow_id,scope,source,destination,protocol,port,expected,actual,status,precheck,timestamp,enforcement,nft_counter_before,nft_counter_after,evidence_path,details
+ST-01-POS,F07,core,PC-01,WEB-01 (10.10.20.10),TCP,443,ALLOW,ALLOW,PASS,UP,2026-12-16T18:36:37Z,WEB-01,0,1,snapshots/bekom-mtest-web01-ruleset.txt,ALLOW:tcp_connected
+ST-02-POS,F11,core,APP-01,DB-01 (10.10.40.10),TCP,5432,ALLOW,ALLOW,PASS,UP,2026-12-16T18:36:39Z,DB-01,0,1,snapshots/bekom-mtest-db01-ruleset.txt,ALLOW:tcp_connected
+ST-03-NEG,F11,core,PC-01,DB-01 (10.10.40.10),TCP,5432,DROP,DROP,PASS,UP,2026-12-16T18:36:41Z,DB-01,0,2,snapshots/bekom-mtest-db01-ruleset.txt,TIMEOUT
+ST-04-NEG,F07,core,APP-01,WEB-01 (10.10.20.10),TCP,443,DROP,DROP,PASS,UP,2026-12-16T18:36:43Z,WEB-01,0,2,snapshots/bekom-mtest-web01-ruleset.txt,TIMEOUT
+ST-05-POS,F07,core,PC-01,WEB-01 (10.10.20.10),ICMP,0,ALLOW,ALLOW,PASS,UP,2026-12-16T18:36:46Z,WEB-01,1,2,snapshots/bekom-mtest-web01-ruleset.txt,icmp_echo_reply
+ST-06-NEG,F11,core,PC-01,DB-01 (10.10.40.10),ICMP,0,DROP,DROP,PASS,UP,2026-12-16T18:36:48Z,DB-01,2,3,snapshots/bekom-mtest-db01-ruleset.txt,icmp_no_reply
+ST-07-PROJ,F18,project,SCAN-01,WEB-01 (10.10.20.10),TCP,443,ALLOW,PLANNED_PROJECT,PLANNED,N/A,2026-12-16T18:36:51Z,WEB-01,,,docs/verification.md,Scenariusz dla uslugi projektowanej (bez fikcyjnego wyniku PoC)
