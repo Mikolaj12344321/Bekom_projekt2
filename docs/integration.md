@@ -56,9 +56,11 @@ rzeczywiste usługi; nie należy ich stosować na zintegrowanym
 środowisku. Macierz końcowa wymaga odrębnego odbioru.
 
 SIEM-01 odbiera rzeczywiste logi firewalli (F15) i przekazuje je do
-Wazuh Manager. Instrukcja i odrębny test: [integracja SIEM](network/siem-integration.md).
-Odbiór wymaga wykonania testów. F14, F16 i pełna macierz wymagają
-dalszej integracji. HIDS, NIDS i skaner nie są zastępowane atrapami.
+Wazuh Manager. Logi DNS, WEB i SHARED (F16) oraz alerty Wazuh
+są dostępne w panelu HTTPS przez JUMP-01 (F14), z mTLS.
+Instrukcja i testy: [integracja SIEM](network/siem-integration.md).
+Odbiór wymaga wykonania testów na działającym środowisku.
+HIDS, NIDS i skaner nie są zastępowane atrapami.
 
 ## Sprzątanie
 

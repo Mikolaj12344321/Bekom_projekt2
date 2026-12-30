@@ -15,6 +15,7 @@ RUN apt-get update \
         procps \
         openssh-server \
         nftables \
+        python3 \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /var/log/bekom /etc/rsyslog-certs \
     && useradd -m -s /bin/bash admin \
@@ -22,5 +23,6 @@ RUN apt-get update \
     && rm -f /etc/ssh/ssh_host_*
 
 COPY rsyslog-siem.conf /etc/rsyslog.conf
+COPY dashboard.py /opt/bekom/dashboard.py
 
 CMD ["rsyslogd", "-n", "-f", "/etc/rsyslog.conf"]

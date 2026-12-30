@@ -45,7 +45,9 @@ def run_cmd(cmd: List[str], timeout: float = 10.0) -> subprocess.CompletedProces
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=timeout,
+        # Limit samego procesu Docker/CLI jest niezależny od czasu
+        # oczekiwania na odpowiedź pakietu wewnątrz próby.
+        timeout=max(60.0, timeout),
     )
 
 

@@ -33,15 +33,50 @@ table inet bekom_site_host {
 }
 NFT
     fi
-    docker exec -d -u nobody "$c" python3 /run/bekom-f04/service.py "$c" "$ip"
-    ok=0
-    for _ in {1..15}; do
-        if docker exec proxy01 curl -fsS --cacert /etc/ssl/bekom-proxy/ca.crt \
-            --connect-timeout 2 --max-time 4 "https://$ip:8443/health" >/dev/null; then
-            ok=1; break
+    docker exec -d -u nobody "$c" sh -c '
+        exec python3 -u /run/bekom-f04/service.py "$1" "$2" \
+            > /run/bekom-f04/service.log 2>&1
+    ' sh "$c" "$ip"
+
+    echo "[INFO] Oczekiwanie na nasłuch HTTPS: $c"
+    pid=$(docker inspect -f '{{.State.Pid}}' "$c")
+    deadline=$((SECONDS + 120))
+    ready=0
+    while (( SECONDS < deadline )); do
+        if nsenter -t "$pid" -n ss -H -ltn 'sport = :8443' |
+            grep -Fq "$ip:8443"; then
+            ready=1
+            break
         fi
-        sleep 1
+        sleep 2
     done
-    [[ "$ok" == 1 ]] || { echo "[ERROR] F04: brak HTTPS $c."; exit 1; }
+    if [[ "$ready" != 1 ]]; then
+        echo "[ERROR] $c: brak nasłuchu TCP/8443."
+        timeout 15s docker exec "$c" cat /run/bekom-f04/service.log || true
+        nsenter -t "$pid" -n ip -br addr || true
+        exit 1
+    fi
+    echo "[OK] $c: serwer HTTPS nasłuchuje."
+
+    deadline=$((SECONDS + 120))
+    ok=0
+    last_error=""
+    while (( SECONDS < deadline )); do
+        if last_error=$(timeout 20s docker exec proxy01 curl -fsS \
+            --cacert /etc/ssl/bekom-proxy/ca.crt \
+            --connect-timeout 4 --max-time 10 "https://$ip:8443/health" 2>&1); then
+            ok=1
+            break
+        fi
+        sleep 2
+    done
+    if [[ "$ok" != 1 ]]; then
+        echo "[ERROR] F04: brak HTTPS $c."
+        echo "$last_error"
+        timeout 15s docker exec "$c" cat /run/bekom-f04/service.log || true
+        nsenter -t "$pid" -n ss -ltn || true
+        nsenter -t "$pid" -n ip route || true
+        exit 1
+    fi
     echo "[OK] F04: $c działa po zweryfikowanym TLS."
 done

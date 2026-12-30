@@ -293,6 +293,7 @@ services:
           create_host_path: false
       - ./security/siem/rsyslog/rsyslog-integrated.conf:/etc/rsyslog.conf:ro
       - siem_logs:/var/log/bekom
+      - siem_alerts:/var/log/wazuh-alerts:ro
 
   # Część analityczna SIEM-01, bez własnego portu sieciowego.
   bekom-wazuh-manager:
@@ -305,6 +306,7 @@ services:
       - ./security/siem/wazuh/decoders/local_decoder.xml:/var/ossec/etc/decoders/local_decoder.xml:ro
       - ./security/siem/wazuh/rules/local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
       - siem_logs:/var/log/bekom:ro
+      - siem_alerts:/var/ossec/logs/alerts
 
   hids01:
     <<: *host
@@ -326,3 +328,4 @@ services:
 
 volumes:
   siem_logs:
+  siem_alerts:

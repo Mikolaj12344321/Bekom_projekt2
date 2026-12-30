@@ -43,6 +43,19 @@ docker exec siem01 rsyslogd -N1 -f /etc/rsyslog.conf
 docker exec siem01 sh -ec 'touch /var/log/bekom/firewall.log; chmod 644 /var/log/bekom/firewall.log'
 wait_wazuh
 
+# BEKOM-27: ograniczenie współbieżności korelacji Wazuh.
+docker exec -i -u root "$MANAGER" sh -s <<'INNER'
+set -eu
+FILE=/var/ossec/etc/local_internal_options.conf
+touch "$FILE"
+
+sed -i -E '/^[[:space:]]*analysisd\.(event_threads|rule_matching_threads)[[:space:]]*=/d' "$FILE"
+
+printf '\nanalysisd.event_threads=1\nanalysisd.rule_matching_threads=1\n' >> "$FILE"
+INNER
+
+echo "[OK] Wazuh: ustawiono pojedyncze wątki dekodowania i dopasowywania reguł."
+
 # Włącz odczyt logów z wolumenu. Nie otwieramy portów zarządzania Wazuh.
 if ! docker exec "$MANAGER" grep -Fq '/var/log/bekom/firewall.log' /var/ossec/etc/ossec.conf; then
     docker exec -i -u root "$MANAGER" sh -s <<'INNER'
@@ -66,11 +79,11 @@ awk '
 cat "$TMP" > "$CONF"
 rm -f "$TMP"
 INNER
-    docker exec "$MANAGER" /var/ossec/bin/wazuh-analysisd -t
-    docker exec "$MANAGER" /var/ossec/bin/wazuh-control restart
-    wait_wazuh
 fi
+
 docker exec "$MANAGER" /var/ossec/bin/wazuh-analysisd -t
+docker exec "$MANAGER" /var/ossec/bin/wazuh-control restart
+wait_wazuh
 
 for FW in fw-edge fw-internal; do
     group=10

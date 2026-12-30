@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 .PHONY: help preflight build up down restart status healthcheck logs \
-        test test-vlan test-routing test-firewall check-stopped test-integration build-siem test-siem
+        test test-vlan test-routing test-firewall check-stopped test-integration build-siem test-siem test-siem-services
 
 help:
 	@echo "BEKOM - zarządzanie infrastrukturą"
@@ -13,6 +13,7 @@ help:
 	@echo "make build          - budowanie obrazów"
 	@echo "make build-siem     - przygotowanie obrazów SIEM i firewalli"
 	@echo "make test-siem      - test rzeczywistych logów i korelacji"
+	@echo "make test-siem-services - test panelu F14 i rzeczywistych logów hostów F16"
 	@echo "make up             - uruchomienie centrali i VPN"
 	@echo "make up-local       - uruchomienie samej centrali"
 	@echo "make test-integration - test rzeczywistych usług i VPN"
@@ -94,3 +95,6 @@ build-siem:
 
 test-siem:
 	sudo python3 ./security/siem/tests/test-integrated.py
+
+test-siem-services:
+	sudo python3 ./security/siem/tests/test-services.py

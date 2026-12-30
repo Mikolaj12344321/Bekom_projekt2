@@ -283,6 +283,14 @@ wazuh_ready() {
 }
 check "Wazuh: analysisd, logcollector i db" wazuh_ready
 check "SIEM-01: plik logów" docker exec siem01 test -f /var/log/bekom/firewall.log
+siem_https_ready() {
+    docker exec siem01 ss -H -ltn 'sport = :443' | grep -q '10.10.60.10:443'
+}
+check "SIEM-01: panel HTTPS nasłuchuje" siem_https_ready
+for HOST in dns01 dns02 web01 shared01; do
+    check "$HOST: eksport logów mTLS" docker exec "$HOST" pgrep -f "^python3 /run/bekom-siem/forward-host.py $HOST"
+done
+
 
 echo
 echo "=== Testy komunikacji ==="
