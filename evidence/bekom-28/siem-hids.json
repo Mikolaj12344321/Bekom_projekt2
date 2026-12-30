@@ -1,0 +1,226 @@
+[
+  {
+    "timestamp": "2026-12-30T18:40:50.734+0000",
+    "id": "1798656050.2538809",
+    "agent": {
+      "id": "002",
+      "name": "pc02",
+      "ip": "10.10.30.11"
+    },
+    "rule": {
+      "id": "554",
+      "level": 5,
+      "description": "File added to the system.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ]
+    },
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "event": "added",
+      "sha256_before": null,
+      "sha256_after": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a"
+    },
+    "data": {
+      "srcip": null,
+      "srcuser": null,
+      "dstuser": null
+    },
+    "full_log": null
+  },
+  {
+    "timestamp": "2026-12-30T18:40:50.792+0000",
+    "id": "1798656050.2539523",
+    "agent": {
+      "id": "003",
+      "name": "app01",
+      "ip": "10.10.30.20"
+    },
+    "rule": {
+      "id": "554",
+      "level": 5,
+      "description": "File added to the system.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ]
+    },
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "event": "added",
+      "sha256_before": null,
+      "sha256_after": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a"
+    },
+    "data": {
+      "srcip": null,
+      "srcuser": null,
+      "dstuser": null
+    },
+    "full_log": null
+  },
+  {
+    "timestamp": "2026-12-30T18:40:50.675+0000",
+    "id": "1798656050.2540238",
+    "agent": {
+      "id": "001",
+      "name": "pc01",
+      "ip": "10.10.30.10"
+    },
+    "rule": {
+      "id": "554",
+      "level": 5,
+      "description": "File added to the system.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ]
+    },
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "event": "added",
+      "sha256_before": null,
+      "sha256_after": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a"
+    },
+    "data": {
+      "srcip": null,
+      "srcuser": null,
+      "dstuser": null
+    },
+    "full_log": null
+  },
+  {
+    "timestamp": "2026-12-30T18:40:53.241+0000",
+    "id": "1798656053.2540952",
+    "agent": {
+      "id": "001",
+      "name": "pc01",
+      "ip": "10.10.30.10"
+    },
+    "rule": {
+      "id": "550",
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ]
+    },
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "event": "modified",
+      "sha256_before": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "sha256_after": "d49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4"
+    },
+    "data": {
+      "srcip": null,
+      "srcuser": null,
+      "dstuser": null
+    },
+    "full_log": null
+  },
+  {
+    "timestamp": "2026-12-30T18:40:54.082+0000",
+    "id": "1798656054.2542210",
+    "agent": {
+      "id": "002",
+      "name": "pc02",
+      "ip": "10.10.30.11"
+    },
+    "rule": {
+      "id": "550",
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ]
+    },
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "event": "modified",
+      "sha256_before": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "sha256_after": "d49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4"
+    },
+    "data": {
+      "srcip": null,
+      "srcuser": null,
+      "dstuser": null
+    },
+    "full_log": null
+  },
+  {
+    "timestamp": "2026-12-30T18:40:54.442+0000",
+    "id": "1798656054.2543468",
+    "agent": {
+      "id": "003",
+      "name": "app01",
+      "ip": "10.10.30.20"
+    },
+    "rule": {
+      "id": "550",
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ]
+    },
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "event": "modified",
+      "sha256_before": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "sha256_after": "d49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4"
+    },
+    "data": {
+      "srcip": null,
+      "srcuser": null,
+      "dstuser": null
+    },
+    "full_log": null
+  },
+  {
+    "timestamp": "2026-12-30T18:41:04.962+0000",
+    "id": "1798656064.2544727",
+    "agent": {
+      "id": "003",
+      "name": "app01",
+      "ip": "10.10.30.20"
+    },
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ]
+    },
+    "syscheck": {
+      "path": null,
+      "event": null,
+      "sha256_before": null,
+      "sha256_after": null
+    },
+    "data": {
+      "srcip": "10.10.50.10",
+      "srcuser": "hids-abf58f0fefec",
+      "dstuser": null
+    },
+    "full_log": "Dec 30 18:41:04 app01 sshd: Invalid user hids-abf58f0fefec from 10.10.50.10 port 39418\r"
+  }
+]

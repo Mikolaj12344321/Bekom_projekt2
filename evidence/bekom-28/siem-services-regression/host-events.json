@@ -1,0 +1,19 @@
+{
+  "token": "probe-eac7ed78cf40",
+  "matches": {
+    "dns01": [
+      "Dec 30 18:47:29 dns01 unbound: [source_ip=10.10.10.10] Dec 30 18:47:29 unbound[26:0] query: 10.10.20.53 pRoBE-EAC7eD78cF40.BEkoM.teST. A IN",
+      "Dec 30 18:47:29 dns01 unbound: [source_ip=10.10.10.10] Dec 30 18:47:29 unbound[26:0] reply: 10.10.20.53 pRoBE-EAC7eD78cF40.BEkoM.teST. A IN NXDOMAIN 0.000000 1 106"
+    ],
+    "dns02": [
+      "Dec 30 18:47:29 dns02 unbound: [source_ip=10.10.20.53] Dec 30 18:47:29 unbound[25:0] query: 10.10.30.10 probe-eac7ed78cf40.bekom.test. A IN",
+      "Dec 30 18:47:29 dns02 unbound: [source_ip=10.10.20.53] Dec 30 18:47:29 unbound[25:0] reply: 10.10.30.10 probe-eac7ed78cf40.bekom.test. A IN NXDOMAIN 0.000302 0 106"
+    ],
+    "web01": [
+      "Dec 30 18:47:29 web01 nginx-access: [source_ip=10.10.20.10] 10.10.30.10 - - [30/Dec/2026:18:47:29 +0000] \"GET /public?probe=probe-eac7ed78cf40 HTTP/1.1\" 200 271 \"-\" \"curl/7.88.1\""
+    ],
+    "shared01": [
+      "Dec 30 18:47:30 shared01 smbd: [source_ip=10.10.20.20] Auth: [SMB2,(null)] user [WORKGROUP]\\[probe-eac7ed78cf40] at [Wed, 30 Dec 2026 18:47:29.934707 UTC] with [NTLMv2] status [NT_STATUS_NO_SUCH_USER] workstation [PC01] remote host [ipv4:10.10.30.10:50888] mapped to [WORKGROUP]\\[probe-eac7ed78cf40]. local host [ipv4:10.10.20.20:445]"
+    ]
+  }
+}

@@ -291,6 +291,21 @@ for HOST in dns01 dns02 web01 shared01; do
     check "$HOST: eksport logów mTLS" docker exec "$HOST" pgrep -f "^python3 /run/bekom-siem/forward-host.py $HOST"
 done
 
+echo
+echo "=== HIDS ==="
+hids_active() {
+    docker exec hids01 /var/ossec/bin/agent_control -lc |
+        grep -F "Name: $1," | grep -q 'Active'
+}
+for HOST in pc01 pc02 app01; do
+    check "$HOST: agent Wazuh aktywny" hids_active "$HOST"
+done
+hids_listen() {
+    docker exec hids01 ss -H -ltn "sport = :$1" | grep -q ":$1"
+}
+check "HIDS-01: TCP/1514" hids_listen 1514
+check "HIDS-01: TCP/1515" hids_listen 1515
+check "HIDS-01: eksport alertów mTLS" docker exec hids01 pgrep -f '^python3 -u /run/bekom-siem/forward-alerts.py$'
 
 echo
 echo "=== Testy komunikacji ==="

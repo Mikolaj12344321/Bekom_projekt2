@@ -1,0 +1,29 @@
+sudo python3 ./security/hids/test-hids.py
+[PASS] HIDS-T1: pc01 aktywny
+[PASS] F17: pc01 -> HIDS TCP/1514 ALLOW
+[PASS] F17: pc01 -> HIDS TCP/1515 ALLOW
+[PASS] HIDS-T1: pc02 aktywny
+[PASS] F17: pc02 -> HIDS TCP/1514 ALLOW
+[PASS] F17: pc02 -> HIDS TCP/1515 ALLOW
+[PASS] HIDS-T1: app01 aktywny
+[PASS] F17: app01 -> HIDS TCP/1514 ALLOW
+[PASS] F17: app01 -> HIDS TCP/1515 ALLOW
+[PASS] HIDS-T4: WEB-01 -> HIDS TCP/1514 DROP
+[PASS] HIDS-T4: WEB-01 -> HIDS TCP/1515 DROP
+[PASS] HIDS-T5: PC-01 -> SIEM TCP/6514 DROP
+[PASS] F16: HIDS-01 -> SIEM TCP/6514 ALLOW
+[PASS] F16: SCAN-01 -> SIEM TCP/6514 DROP (ten sam VLAN)
+[PASS] HIDS-T6: enrollment z błędnym hasłem odrzucony
+[PASS] HIDS-T2: pc01 rzeczywiste utworzenie pliku FIM
+[PASS] HIDS-T2: pc02 rzeczywiste utworzenie pliku FIM
+[PASS] HIDS-T2: app01 rzeczywiste utworzenie pliku FIM
+[PASS] HIDS-T2: pc01 rzeczywista zmiana pliku FIM
+[PASS] HIDS-T2: pc02 rzeczywista zmiana pliku FIM
+[PASS] HIDS-T2: app01 rzeczywista zmiana pliku FIM
+[PASS] HIDS-T3: pięć rzeczywistych odrzuconych logowań SSH APP-01
+[PASS] HIDS-T3: rzeczywisty alert SSH APP-01 na HIDS
+[PASS] F16/F14: wszystkie 6 dowodów FIM i alert SSH widoczne w panelu po mTLS
+
+PASSED: 24
+FAILED: 0
+TOTAL:  24

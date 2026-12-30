@@ -1,0 +1,572 @@
+[
+  {
+    "timestamp": "2026-12-30T18:40:50.675+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "pc01",
+      "ip": "10.10.30.10"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656050.2540238",
+    "full_log": "File '/etc/bekom-hids-probe/hids-abf58f0fefec.conf' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "mode": "realtime",
+      "size_after": "23",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "4b27cf5f3cfc4f949ea072a825049be2",
+      "sha1_after": "6ce98b3310d917eb55c115192038edca97996aa2",
+      "sha256_after": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-30T18:40:50",
+      "inode_after": 410008,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-30T18:40:50.734+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "002",
+      "name": "pc02",
+      "ip": "10.10.30.11"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656050.2538809",
+    "full_log": "File '/etc/bekom-hids-probe/hids-abf58f0fefec.conf' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "mode": "realtime",
+      "size_after": "23",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "4b27cf5f3cfc4f949ea072a825049be2",
+      "sha1_after": "6ce98b3310d917eb55c115192038edca97996aa2",
+      "sha256_after": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-30T18:40:50",
+      "inode_after": 410024,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-30T18:40:50.792+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "app01",
+      "ip": "10.10.30.20"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656050.2539523",
+    "full_log": "File '/etc/bekom-hids-probe/hids-abf58f0fefec.conf' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "mode": "realtime",
+      "size_after": "23",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "4b27cf5f3cfc4f949ea072a825049be2",
+      "sha1_after": "6ce98b3310d917eb55c115192038edca97996aa2",
+      "sha256_after": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-30T18:40:50",
+      "inode_after": 410045,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-30T18:40:53.241+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "pc01",
+      "ip": "10.10.30.10"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656053.2540952",
+    "full_log": "File '/etc/bekom-hids-probe/hids-abf58f0fefec.conf' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '23' to '26'\nOld modification time was: '1798656050', now it is '1798656053'\nOld md5sum was: '4b27cf5f3cfc4f949ea072a825049be2'\nNew md5sum is : '7d9e9ed2e9c82306403f6cf11ae08060'\nOld sha1sum was: '6ce98b3310d917eb55c115192038edca97996aa2'\nNew sha1sum is : 'f2eeb53cda4182a00f17973854f73f7c25175789'\nOld sha256sum was: 'c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a'\nNew sha256sum is : 'd49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4'\n",
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "mode": "realtime",
+      "size_before": "23",
+      "size_after": "26",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "4b27cf5f3cfc4f949ea072a825049be2",
+      "md5_after": "7d9e9ed2e9c82306403f6cf11ae08060",
+      "sha1_before": "6ce98b3310d917eb55c115192038edca97996aa2",
+      "sha1_after": "f2eeb53cda4182a00f17973854f73f7c25175789",
+      "sha256_before": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "sha256_after": "d49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-30T18:40:50",
+      "mtime_after": "2026-12-30T18:40:53",
+      "inode_after": 410008,
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-30T18:40:54.082+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "002",
+      "name": "pc02",
+      "ip": "10.10.30.11"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656054.2542210",
+    "full_log": "File '/etc/bekom-hids-probe/hids-abf58f0fefec.conf' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '23' to '26'\nOld modification time was: '1798656050', now it is '1798656054'\nOld md5sum was: '4b27cf5f3cfc4f949ea072a825049be2'\nNew md5sum is : '7d9e9ed2e9c82306403f6cf11ae08060'\nOld sha1sum was: '6ce98b3310d917eb55c115192038edca97996aa2'\nNew sha1sum is : 'f2eeb53cda4182a00f17973854f73f7c25175789'\nOld sha256sum was: 'c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a'\nNew sha256sum is : 'd49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4'\n",
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "mode": "realtime",
+      "size_before": "23",
+      "size_after": "26",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "4b27cf5f3cfc4f949ea072a825049be2",
+      "md5_after": "7d9e9ed2e9c82306403f6cf11ae08060",
+      "sha1_before": "6ce98b3310d917eb55c115192038edca97996aa2",
+      "sha1_after": "f2eeb53cda4182a00f17973854f73f7c25175789",
+      "sha256_before": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "sha256_after": "d49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-30T18:40:50",
+      "mtime_after": "2026-12-30T18:40:54",
+      "inode_after": 410024,
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-30T18:40:54.442+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "app01",
+      "ip": "10.10.30.20"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656054.2543468",
+    "full_log": "File '/etc/bekom-hids-probe/hids-abf58f0fefec.conf' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '23' to '26'\nOld modification time was: '1798656050', now it is '1798656054'\nOld md5sum was: '4b27cf5f3cfc4f949ea072a825049be2'\nNew md5sum is : '7d9e9ed2e9c82306403f6cf11ae08060'\nOld sha1sum was: '6ce98b3310d917eb55c115192038edca97996aa2'\nNew sha1sum is : 'f2eeb53cda4182a00f17973854f73f7c25175789'\nOld sha256sum was: 'c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a'\nNew sha256sum is : 'd49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4'\n",
+    "syscheck": {
+      "path": "/etc/bekom-hids-probe/hids-abf58f0fefec.conf",
+      "mode": "realtime",
+      "size_before": "23",
+      "size_after": "26",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "4b27cf5f3cfc4f949ea072a825049be2",
+      "md5_after": "7d9e9ed2e9c82306403f6cf11ae08060",
+      "sha1_before": "6ce98b3310d917eb55c115192038edca97996aa2",
+      "sha1_after": "f2eeb53cda4182a00f17973854f73f7c25175789",
+      "sha256_before": "c2c5b432c5c4f95abeb2e73919e51da61209d61b857150685d14a0bf73f5973a",
+      "sha256_after": "d49c708079a6d5e78940c594e9244c4061cdad25b9e2c87d31bdfb455c50c5c4",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-30T18:40:50",
+      "mtime_after": "2026-12-30T18:40:54",
+      "inode_after": 410045,
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-30T18:41:04.962+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "app01",
+      "ip": "10.10.30.20"
+    },
+    "manager": {
+      "name": "hids01"
+    },
+    "id": "1798656064.2544727",
+    "full_log": "Dec 30 18:41:04 app01 sshd: Invalid user hids-abf58f0fefec from 10.10.50.10 port 39418\r",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "Dec 30 18:41:04",
+      "hostname": "app01"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "10.10.50.10",
+      "srcport": "39418\r",
+      "srcuser": "hids-abf58f0fefec"
+    },
+    "location": "/var/log/sshd.log"
+  }
+]

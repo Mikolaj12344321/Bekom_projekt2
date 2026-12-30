@@ -7,7 +7,8 @@ cd "$ROOT"
 ./hosts/dns/scripts/build.sh
 docker build -t bekom/access-ssh:1.0 ./access
 docker build -t bekom/base-host:1.0 ./orchestration/base
-docker compose build fw-edge proxy01 web01 app01 db01 shared01
+docker compose build fw-edge proxy01 web01 db01 shared01
+./security/hids/build.sh
 docker compose -f vpn/compose.yaml build remote01
 ./security/siem/build.sh
 echo "[OK] Obrazy integracyjne zbudowane."

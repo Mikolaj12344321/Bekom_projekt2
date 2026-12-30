@@ -156,22 +156,19 @@ services:
 
   pc01:
     <<: *host
-    image: bekom/host-pc:1.0
+    image: bekom/hids-pc:1.0
     container_name: pc01
     hostname: pc01
 
   pc02:
     <<: *host
-    image: bekom/host-pc:1.0
+    image: bekom/hids-pc:1.0
     container_name: pc02
     hostname: pc02
 
   app01:
     <<: *host
-    image: bekom/service-app:1.0
-    build:
-      context: ./hosts/services
-      dockerfile: app/Dockerfile
+    image: bekom/hids-app:1.0
     container_name: app01
     hostname: app01
     volumes:
@@ -310,7 +307,7 @@ services:
 
   hids01:
     <<: *host
-    image: bekom/access-ssh:1.0
+    image: bekom/hids-manager:1.0
     container_name: hids01
     hostname: hids01
 

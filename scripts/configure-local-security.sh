@@ -46,7 +46,12 @@ done
 pid=$(docker inspect -f '{{.State.Pid}}' siem01)
 nsenter -t "$pid" -n nft -c -f security/siem/siem-host.nft
 nsenter -t "$pid" -n nft -f security/siem/siem-host.nft
+# HIDS: osobny firewall hostowy F17/F16, przed podłączeniem veth.
+./access/scripts/deploy.sh managed-ssh hids01 admin01
+pid=$(docker inspect -f '{{.State.Pid}}' hids01)
+nsenter -t "$pid" -n nft -c -f security/hids/hids-host.nft
+nsenter -t "$pid" -n nft -f security/hids/hids-host.nft
 # Pozostałe moduły SOC wymagają oddzielnej integracji.
-for host in hids01 nids01 scan01; do
+for host in nids01 scan01; do
     ./access/scripts/deploy.sh managed "$host" admin01
 done

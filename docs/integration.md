@@ -60,7 +60,10 @@ Wazuh Manager. Logi DNS, WEB i SHARED (F16) oraz alerty Wazuh
 są dostępne w panelu HTTPS przez JUMP-01 (F14), z mTLS.
 Instrukcja i testy: [integracja SIEM](network/siem-integration.md).
 Odbiór wymaga wykonania testów na działającym środowisku.
-HIDS, NIDS i skaner nie są zastępowane atrapami.
+BEKOM-28 przygotowuje rzeczywistych agentów GREEN i osobnego managera
+HIDS-01 oraz integrację F16 z SIEM. Instrukcja i odbiór:
+[HIDS](security/hids.md), `make build-hids`, `make test-hids`.
+NIDS i skaner nie są zastępowane atrapami.
 
 ## Sprzątanie
 

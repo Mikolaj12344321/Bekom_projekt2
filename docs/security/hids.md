@@ -1,6 +1,6 @@
 # Projekt HIDS/EDR – Wazuh (A.SEC.4, BEKOM-14)
 
-**Status:** projekt docelowy (nie podlega pełnej instalacji w bazowym PoC).
+**Zakres:** projekt docelowy i przygotowana implementacja integracyjna BEKOM-28 (odbiór po wykonaniu testów).
 **Rola bezpieczeństwa:** detekcja na poziomie hosta (FIM, zdarzenia systemowe, detekcja anomalii) oraz wsparcie reakcji.
 **Powiązane dokumenty:** `docs/network/architecture.md`, `docs/addressing.csv`, `docs/flows.csv`, `docs/security/logging-soc.md`.
 
@@ -102,3 +102,64 @@ Procedura obsługi alertu zmiany integralności pliku (FIM):
 | `HIDS-T4` | Negatywny (izolacja stref) | Próba połączenia z `WEB-01` (VLAN 20) do `HIDS-01:1514` oraz `1515` | `DROP` na `FW-INTERNAL` (widoczny w NFLOG) |
 | `HIDS-T5` | Negatywny (brak bezpośredniego dostępu do SIEM) | Próba połączenia z `PC-01` do `SIEM-01:6514` | `DROP` na `FW-INTERNAL`, brak wpisu w kolektorze |
 | `HIDS-T6` | Negatywny (nieautoryzowany enrollment) | Próba rejestracji hosta bez prawidłowego hasła/certyfikatu na `TCP/1515` | Odrzucenie rejestracji i wpis w logach `HIDS-01` |
+
+## 9. Implementacja integracyjna BEKOM-28
+
+Zachowujemy topologię, adresację i zaplanowane przepływy. HIDS-01
+uruchomi osobny Wazuh Manager 4.14.11, niezależny od managera korelacji
+na SIEM-01. PC-01, PC-02 i APP-01 otrzymają obrazy Debian Bookworm z
+pakietem Wazuh Agent 4.14.11 oraz dotychczasowymi usługami, konfiguracją
+SSH i hostowymi regułami nftables. Oryginalne obrazy Alpine pozostają
+w repozytorium dla testów modułowych. Pakiety Wazuh będą pobierane z
+repozytorium APT z weryfikacją podpisu i przypiętą wersją.
+
+Przy starcie środowiska po zestawieniu sieci automatycznie wykonamy:
+
+1. Wygenerowanie lokalnego CA enrollmentu, certyfikatu serwera i losowego
+   hasła rejestracji, bez umieszczania kluczy w repozytorium.
+2. Uruchomienie HIDS-01 na TCP/1514 (komunikacja agentów) oraz TCP/1515
+   (rejestracja), przy polityce domyślnej DROP.
+3. Rejestrację trzech agentów z weryfikacją CA serwera i hasłem;
+   identyfikację agentów także po adresie źródłowym i wyłączenie
+   automatycznego zastępowania istniejących kluczy. Hasło zostanie
+   usunięte z agentów po rejestracji.
+4. Uruchomienie FIM w czasie rzeczywistym, zbierania logów SSH, SCA
+   i Syscollector. FIM nie przekazuje treści monitorowanych plików,
+   jedynie metadane i skróty. Active Response pozostaje wyłączony.
+5. Przekazywanie rzeczywistych alertów agentów przez mTLS do SIEM-01
+   (F16, TCP/6514). Alerty FIM od poziomu 3, pozostałe od poziomu 5,
+   z metadanymi oraz ograniczoną treścią zdarzenia SSH. SIEM rozpoznaje
+   certyfikat HIDS-01, źródło 10.10.60.20 i identyfikator hids-alert.
+   Wpisy trafią do osobnego pliku hids.log i sekcji Alerty HIDS w panelu
+   F14.
+
+### Uruchomienie i odbiór
+
+```bash
+make down
+make build-hids
+make up
+mkdir -p evidence/bekom-28
+set -o pipefail
+make test-hids 2>&1 | tee evidence/bekom-28/test-results.txt
+```
+
+Test automatyczny planuje 24 sprawdzenia: aktywność wszystkich agentów,
+dostępność obu portów F17 z GREEN i blokadę z BLUE, izolację kolektora,
+odrzucenie błędnego hasła enrollmentu, wykrycie utworzenia i zmiany
+unikatowego pliku na każdym z trzech hostów (weryfikujemy SHA-256),
+wykrycie odrzuconych logowań SSH APP-01 przez bastion i obecność
+wszystkich siedmiu alertów w panelu SIEM. Wyniki i selektywne alerty
+testowe zapisujemy w evidence/bekom-28; brak wyniku nie jest PASS.
+Healthcheck zyska sześć kontroli dotyczących agentów i usług HIDS.
+
+### Ograniczenia środowiska laboratoryjnego
+
+Monitorowane są pliki i zdarzenia wewnątrz kontenerów, a nie system
+gospodarza. Klucze enrollmentu i stan managera HIDS są odtwarzane przy
+ponownym utworzeniu kontenerów; nie jest to trwała produkcyjna instalacja.
+Eksporter ponawia bieżący wpis, ale nie ma trwałej kolejki ani gwarancji
+deduplikacji. SCA i Syscollector są skonfigurowane, ale ich kompletność
+nie stanowi przedmiotu powyższego testu. Nie wdrażamy auditd ani
+automatycznej reakcji. Wykonanie testów w Linux/Docker jest warunkiem
+odbioru; nie deklarujemy wyników bez rzeczywistych dowodów.

@@ -116,9 +116,10 @@ Panel jest lekkim interfejsem odczytu, nie oficjalnym Wazuh Dashboard
 ani Indexerem. Pokazuje maksymalnie 100 dopasowań z ostatnich 2 MB
 każdego pliku, bez indeksowania pełnej historii. Eksporter plików
 ponawia bieżący wpis po błędzie sieci, ale nie zapewnia trwałej
-kolejki ani deduplikacji po restarcie. F16 dla HIDS/NIDS i pełne
-wdrożenie agentów HIDS oraz NIDS pozostają odrębnymi elementami.
-Nie uruchamiamy atrap HIDS, NIDS ani skanera na portach docelowych.
+kolejki ani deduplikacji po restarcie. F16 dla HIDS-01 jest przygotowane
+w integracji BEKOM-28: osobny certyfikat klienta, plik hids.log i sekcja
+Alerty HIDS w panelu. Odbiór opisano w [projekcie HIDS](../security/hids.md).
+NIDS i skaner pozostają odrębnymi elementami; nie uruchamiamy atrap.
 
 ## Powtarzalność korelacji Wazuh
 

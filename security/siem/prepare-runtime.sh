@@ -15,7 +15,7 @@ cd .runtime/certs
 chmod 700 .
 test -s ca.crt
 # Rozszerzenie istniejącej PKI bez wymiany CA i certyfikatów firewalli.
-for role in dns01 dns02 web01 shared01 admin01; do
+for role in dns01 dns02 web01 shared01 admin01 hids01; do
     if [[ -e "$role.key" || -e "$role.crt" ]]; then
         test -s "$role.key"
         test -s "$role.crt"
@@ -34,7 +34,7 @@ for role in dns01 dns02 web01 shared01 admin01; do
         trap - EXIT
     fi
 done
-for role in siem01 fw-edge fw-internal dns01 dns02 web01 shared01 admin01; do
+for role in siem01 fw-edge fw-internal dns01 dns02 web01 shared01 admin01 hids01; do
     test -s "$role.key"
     test -s "$role.crt"
     chmod 600 "$role.key"
