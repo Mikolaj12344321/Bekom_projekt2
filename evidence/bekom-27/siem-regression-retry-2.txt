@@ -1,0 +1,39 @@
+sudo python3 ./security/siem/tests/test-integrated.py
+[PASS] DB-01: rzeczywisty port TCP/5432
+[PASS] WEB-01: rzeczywisty port TCP/443
+[INFO] 65 s na wygaśnięcie poprzednich zdarzeń w oknie korelacji.
+[PASS] FW-INTERNAL: PC-01 -> WEB-01 TCP/443 ALLOW
+[PASS] FW-EDGE: WAN -> DNAT PROXY-01 TCP/443 ALLOW
+[PASS] FW-EDGE: WAN -> FW-EDGE TCP/22 DROP
+[PASS] PC-01 -> DB-01 DROP (1/4)
+[PASS] PC-01 -> DB-01 DROP (2/4)
+[PASS] PC-01 -> DB-01 DROP (3/4)
+[PASS] PC-01 -> DB-01 DROP (4/4)
+[PASS] PC-02 -> DB-01 DROP (1/5)
+[PASS] PC-02 -> DB-01 DROP (2/5)
+[PASS] PC-02 -> DB-01 DROP (3/5)
+[PASS] PC-02 -> DB-01 DROP (4/5)
+[PASS] PC-02 -> DB-01 DROP (5/5)
+[PASS] TLS bez certyfikatu klienta odrzucony
+[INFO] Oczekiwanie na rzeczywiste logi i alerty Wazuh (maks. 90 s).
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL ALLOW 10.10.30.10:47249 -> 10.10.20.10:443
+[PASS] NFLOG -> mTLS -> SIEM: FW-EDGE ALLOW 192.0.2.40:58699 -> 10.10.10.20:443
+[PASS] NFLOG -> mTLS -> SIEM: FW-EDGE DROP 192.0.2.40:53843 -> 192.0.2.10:22
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.10:51577 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.10:49957 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.10:60663 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.10:41365 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.11:55055 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.11:34611 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.11:35975 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.11:57069 -> 10.10.40.10:5432
+[PASS] NFLOG -> mTLS -> SIEM: FW-INTERNAL DROP 10.10.30.11:42521 -> 10.10.40.10:5432
+[PASS] Wazuh: reguła 100101 rozpoznaje rzeczywisty log
+[PASS] Wazuh: reguła 100102 rozpoznaje rzeczywisty log
+[PASS] Wazuh: 100110, korelacja 5 DROP z PC-02
+[PASS] Wazuh: brak 100110 dla czterech DROP z PC-01
+[PASS] Brak próbki bez uwierzytelnienia w logu SIEM
+
+PASSED: 32
+FAILED: 0
+TOTAL:  32

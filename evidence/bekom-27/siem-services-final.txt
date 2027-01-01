@@ -1,0 +1,21 @@
+sudo python3 ./security/siem/tests/test-services.py
+[PASS] F14: HTTPS panel z ADMIN przez JUMP i mTLS
+[PASS] F14: klient bez certyfikatu odrzucony
+[PASS] F14: pc01 bezpośrednio TCP/443 DROP
+[PASS] F14: admin01 bezpośrednio TCP/443 DROP
+[PASS] F14: scan01 bezpośrednio TCP/443 DROP
+[PASS] F16: rzeczywiste zapytanie DNS z PC-01
+[PASS] F16: rzeczywiste żądanie HTTPS do WEB-01
+[PASS] F16: SMB odrzuca testowe logowanie
+[PASS] F16: rzeczywisty log dns01 widoczny w panelu
+[PASS] F16: rzeczywisty log dns02 widoczny w panelu
+[PASS] F16: rzeczywisty log web01 widoczny w panelu
+[PASS] F16: rzeczywisty log shared01 widoczny w panelu
+[INFO] 65 s na wygaśnięcie okna korelacji GREEN -> RED.
+[PASS] F15: pięć nowych blokad PC-02 -> DB-01
+[PASS] F15: panel zawiera wszystkie pięć świeżych zdarzeń NFLOG
+[PASS] F14: panel prezentuje nowy rzeczywisty alert Wazuh 100110
+
+PASSED: 15
+FAILED: 0
+TOTAL:  15

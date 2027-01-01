@@ -1,0 +1,56 @@
+{
+  "ports": [
+    "51323",
+    "57333",
+    "42881",
+    "51849",
+    "41209"
+  ],
+  "firewall": [
+    "Dec 30 17:53:12 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP  IN=lan0.30 OUT=lan0.40 MAC=e2:69:24:4b:45:7a:7e:d7:f4:0b:b1:5b:08:00 SRC=10.10.30.11 DST=10.10.40.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=47156 DF PROTO=TCP SPT=51323 DPT=5432 SEQ=988393146 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 ",
+    "Dec 30 17:53:13 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP  IN=lan0.30 OUT=lan0.40 MAC=e2:69:24:4b:45:7a:7e:d7:f4:0b:b1:5b:08:00 SRC=10.10.30.11 DST=10.10.40.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=56547 DF PROTO=TCP SPT=57333 DPT=5432 SEQ=3402482521 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 ",
+    "Dec 30 17:53:14 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP  IN=lan0.30 OUT=lan0.40 MAC=e2:69:24:4b:45:7a:7e:d7:f4:0b:b1:5b:08:00 SRC=10.10.30.11 DST=10.10.40.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=15291 DF PROTO=TCP SPT=42881 DPT=5432 SEQ=329999355 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 ",
+    "Dec 30 17:53:14 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP  IN=lan0.30 OUT=lan0.40 MAC=e2:69:24:4b:45:7a:7e:d7:f4:0b:b1:5b:08:00 SRC=10.10.30.11 DST=10.10.40.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=57338 DF PROTO=TCP SPT=51849 DPT=5432 SEQ=3914642332 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 ",
+    "Dec 30 17:53:15 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP  IN=lan0.30 OUT=lan0.40 MAC=e2:69:24:4b:45:7a:7e:d7:f4:0b:b1:5b:08:00 SRC=10.10.30.11 DST=10.10.40.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=13470 DF PROTO=TCP SPT=41209 DPT=5432 SEQ=3066081477 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 "
+  ],
+  "alerts": [
+    {
+      "timestamp": "2026-12-30T17:53:16.935+0000",
+      "rule": {
+        "level": 12,
+        "description": "BEKOM CORRELATION: >=5 GREEN -> RED blocks from 10.10.30.11 within 60s",
+        "id": "100110",
+        "mitre": {
+          "id": [
+            "T1046"
+          ],
+          "tactic": [
+            "Discovery"
+          ],
+          "technique": [
+            "Network Service Discovery"
+          ]
+        },
+        "frequency": 5,
+        "firedtimes": 2,
+        "mail": true,
+        "groups": [
+          "bekom_firewall",
+          "bekom_correlation"
+        ]
+      },
+      "data": {
+        "protocol": "TCP",
+        "action": "DROP",
+        "srcip": "10.10.30.11",
+        "srcport": "41209",
+        "dstip": "10.10.40.10",
+        "dstport": "5432",
+        "firewall_id": "FW-INTERNAL",
+        "in_if": "lan0.30",
+        "out_if": "lan0.40"
+      },
+      "full_log": "Dec 30 17:53:15 fw-internal bekom-fw: BEKOM FW-INTERNAL DROP  IN=lan0.30 OUT=lan0.40 MAC=e2:69:24:4b:45:7a:7e:d7:f4:0b:b1:5b:08:00 SRC=10.10.30.11 DST=10.10.40.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=13470 DF PROTO=TCP SPT=41209 DPT=5432 SEQ=3066081477 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 "
+    }
+  ]
+}

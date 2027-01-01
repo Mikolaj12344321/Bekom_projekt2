@@ -14,11 +14,12 @@ echo
 echo "=== Kontenery ==="
 
 docker compose ps -a
+docker compose -f vpn/compose.yaml ps -a
 
 echo
 echo "=== Przełączniki ==="
 
-for BRIDGE in br-wan br-dmz br-core; do
+for BRIDGE in br-wan br-dmz br-core br-branch br-cloud; do
 
     if ip link show "$BRIDGE" >/dev/null 2>&1; then
 
@@ -41,7 +42,7 @@ echo "=== VLAN ==="
 
 bridge vlan show
 
-for FW in fw-edge fw-internal; do
+for FW in fw-edge fw-internal fw-branch fw-cloud; do
 
     if [[ "$(docker inspect -f '{{.State.Running}}' "$FW" 2>/dev/null || true)" != "true" ]]; then
         continue

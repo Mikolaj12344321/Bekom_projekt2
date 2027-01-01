@@ -47,11 +47,15 @@ echo "=== Wymagane narzędzia ==="
 for CMD in \
     docker \
     ip \
+    ss \
     bridge \
+    tc \
+    ethtool \
     nsenter \
     nft \
     sysctl \
     python3 \
+    openssl \
     tcpdump \
     make \
     git \

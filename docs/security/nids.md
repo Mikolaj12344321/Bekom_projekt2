@@ -1,6 +1,6 @@
 # Projekt NIDS – Suricata (A.SEC.3, BEKOM-13)
 
-**Status:** projekt docelowy (nie podlega pełnej instalacji w bazowym PoC).
+**Zakres:** projekt docelowy i wdrożenie BEKOM-29; odbiór 30/30.
 **Rola bezpieczeństwa:** detekcja sieciowa (wsparcie reakcji poprzez alerty do SIEM).
 **Powiązane dokumenty:** `docs/network/architecture.md`, `docs/addressing.csv`, `docs/flows.csv`, `docs/security/logging-soc.md`.
 
@@ -114,7 +114,7 @@ Scenariusz reakcji na alert wysoki (np. `SID 900004`):
 2. Jeśli brak okna zmian – weryfikuje logi hosta źródłowego i `HIDS-01` (gdy źródło jest w VLAN 30).
 3. Przy podejrzeniu kompromitacji powiadamia administratora sieci w celu tymczasowej izolacji portu lub hosta oraz zabezpiecza zrzut PCAP i wpis `eve.json`.
 
-## 8. Plan testów projektowych (bez wyników wykonawczych)
+## 8. Plan testów projektowych (dowody wykonawcze w sekcji 9)
 
 | ID testu | Typ | Opis testu | Oczekiwany wynik i dowód |
 |---|---|---|---|
@@ -124,3 +124,102 @@ Scenariusz reakcji na alert wysoki (np. `SID 900004`):
 | `NIDS-T4` | Negatywny (brak routingu) | Próba użycia `NIDS-01` jako bramy dla innego hosta | `net.ipv4.ip_forward=0`, brak przekazywania pakietów |
 | `NIDS-T5` | Pozytywny (ograniczenia TLS) | Ruch HTTPS `PROXY-01` → `WEB-01:443` | Widoczne metadane `tls`/`flow`, brak niezaszyfrowanego ciała HTTP (udokumentowane ograniczenie) |
 | `NIDS-T6` | Pozytywny (odporność) | Chwilowe zatrzymanie odbiornika na `SIEM-01` i wygenerowanie alertu | Buforowanie w kolejce `rsyslog` i dosłanie po wznowieniu odbioru |
+
+## 9. Implementacja integracyjna BEKOM-29
+
+Zachowujemy adres NIDS-01 i zarządzanie przez istniejący port VLAN 60.
+Wdrażamy osobny kontener Bekom NIDS oparty na Debian 13 (pakiet
+Suricata 7 z repozytorium dystrybucji). Podczas budowania pobieramy
+ET Open narzędziem suricata-update, dokładamy sześć lokalnych sygnatur
+i wykonujemy test konfiguracji silnika. Wersję programu oraz skróty
+obu plików reguł zapisujemy jako dowód. Jeśli pobranie ET Open się
+nie powiedzie, budowanie kończy się błędem; w działającej sieci
+nie otwieramy dostępu do Internetu w celu aktualizacji reguł.
+
+### Mechanizm TAP
+
+Tworzymy dwie oddzielne pary veth. Końce v-nids-tap0 i v-nids-tap1
+na hoście nie należą do żadnego bridge'a. Drugi koniec każdej pary
+trafia do przestrzeni NIDS jako mon0 i mon1, bez IPv4, IPv6 i ARP.
+Hostowy ingress końców TAP odrzuca wszystkie ramki powrotne,
+w tym ramki nadane bezpośrednio przez AF_PACKET. Reguły
+nftables NIDS blokują również wejście i wyjście L3 na mon0/mon1.
+
+- mon0 otrzymuje kopie ingress z v-edge-dmz, v-int-dmz,
+  v-dns01 i v-proxy01 (również ruch wewnątrz YELLOW).
+- mon1 otrzymuje kopie ingress z v-web01, v-shared01, v-dns02
+  i z v-int-core po filtrze 802.1Q vlan_id 20. Nie kopiujemy
+  ruchu innych VLAN-ów z trunku.
+- Jedna kopia ramki na danym bridge'u; ten sam przepływ może być
+  obserwowany na obu bridge'ach, co jest oczekiwane. W Suricata 7
+  rozdzielamy stan przepływów według interfejsu capture
+  (livedev.use-for-tracking), a w obrębie jednego TAP wyłączamy
+  identyfikację przepływu po tagu VLAN (ruch access i trunk).
+
+Konfigurujemy AF_PACKET w trybie workers z jedną nitką na TAP,
+cluster_flow i TPACKET_V3. Na parach TAP wyłączamy agregację,
+segmentację i, o ile sterownik pozwala, offload sum kontrolnych.
+Nie modyfikujemy offloadów portów biznesowych. W środowisku veth
+kopie ramek wychodzących mogą mieć jeszcze nieuzupełnione sumy
+kontrolne, dlatego wyłączamy ich walidację w AF_PACKET i stream;
+to świadome ograniczenie detekcji anomalii sum kontrolnych w labie.
+Kontener ma NET_ADMIN i SYS_NICE na potrzeby inicjalizacji sensora
+oraz standardowe NET_RAW; Suricata po inicjalizacji działa jako
+użytkownik suricata, bez trybu privileged ani host networking.
+Sensor nie pełni funkcji IPS i nie konfiguruje reguł DROP inline.
+
+### Reguły i logowanie
+
+Implementujemy reguły SID 900001–900006 opisane w sekcji 5.
+900003 wykrywa próby plaintext HTTP na TCP/80 do PROXY-01;
+nie deklarujemy inspekcji zaszyfrowanej ścieżki /app. 900005
+jest heurystyką liczby SYN do wybranych portów w 10 s, a nie
+licznikiem różnych portów; wykluczamy przewidziany adres SCAN-01,
+bez dynamicznego harmonogramu okien skanowania. 900004 obejmuje
+próby TCP SYN z BLUE do RED oraz MGMT niezależnie od portu.
+
+EVE JSON zawiera typy alert, dns, tls, http, smb, anomaly i flow,
+bez eksportowania surowych pakietów lub treści żądań w alertach.
+Rsyslog odczytuje EVE przez imfile i przekazuje dane do SIEM-01
+z certyfikatem klienta nids01.bekom.test oraz weryfikacją
+certyfikatu serwera. Dedykowany filtr SIEM rozpoznaje adres
+10.10.60.30 i tag nids-eve, zapisuje zdarzenia do nids.log;
+panel F14 pokazuje odrębną sekcję NIDS. F16 nie wymaga
+dodatkowej reguły na FW-INTERNAL, bo oba hosty są w SOC.
+Rsyslog korzysta z kolejki LinkedList wspomaganej dyskiem
+(do 128 MB) oraz ponawiania wysyłki. Kolejka odtwarzana jest
+na tym samym kontenerze, nie po jego usunięciu. TCP/mTLS nie
+zapewnia potwierdzenia aplikacyjnego każdego wpisu (możliwe
+duplikaty lub utrata przy nagłej awarii). EVE i pliki SIEM
+nie są objęte docelową produkcyjną retencją; w długim labie
+musimy kontrolować wolny dysk.
+
+### Odbiór
+
+```bash
+make down
+make build-nids
+make up
+mkdir -p evidence/bekom-29
+set -o pipefail
+make test-nids 2>&1 | tee evidence/bekom-29/test-results.txt
+```
+
+Wdrożono siedem dodatkowych kontroli healthcheck i 30
+sprawdzeń odbiorowych: działający sensor i poprawne pliki
+reguł, mirroring obu stref i izolacja portów, zarządzanie
+przez bastion, F16 i blokada nieuprawnionych połączeń,
+rzeczywisty DNS i TLS na obu TAP, alert 900004 powiązany po
+src/dst/port z DROP FW-INTERNAL, kolejka i panel SIEM oraz
+działanie HTTPS podczas wstrzymania procesu IDS.
+Test 900004 generuje jedną ramkę SYN z rzeczywistego
+interfejsu WEB-01 jako kontrolowaną symulację hosta z root:
+zwykły socket zatrzymałby firewall hostowy przed bridge'em.
+Nie zmieniamy polityk hosta lub FW-INTERNAL ani nie otwieramy
+połączenia z bazą. Próba odporności chwilowo blokuje wyłącznie
+łącze eksportu NIDS -> SIEM, zamyka jego socket, generuje
+nowy alert na monitorowanym bridge'u i przywraca łącze.
+Sprawdzamy rzeczywiste zdarzenia i ich zgodność w EVE, SIEM
+i panelu, bez sztucznych logów. Test nie symuluje trwałej
+awarii dysku oraz nie sprawdza każdej sygnatury ET Open.
+Wyniki końcowego przebiegu na VM: 30 PASS, 0 FAIL. Dowody: `evidence/bekom-29/final-tests.txt`, `nids-proof.json` i `sensor-version-rules.txt`. W trakcie integracji usunięto m.in. problem dostępu do plików eve.json i stats.log przez nieuprzywilejowany proces.

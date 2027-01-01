@@ -1,0 +1,8 @@
+# Lokalne reguły BEKOM – tylko alert, nigdy drop/reject.
+# Numery SID zgodne z projektem; nie próbujemy odczytywać zaszyfrowanego /app.
+alert dns !10.10.20.53 any -> 10.10.10.10 53 (msg:"BEKOM NIDS DNS hierarchy violation"; flow:to_server; sid:900001; rev:1;)
+alert tcp !10.10.50.10 any -> [10.10.10.10,10.10.10.20] 22 (msg:"BEKOM NIDS unauthorized SSH in YELLOW"; flow:stateless; flags:S; sid:900002; rev:1;)
+alert tcp any any -> 10.10.10.20 80 (msg:"BEKOM NIDS plaintext HTTP attempt to PROXY-01"; flow:stateless; flags:S; sid:900003; rev:1;)
+alert tcp $BEKOM_BLUE any -> $BEKOM_RED_MGMT any (msg:"BEKOM NIDS unauthorized BLUE to RED or MGMT"; flow:stateless; flags:S; sid:900004; rev:1;)
+alert tcp !10.10.60.40 any -> $BEKOM_BLUE [22,80,443,445] (msg:"BEKOM NIDS repeated SYN toward BLUE"; flow:stateless; flags:S; detection_filter:track by_src, count 10, seconds 10; sid:900005; rev:1;)
+alert tcp any any -> !10.10.20.20 445 (msg:"BEKOM NIDS unexpected SMB destination"; flow:stateless; flags:S; sid:900006; rev:1;)

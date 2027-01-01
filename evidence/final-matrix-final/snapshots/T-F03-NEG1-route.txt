@@ -1,0 +1,2 @@
+2027-01-01T14:42:02Z PASS NO_ROUTE precheck=UP
+node=remote01; source=10.40.10.10; ingress=local; proxy_route_rc=0: 10.10.10.20 from 10.40.10.10 dev wg0 uid 0 cache; denied_route_rc=2: RTNETLINK answers: Network unreachable; proxy_tcp=ALLOW:ALLOW:tcp_connected; denied_tcp=OSERROR:OSERROR:errno=101:[Errno 101] Network unreachable

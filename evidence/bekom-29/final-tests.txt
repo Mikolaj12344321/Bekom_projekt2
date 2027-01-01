@@ -1,0 +1,35 @@
+sudo python3 ./security/nids/test-nids.py
+[PASS] NIDS: proces Suricata nie działa jako root
+[PASS] NIDS: ET Open i lokalne reguły - kontrola skrótów
+[PASS] NIDS-T3: mon0 bez IP, UP/PROMISC/NOARP
+[PASS] NIDS-T3: mon1 bez IP, UP/PROMISC/NOARP
+[PASS] NIDS-T4: ip_forward=0, brak tras przez TAP
+[PASS] NIDS: mirroring YELLOW
+[PASS] NIDS: mirroring BLUE, na trunku wyłącznie VLAN 20
+[PASS] F13: SSH do NIDS przez JUMP
+[PASS] F99: PC-01 -> NIDS SSH DROP
+[PASS] F16: NIDS -> SIEM TCP/6514 ALLOW
+[PASS] F99: SCAN -> SIEM TCP/6514 DROP
+[PASS] NIDS-T3: mon0 nadawanie L2 blokowane przez hosta
+[PASS] NIDS-T3: mon1 nadawanie L2 blokowane przez hosta
+[PASS] NIDS-T3: rzeczywisty ruch GREEN nie widnieje na mon1
+[PASS] NIDS-T1: rzeczywiste zapytanie DNS do hierarchii
+[PASS] NIDS-T1: DNS-02 -> DNS-01 w EVE mon0
+[PASS] NIDS-T1: DNS-02 -> DNS-01 w EVE mon1
+[PASS] NIDS-T1: świeże DNS mon0 w SIEM po mTLS
+[PASS] NIDS-T5: rzeczywiste HTTPS PROXY -> WEB
+[PASS] NIDS-T5: metadane TLS mon0
+[PASS] NIDS-T5: metadane TLS mon1
+[PASS] NIDS-T5: świeże metadane TLS w SIEM
+[PASS] NIDS-T2: rzeczywisty SYN WEB -> DB uruchomił SID 900004
+[PASS] NIDS-T2: ten sam SYN został zablokowany przez FW-INTERNAL
+[PASS] NIDS-T2: świeży SID 900004 w SIEM
+[PASS] NIDS-T6: nowy alert w czasie przerwy łącza
+[PASS] NIDS-T6: alert nie dotarł do SIEM podczas przerwy
+[PASS] NIDS-T6: zakolejkowany alert dotarł po przywróceniu łącza
+[PASS] F14/F16: DNS, TLS i oba alerty dostępne przez panel mTLS
+[PASS] NIDS-T4: HTTPS działa podczas wstrzymania silnika IDS
+
+PASSED: 30
+FAILED: 0
+TOTAL:  30

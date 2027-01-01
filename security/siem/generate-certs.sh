@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 
-OUT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/certs"
+OUT_DIR="${BEKOM_SIEM_CERT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/certs}"
 mkdir -p "$OUT_DIR"
 
 if [[ -f "$OUT_DIR/ca.key" ]]; then
@@ -58,6 +58,8 @@ gen_leaf "siem01" "siem01.bekom.test" \
 echo "=== Certyfikaty klientow mTLS ==="
 gen_leaf "fw-edge" "fw-edge.bekom.test" "DNS:fw-edge.bekom.test" "clientAuth"
 gen_leaf "fw-internal" "fw-internal.bekom.test" "DNS:fw-internal.bekom.test" "clientAuth"
-gen_leaf "test-client" "test-client.bekom.test" "DNS:test-client.bekom.test" "clientAuth"
+if [[ "${BEKOM_SIEM_INTEGRATED:-0}" != 1 ]]; then
+    gen_leaf "test-client" "test-client.bekom.test" "DNS:test-client.bekom.test" "clientAuth"
+fi
 
 echo "[OK] Wygenerowano certyfikaty w $OUT_DIR"

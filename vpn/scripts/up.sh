@@ -228,6 +228,13 @@ echo "=== ETAP 6: Włączanie routingu ==="
 
 for FW in "${FIREWALLS[@]}"; do
     ns "$FW" sysctl -qw net.ipv4.ip_forward=1
+    # Zmiana ip_forward resetuje część parametrów IPv4.
+    ns "$FW" bash -ec '
+        for CONF in /proc/sys/net/ipv4/conf/*; do
+            echo 0 > "$CONF/send_redirects"
+            echo 0 > "$CONF/accept_redirects"
+        done
+    '
     echo "[OK] $FW: IP forwarding = 1"
 done
 

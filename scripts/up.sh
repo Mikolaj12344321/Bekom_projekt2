@@ -11,6 +11,12 @@ fi
 
 cd "$ROOT"
 
+case "${1:-}" in
+    "") export BEKOM_LOCAL_ONLY=0 ;;
+    --local-only) export BEKOM_LOCAL_ONLY=1 ;;
+    *) echo "Użycie: $0 [--local-only]"; exit 2 ;;
+esac
+
 START_TIME=$SECONDS
 
 rollback() {
@@ -46,7 +52,7 @@ if [[ -n "$(docker compose ps -aq)" ]]; then
     exit 1
 fi
 
-for BRIDGE in br-wan br-dmz br-core; do
+for BRIDGE in br-wan br-dmz br-core br-branch br-cloud; do
 
     if ip link show "$BRIDGE" >/dev/null 2>&1; then
         echo "[ERROR] Interfejs $BRIDGE już istnieje."
@@ -64,7 +70,15 @@ while IFS= read -r SERVICE; do
 
 done < <(docker compose config --services)
 
+for SERVICE in fw-branch fw-cloud branch01 cloud01 remote01; do
+    if docker container inspect "$SERVICE" >/dev/null 2>&1; then
+        echo "[ERROR] Kontener $SERVICE już istnieje."
+        exit 1
+    fi
+done
+
 echo "[OK] Brak konfliktów."
+"$ROOT/scripts/prepare-runtime.sh"
 
 trap rollback ERR
 trap 'exit 130' INT
@@ -80,7 +94,17 @@ echo "=== ETAP 3: Infrastruktura L2 ==="
 
 echo "=== ETAP 4: Uruchamianie kontenerów ==="
 
-docker compose up -d --no-build
+SERVICES=$(docker compose config --services)
+
+mapfile -t CORE_SERVICES < <(
+    printf '%s\n' "$SERVICES" |
+        grep -Fxv 'bekom-wazuh-manager'
+)
+
+docker compose up -d --no-build --pull never --no-deps "${CORE_SERVICES[@]}"
+
+# Nie podłączamy hostów, zanim ich firewalle i dostęp SSH są gotowe.
+"$ROOT/scripts/configure-local-security.sh"
 
 echo "=== ETAP 5: Konfiguracja firewalli ==="
 

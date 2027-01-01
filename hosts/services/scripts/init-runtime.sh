@@ -62,6 +62,10 @@ EOF
             issue_cert app01   app01.bekom.test   "DNS:app01.bekom.test,DNS:app-01.bekom.test,DNS:app01,IP:10.10.30.20,IP:127.0.0.1"
             issue_cert db01    db01.bekom.test    "DNS:db01.bekom.test,DNS:db-01.bekom.test,DNS:db01,IP:10.10.40.10,IP:127.0.0.1"
 
+            issue_cert branch01 branch01.bekom.test "DNS:branch01.bekom.test,IP:10.20.10.10"
+            issue_cert cloud01 cloud01.bekom.test "DNS:cloud01.bekom.test,IP:10.30.10.10"
+            issue_cert remote01 remote01.bekom.test "DNS:remote01.bekom.test,IP:10.40.10.10"
+
             [ -s /runtime/secrets/db_app_reader.pass ] || openssl rand -hex 16 > /runtime/secrets/db_app_reader.pass
             [ -s /runtime/secrets/vpn_app_user.pass ]  || openssl rand -hex 16 > /runtime/secrets/vpn_app_user.pass
             [ -s /runtime/secrets/smb_user.pass ]      || openssl rand -hex 16 > /runtime/secrets/smb_user.pass
@@ -113,6 +117,10 @@ issue_cert_host proxy01 proxy01.bekom.test "DNS:proxy01.bekom.test,DNS:proxy-01.
 issue_cert_host web01   web01.bekom.test   "DNS:web01.bekom.test,DNS:web-01.bekom.test,DNS:web01,IP:10.10.20.10,IP:127.0.0.1"
 issue_cert_host app01   app01.bekom.test   "DNS:app01.bekom.test,DNS:app-01.bekom.test,DNS:app01,IP:10.10.30.20,IP:127.0.0.1"
 issue_cert_host db01    db01.bekom.test    "DNS:db01.bekom.test,DNS:db-01.bekom.test,DNS:db01,IP:10.10.40.10,IP:127.0.0.1"
+
+issue_cert_host branch01 branch01.bekom.test "DNS:branch01.bekom.test,IP:10.20.10.10"
+issue_cert_host cloud01 cloud01.bekom.test "DNS:cloud01.bekom.test,IP:10.30.10.10"
+issue_cert_host remote01 remote01.bekom.test "DNS:remote01.bekom.test,IP:10.40.10.10"
 
 [[ -s "$RUNTIME/secrets/db_app_reader.pass" ]] || openssl rand -hex 16 > "$RUNTIME/secrets/db_app_reader.pass"
 [[ -s "$RUNTIME/secrets/vpn_app_user.pass" ]]  || openssl rand -hex 16 > "$RUNTIME/secrets/vpn_app_user.pass"

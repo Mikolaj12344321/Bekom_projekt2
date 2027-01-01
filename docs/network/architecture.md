@@ -1,10 +1,10 @@
 # Architektura sieciowa BEKOM – wariant A
 
-**Zakres:** ARCH.2–ARCH.5, uzupełniająco ARCH.7, ARCH.10 i ARCH.11. Stan bazowy: 15 grudnia 2026 r.
+**Zakres:** ARCH.2–ARCH.5, uzupełniająco ARCH.7, ARCH.10 i ARCH.11. Stan po integracji: 1 stycznia 2027 r. (c3e9a49).
 
 ## 1. Cel i zakres
 
-Projekt nowego biura przedsiębiorstwa działającego hybrydowo obejmuje lokalne strefy bezpieczeństwa, drugie biuro, chmurę oraz pracowników zdalnych. Przyjęto segmentację IEEE 802.1Q, dwa lokalne firewalle stanowe, pośrednictwo aplikacyjne i domyślną odmowę komunikacji. Rozwiązanie laboratoryjne wykorzystuje Docker Compose, Linux Bridge, veth, przestrzenie nazw sieciowych oraz nftables. Wdrożono szkielet lokalny; usługi biznesowe, VPN i SIEM wymagają integracji. W dalszej części **R** oznacza regułę istniejącą w konfiguracji, **P** wymaganie projektowane lub niekompletne. R nie oznacza potwierdzenia działania usługi.
+Projekt nowego biura przedsiębiorstwa działającego hybrydowo obejmuje lokalne strefy bezpieczeństwa, drugie biuro, chmurę oraz pracowników zdalnych. Przyjęto segmentację IEEE 802.1Q, dwa lokalne firewalle stanowe, pośrednictwo aplikacyjne i domyślną odmowę komunikacji. Rozwiązanie laboratoryjne wykorzystuje Docker Compose, Linux Bridge, veth, przestrzenie nazw sieciowych oraz nftables. Wdrożono centralę, VPN, usługi biznesowe, SIEM, HIDS i pasywny NIDS; Greenbone i usługa sejfu pozostają projektowe. W dalszej części **R** oznacza regułę istniejącą w konfiguracji, **P** wymaganie projektowane lub niekompletne. R nie oznacza potwierdzenia działania usługi.
 
 ## 2. Topologia
 
@@ -43,7 +43,7 @@ flowchart TB
  class SOC soc
 ```
 
-Linie przerywane oznaczają projektowane tunele, nie dodatkowe fizyczne łącza. WAN jest symulowany przez br-wan i nie jest połączony z fizyczną siecią hosta. W bazowym wdrożeniu działają tylko FW-EDGE, FW-INTERNAL i 16 lokalnych hostów. Drugie biuro i chmura mają osobne segmenty; tunele nie tworzą wspólnej domeny rozgłoszeniowej.
+Linie przerywane oznaczają działające logiczne tunele, nie dodatkowe fizyczne łącza. WAN jest symulowany przez br-wan i nie jest połączony z fizyczną siecią hosta. W pełnym PoC działają FW-EDGE, FW-INTERNAL, 16 lokalnych hostów, odizolowany manager korelacji SIEM oraz pięć kontenerów lokalizacji zdalnych. Drugie biuro i chmura mają osobne segmenty; tunele nie tworzą wspólnej domeny rozgłoszeniowej.
 
 ```mermaid
 flowchart LR
@@ -80,16 +80,17 @@ Granice zaufania przebiegają na FW-EDGE, FW-INTERNAL, firewallach zdalnych oraz
 
 | Punkt | Lokalizacja i funkcja | Stan |
 |---|---|---|
-| FW-EDGE | WAN–YELLOW; DNAT, filtracja, terminacja VPN | R, VPN P |
+| FW-EDGE | WAN–YELLOW; DNAT, filtracja, terminacja VPN | R |
 | FW-INTERNAL | YELLOW–BLUE/GREEN/RED/MGMT/SOC; routing między VLAN i filtracja | R |
 | SW-DMZ, SW-CORE | Separacja L2, dozwolone VLAN na portach | R |
-| FW-BRANCH, FW-CLOUD | Granice zdalnych LAN i WAN, terminacja S2S | P |
-| WireGuard | Uwierzytelnianie peerów i ograniczenia AllowedIPs | P |
-| PROXY-01, WEB-01 | Pośrednictwo HTTP(S), osobne sesje, autoryzacja zasobów | P |
-| JUMP-01 | Kontrola sesji administracyjnych, klucze SSH, brak routingu | P |
-| Firewalle hostowe | Kontrola ruchu wewnątrz VLAN, ochrona portów zarządzania | P |
-| APP-01, DB-01 | Autoryzacja aplikacyjna i ograniczone konto bazy | P |
-| SIEM/HIDS/NIDS/SCAN | Detekcja i monitoring; nie zastępują firewalli | P |
+| FW-BRANCH, FW-CLOUD | Granice zdalnych LAN i WAN, terminacja S2S | R |
+| WireGuard | Uwierzytelnianie peerów i ograniczenia AllowedIPs | R |
+| PROXY-01, WEB-01 | Pośrednictwo HTTP(S), osobne sesje, autoryzacja zasobów | R |
+| JUMP-01 | Kontrola sesji administracyjnych, klucze SSH, brak routingu | R |
+| Firewalle hostowe | Kontrola ruchu wewnątrz VLAN, ochrona portów zarządzania | R |
+| APP-01, DB-01 | Autoryzacja aplikacyjna i ograniczone konto bazy | R |
+| SIEM/HIDS/NIDS | Detekcja i monitoring; nie zastępują firewalli | R |
+| SCAN | Skaner Greenbone; w PoC tylko izolowany host | P |
 
 ## 5. Macierz nadrzędna (ARCH.4)
 
@@ -112,7 +113,7 @@ Rozstrzygnięcia wszystkich sześciu pól `?` z instrukcji:
 - GREEN → RED: T wyłącznie APP-01 → DB-01 TCP/5432; stacje użytkowników nie mają dostępu do bazy.
 - RED → GREEN: N dla nowych połączeń; odpowiedzi DB w zatwierdzonej sesji są dozwolone.
 
-Dla wymaganych relacji TAK pomiędzy YELLOW i zdalnymi lokalizacjami zaplanowano HTTPS do PROXY oraz osobną usługę HTTPS/8443 w kierunku odwrotnym. Jest to założenie projektowe wymagające potwierdzenia biznesowego. BLUE–YELLOW: F05 i F10; BLUE–GREEN: F06–F09. Żaden firewall nie jest traktowany jako pośrednik aplikacyjny: zwykły routing nie realizuje zakazu bezpośredniej komunikacji.
+Dla wymaganych relacji TAK pomiędzy YELLOW i zdalnymi lokalizacjami wdrożono HTTPS do PROXY oraz osobny demonstracyjny endpoint /health HTTPS/8443 w kierunku odwrotnym. Uzasadnienie biznesowe pozostaje założeniem projektu. BLUE–YELLOW: F05 i F10; BLUE–GREEN: F06–F09. Żaden firewall nie jest traktowany jako pośrednik aplikacyjny: zwykły routing nie realizuje zakazu bezpośredniej komunikacji.
 
 ### 5.1 Dodatkowe strefy
 
@@ -121,7 +122,7 @@ Dla wymaganych relacji TAK pomiędzy YELLOW i zdalnymi lokalizacjami zaplanowano
 | WAN | YELLOW / FW-EDGE | F01, F02 |
 | MGMT | MGMT | ADMIN → JUMP TCP/22 (F12) |
 | MGMT | YELLOW, BLUE, GREEN, RED, SOC, firewalle | JUMP → jawnie wskazane cele TCP/22 (F13), SIEM TCP/443 (F14) |
-| MGMT | FW-BRANCH, FW-CLOUD | JUMP → adres LAN firewalla TCP/22, P |
+| MGMT | FW-BRANCH, FW-CLOUD | JUMP → adres LAN firewalla TCP/22, R |
 | YELLOW, BLUE | SOC | F15–F16, TCP/6514 |
 | GREEN | SOC | F17 TCP/1514,1515 |
 | SOC | SOC | HIDS/NIDS → SIEM TCP/6514 |
@@ -147,15 +148,15 @@ Wszystkie poniższe reguły R znajdują się w `network/firewall/edge/nftables.c
 | F04c | FORWARD | dmz0 → wg-remote | PROXY-01 → REMOTE-01 | TCP/8443 | ALLOW R |
 | F13a | INPUT | dmz0 → lokalny | JUMP-01 → FW-EDGE | TCP/22 | ALLOW R |
 | D01 | INPUT | dmz0 → lokalny | JUMP-01 → FW-EDGE | ICMP echo-request | ALLOW R |
-| F13b | FORWARD | dmz0 → wg-branch | JUMP-01 → 10.20.10.1 | TCP/22 | ALLOW R, brak kompletnej ścieżki |
-| F13c | FORWARD | dmz0 → wg-cloud | JUMP-01 → 10.30.10.1 | TCP/22 | ALLOW R, brak kompletnej ścieżki |
+| F13b | FORWARD | dmz0 → wg-branch | JUMP-01 → 10.20.10.1 | TCP/22 | ALLOW R |
+| F13c | FORWARD | dmz0 → wg-cloud | JUMP-01 → 10.30.10.1 | TCP/22 | ALLOW R |
 | F01d | OUTPUT | lokalny → wan0 | FW-EDGE → 192.0.2.20 | UDP sport 51820 | ALLOW R |
 | F01e | OUTPUT | lokalny → wan0 | FW-EDGE → 192.0.2.30 | UDP sport 51821 | ALLOW R |
 | F01f | OUTPUT | lokalny → wan0 | FW-EDGE → WAN | UDP sport 51822 | ALLOW R |
 | F15 | OUTPUT | lokalny → dmz0 | 10.10.10.1 → SIEM-01 | TCP/6514 | ALLOW R |
 | F99 | INPUT/FORWARD/OUTPUT | dowolny | pozostały ruch | dowolny | DROP R |
 
-Nie ma SNAT ani domyślnej trasy do rzeczywistego Internetu. DNAT nie dopuszcza bezpośredniego połączenia WAN z adresem PROXY bez translacji. Porty WireGuard są przygotowane, ale nie dowodzą zestawienia tunelu.
+Nie ma SNAT ani domyślnej trasy do rzeczywistego Internetu. DNAT nie dopuszcza bezpośredniego połączenia WAN z adresem PROXY bez translacji. Zestawienie trzech tuneli potwierdzają testy integracji, nie sam nasłuch UDP.
 
 ## 7. Szczegółowa macierz FW-INTERNAL
 
@@ -171,7 +172,8 @@ Nie ma SNAT ani domyślnej trasy do rzeczywistego Internetu. DNAT nie dopuszcza 
 | F13a | INPUT | lan0.50 → lokalny | JUMP → FW-INTERNAL | TCP/22 | ALLOW R |
 | D02 | INPUT | lan0.50 → lokalny | JUMP → FW-INTERNAL | ICMP echo-request | ALLOW R |
 | F13b | FORWARD | lan0.50 → według trasy | JUMP → zbiór managed_hosts | TCP/22 | ALLOW R; reguła nie ogranicza oifname |
-| F13c | FORWARD | lan0.50 → dmz0 | JUMP → 10.20.10.1, 10.30.10.1 | TCP/22 | P, obecnie DROP |
+| F13c (część F13b) | FORWARD | lan0.50 → dmz0 | JUMP → 10.20.10.1, 10.30.10.1 (w managed_hosts) | TCP/22 | ALLOW R |
+| D01 | FORWARD | lan0.50 → dmz0 | JUMP → 10.10.10.1 | ICMP echo-request | ALLOW R |
 | F14 | FORWARD | lan0.50 → lan0.60 | JUMP → SIEM | TCP/443 | ALLOW R |
 | F15a | FORWARD | dmz0 → lan0.60 | 10.10.10.1 → SIEM | TCP/6514 | ALLOW R |
 | F15b | OUTPUT | lokalny → lan0.60 | 10.10.60.1 → SIEM | TCP/6514 | ALLOW R |
@@ -181,7 +183,7 @@ Nie ma SNAT ani domyślnej trasy do rzeczywistego Internetu. DNAT nie dopuszcza 
 | F18 | FORWARD | lan0.60 → lan0.20/30 | SCAN → BLUE/GREEN | TCP/UDP, profil do zatwierdzenia | P, obecnie DROP |
 | F99 | INPUT/FORWARD/OUTPUT | dowolny | pozostały ruch | dowolny | DROP R |
 
-`managed_hosts`: DNS-01, PROXY-01, WEB-01, SHARED-01, DNS-02, PC-01, PC-02, APP-01, DB-01, VAULT-01, SIEM-01, HIDS-01, NIDS-01, SCAN-01, FW-EDGE (10.10.10.1). Nie obejmuje zdalnych firewalli ani ADMIN-01. Wyjście zależy od trasy do celu: dmz0 lub odpowiedni lan0.VID. Reguła F13b nie jest ograniczona do dmz0.
+`managed_hosts`: DNS-01, PROXY-01, WEB-01, SHARED-01, DNS-02, PC-01, PC-02, APP-01, DB-01, VAULT-01, SIEM-01, HIDS-01, NIDS-01, SCAN-01, FW-EDGE (10.10.10.1). Zawiera także 10.20.10.1 (FW-BRANCH) i 10.30.10.1 (FW-CLOUD); nie obejmuje ADMIN-01. Wyjście zależy od trasy do celu: dmz0 lub odpowiedni lan0.VID. Reguła F13b nie jest ograniczona do dmz0.
 
 ### 7.1 Reguły wspólne i odmowy
 
@@ -195,14 +197,14 @@ Nie ma SNAT ani domyślnej trasy do rzeczywistego Internetu. DNAT nie dopuszcza 
 
 Antispoof działa przed akceptacją stanową w INPUT i FORWARD. EDGE odrzuca z WAN źródła 10/8, 172.16/12, 192.168/16 i 127/8; na wg-branch dopuszcza źródła 10.20.10.0/24 i 10.255.1.2, na wg-cloud 10.30.10.0/24 i 10.255.2.2, na wg-remote wyłącznie 10.40.10.10; z dmz0 odrzuca źródła z trzech zdalnych podsieci. INTERNAL wymaga źródła zgodnego z podsiecią każdego lan0.VID i odrzuca na dmz0 źródła z lokalnych VLAN 20–60. Jest to walidacja podsieci, nie ochrona przed podszyciem się pod inny host w tym samym VLAN.
 
-Logowanie nowych dopuszczeń i odmów wykorzystuje NFLOG: grupa 10 dla EDGE, 20 dla INTERNAL; prefiksy `BEKOM FW-EDGE ALLOW/DROP` i `BEKOM FW-INTERNAL ALLOW/DROP`. Odmowy mają limit logowania 20/s, burst 40; licznik obejmuje również nielogowane odmowy. Odpowiedzi stanowe nie są osobno logowane. Transport do SIEM TCP/6514 jest przewidziany, ale niepotwierdzony.
+Logowanie nowych dopuszczeń i odmów wykorzystuje NFLOG: grupa 10 dla EDGE, 20 dla INTERNAL; prefiksy `BEKOM FW-EDGE ALLOW/DROP` i `BEKOM FW-INTERNAL ALLOW/DROP`. Odmowy mają limit logowania 20/s, burst 40; licznik obejmuje również nielogowane odmowy. Odpowiedzi stanowe nie są osobno logowane. Transport do SIEM TCP/6514 przez ulogd i rsyslog mTLS oraz korelację Wazuh potwierdzają testy BEKOM-26–29.
 
-## 8. Macierze pozostałych punktów egzekwowania (projektowane)
+## 8. Macierze pozostałych punktów egzekwowania
 
 | Punkt | Źródło → cel / kierunek | Protokół/port | Akcja |
 |---|---|---|---|
-| FW-BRANCH | WAN 192.0.2.10 ↔ 192.0.2.20 | UDP WireGuard; EDGE 51820, lokalny port do uzgodnienia | ALLOW |
-| FW-CLOUD | WAN 192.0.2.10 ↔ 192.0.2.30 | UDP WireGuard; EDGE 51821, lokalny port do uzgodnienia | ALLOW |
+| FW-BRANCH | WAN 192.0.2.10 ↔ 192.0.2.20 | UDP WireGuard; 51820 po obu stronach | ALLOW |
+| FW-CLOUD | WAN 192.0.2.10 ↔ 192.0.2.30 | UDP WireGuard; 51821 po obu stronach | ALLOW |
 | FW-BRANCH | LAN BRANCH-01 → wg0 → PROXY | TCP/443 | ALLOW |
 | FW-CLOUD | LAN CLOUD-01 → wg0 → PROXY | TCP/443 | ALLOW |
 | FW-BRANCH | wg0 PROXY → LAN BRANCH-01 | TCP/8443 | ALLOW |
@@ -226,11 +228,11 @@ Logowanie nowych dopuszczeń i odmów wykorzystuje NFLOG: grupa 10 dla EDGE, 20 
 | HIDS host | GREEN → HIDS | TCP/1514,1515 | ALLOW; inne źródła DROP |
 | DNS-02 | GREEN → DNS-02 | TCP/UDP 53 | ALLOW |
 | DNS-01 | DNS-02 → DNS-01 | TCP/UDP 53 | ALLOW |
-| DNS-01 | → zewnętrzny resolver | TCP/UDP 53 | P, resolver i reguły nieustalone; obecnie brak dostępu |
+| DNS-01 | → zewnętrzny resolver | TCP/UDP 53 | P, zewnętrzny resolver nie jest częścią izolowanego PoC |
 | SCAN | → BLUE/GREEN | zatwierdzony profil TCP/UDP | P; do czasu zatwierdzenia DROP |
 | Hosty i pośrednicy | Pozostałe nowe połączenia nieujęte w zatwierdzonym profilu usług | dowolny | DROP, z uwzględnieniem odpowiedzi stanowych |
 
-WireGuard AllowedIPs po stronie EDGE: BRANCH 10.20.10.0/24 i 10.255.1.2/32; CLOUD 10.30.10.0/24 i 10.255.2.2/32; REMOTE 10.40.10.10/32. Po stronie zdalnej należy ograniczyć do niezbędnych adresów PROXY, JUMP (tylko firewalle S2S) i adresów tunelowych. AllowedIPs nie zastępuje filtracji portów. Szczegółowe profile hostów wymagają uzgodnienia z ARCH.6 i modułami usług; powyższa macierz jest wymaganiem, nie eksportem ich konfiguracji.
+WireGuard AllowedIPs po stronie EDGE: BRANCH 10.20.10.0/24 i 10.255.1.2/32; CLOUD 10.30.10.0/24 i 10.255.2.2/32; REMOTE 10.40.10.10/32. Po stronie S2S zdalne trasy obejmują 10.10.10.0/24 i 10.10.50.0/24 (plus bezpośrednio podłączona podsieć tunelu); REMOTE ma jedynie 10.10.10.20/32 i 10.40.10.1/32 przez wg0. Dodatkowe ograniczenia wymuszają filtry portów. AllowedIPs nie zastępuje filtracji portów. Szczegółowe profile hostów opisano w ARCH.6; powyższa macierz streszcza politykę, a źródłem wykonawczym pozostają pliki konfiguracji. F18 jest nadal projektowane.
 
 ## 9. Separacja i adresacja (ARCH.5)
 
@@ -243,11 +245,11 @@ WireGuard AllowedIPs po stronie EDGE: BRANCH 10.20.10.0/24 i 10.255.1.2/32; CLOU
 | RED | 40 | 10.10.40.0/24 | 10.10.40.1 | br-core |
 | MGMT | 50 | 10.10.50.0/24 | 10.10.50.1 | br-core |
 | SOC | 60 | 10.10.60.0/24 | 10.10.60.1 | br-core |
-| BRANCH | 110 | 10.20.10.0/24 | 10.20.10.1 | osobny segment P |
-| CLOUD | 210 | 10.30.10.0/24 | 10.30.10.1 | osobny segment P |
-| REMOTE | tunel L3 | 10.40.10.0/24 | peer 10.40.10.1 | WireGuard P |
-| VPN-BRANCH | tunel L3 | 10.255.1.0/30 | peer | WireGuard P |
-| VPN-CLOUD | tunel L3 | 10.255.2.0/30 | peer | WireGuard P |
+| BRANCH | 110 | 10.20.10.0/24 | 10.20.10.1 | br-branch |
+| CLOUD | 210 | 10.30.10.0/24 | 10.30.10.1 | br-cloud |
+| REMOTE | tunel L3 | 10.40.10.0/24 | peer 10.40.10.1 | WireGuard |
+| VPN-BRANCH | tunel L3 | 10.255.1.0/30 | peer | WireGuard |
+| VPN-CLOUD | tunel L3 | 10.255.2.0/30 | peer | WireGuard |
 
 ### 9.1 Hosty
 
@@ -269,9 +271,9 @@ WireGuard AllowedIPs po stronie EDGE: BRANCH 10.20.10.0/24 i 10.255.1.2/32; CLOU
 | HIDS-01 | 10.10.60.20 | serwer HIDS |
 | NIDS-01 | 10.10.60.30 | sensor NIDS |
 | SCAN-01 | 10.10.60.40 | skaner podatności |
-| BRANCH-01 | 10.20.10.10 | host drugiego biura P |
-| CLOUD-01 | 10.30.10.10 | host chmury P |
-| REMOTE-01 | 192.0.2.40/24; 10.40.10.10/32 | WAN eth0 i wg0 P |
+| BRANCH-01 | 10.20.10.10 | host drugiego biura |
+| CLOUD-01 | 10.30.10.10 | host chmury |
+| REMOTE-01 | 192.0.2.40/24; 10.40.10.10/32 | WAN eth0 i wg0 |
 
 Wszystkie pozostałe hosty mają eth0 z prefiksem /24 i bramą zgodną z tabelą segmentów.
 
@@ -284,11 +286,11 @@ Wszystkie pozostałe hosty mają eth0 z prefiksem /24 i bramą zgodną z tabelą
 | FW-INTERNAL | dmz0 | 10.10.10.254/24 |
 | FW-INTERNAL | lan0 | brak adresu |
 | FW-INTERNAL | lan0.20/30/40/50/60 | 10.10.VID.1/24 |
-| FW-EDGE | wg-branch | 10.255.1.1/30 P |
-| FW-EDGE | wg-cloud | 10.255.2.1/30 P |
-| FW-EDGE | wg-remote | 10.40.10.1/24 P |
-| FW-BRANCH | wan0 / lan0 / wg0 | 192.0.2.20/24; 10.20.10.1/24; 10.255.1.2/30 P |
-| FW-CLOUD | wan0 / lan0 / wg0 | 192.0.2.30/24; 10.30.10.1/24; 10.255.2.2/30 P |
+| FW-EDGE | wg-branch | 10.255.1.1/30 |
+| FW-EDGE | wg-cloud | 10.255.2.1/30 |
+| FW-EDGE | wg-remote | 10.40.10.1/24 |
+| FW-BRANCH | wan0 / lan0 / wg0 | 192.0.2.20/24; 10.20.10.1/24; 10.255.1.2/30 |
+| FW-CLOUD | wan0 / lan0 / wg0 | 192.0.2.30/24; 10.30.10.1/24; 10.255.2.2/30 |
 
 Źródło adresacji: `docs/addressing.csv`. WAN wykorzystuje dokumentacyjną podsieć TEST-NET-1; nie jest rzeczywistym Internetem.
 
@@ -296,7 +298,9 @@ Wszystkie pozostałe hosty mają eth0 z prefiksem /24 i bramą zgodną z tabelą
 
 | Bridge | Porty | Tryb |
 |---|---|---|
-| br-wan | v-edge-wan | nietagowany, VLAN filtering=0 |
+| br-wan | FW-EDGE, FW-BRANCH, FW-CLOUD, REMOTE-01 | nietagowany, VLAN filtering=0 |
+| br-branch | FW-BRANCH LAN, BRANCH-01 | access 110 |
+| br-cloud | FW-CLOUD LAN, CLOUD-01 | access 210 |
 | br-dmz | v-edge-dmz, v-int-dmz, v-dns01, v-proxy01 | access 10, PVID 10, Egress Untagged |
 | br-core | v-int-core | trunk 20,30,40,50,60; bez native VLAN |
 | br-core | v-web01, v-shared01, v-dns02 | access 20 |
@@ -305,7 +309,7 @@ Wszystkie pozostałe hosty mają eth0 z prefiksem /24 i bramą zgodną z tabelą
 | br-core | v-jump01, v-admin01 | access 50 |
 | br-core | v-siem01, v-hids01, v-nids01, v-scan01 | access 60 |
 
-br-dmz i br-core mają VLAN filtering=1, domyślny PVID=0. Każdy port access ma jawny PVID i nietagowane wyjście. Trunk nie ma adresu IP na interfejsie nadrzędnym; subinterfejsy VLAN terminują ruch L3. Bridge nie posiada adresacji hosta. Bazowy stan: 1+4+15=20 portów. Linux Bridge może przyjąć ramkę już otagowaną właściwym VID na porcie access; nie jest to gwarancja odrzucania wszystkich tagów wejściowych.
+br-dmz i br-core mają VLAN filtering=1, domyślny PVID=0. Każdy port access ma jawny PVID i nietagowane wyjście. Trunk nie ma adresu IP na interfejsie nadrzędnym; subinterfejsy VLAN terminują ruch L3. Bridge nie posiada adresacji hosta. W PoC oprócz lokalnych portów istnieją porty zdalne i dedykowane ścieżki kopii ruchu NIDS (mon0/mon1); nie są domenami routingu. Linux Bridge może przyjąć ramkę już otagowaną właściwym VID na porcie access; nie jest to gwarancja odrzucania wszystkich tagów wejściowych.
 
 ```mermaid
 flowchart LR
@@ -320,7 +324,7 @@ flowchart LR
 
 ## 10. Routing i przykłady przepływów
 
-FW-EDGE ma trasy do 10.10.20.0/24–10.10.60.0/24 przez 10.10.10.254 dev dmz0. FW-INTERNAL ma sieci lokalne bezpośrednio podłączone i default via 10.10.10.1 dev dmz0. DNS-01 i PROXY-01 mają default via 10.10.10.1 oraz trasę 10.10.0.0/16 via 10.10.10.254; bardziej szczegółowa trasa podłączona /24 ma pierwszeństwo. Trasy zdalne przez odpowiednie wg wymagają integracji. IP forwarding jest uruchamiany po załadowaniu polityki nftables.
+FW-EDGE ma trasy do 10.10.20.0/24–10.10.60.0/24 przez 10.10.10.254 dev dmz0. FW-INTERNAL ma sieci lokalne bezpośrednio podłączone i default via 10.10.10.1 dev dmz0. DNS-01 i PROXY-01 mają default via 10.10.10.1 oraz trasę 10.10.0.0/16 via 10.10.10.254; bardziej szczegółowa trasa podłączona /24 ma pierwszeństwo. FW-EDGE kieruje 10.20.10.0/24, 10.30.10.0/24 i 10.40.10.0/24 przez odpowiednie wg. Brak tras do zakazanych sieci po stronie zdalnej to celowa część segmentacji. IP forwarding jest uruchamiany po załadowaniu polityki nftables.
 
 ```mermaid
 sequenceDiagram
@@ -345,15 +349,15 @@ sequenceDiagram
  P-->>R: Odpowiedź przez EDGE i VPN
 ```
 
-Jest to przepływ docelowy; każda sesja aplikacyjna jest osobnym połączeniem. PC-01 → DB-01 TCP/5432 trafia przez lan0.30 do FW-INTERNAL, nie pasuje do F11 i jest odrzucany. PC-01 → PC-02 pozostaje w VLAN30, nie trafia do łańcucha FORWARD. DNS klienta GREEN trafia do DNS-02, który inicjuje osobne zapytanie do DNS-01; nie ma bezpośredniego GREEN → YELLOW.
+Jest to przepływ wdrożony i testowany; każda sesja aplikacyjna jest osobnym połączeniem. PC-01 → DB-01 TCP/5432 trafia przez lan0.30 do FW-INTERNAL, nie pasuje do F11 i jest odrzucany. PC-01 → PC-02 pozostaje w VLAN30, nie trafia do łańcucha FORWARD. DNS klienta GREEN trafia do DNS-02, który inicjuje osobne zapytanie do DNS-01; nie ma bezpośredniego GREEN → YELLOW.
 
 ## 11. Powiązanie z usługami bezpieczeństwa wariantu A
 
-| Wymaganie | Realizacja projektowa | Przepływ |
+| Wymaganie | Realizacja projektowa / PoC | Przepływ |
 |---|---|---|
 | A.SEC.1 | WireGuard S2S EDGE–BRANCH/CLOUD | F01, F03, F04 |
 | A.SEC.2 | WireGuard remote access, pojedynczy peer zamiast routowania całego LAN | F01, F03, F04 |
-| A.SEC.3/3.1 | Suricata NIDS, kopie ruchu YELLOW i BLUE, osobne interfejsy bez IP, alerty do SIEM | F16, mirroring P |
+| A.SEC.3/3.1 | Suricata NIDS, kopie ruchu YELLOW i BLUE, osobne interfejsy bez IP, alerty do SIEM | F16, mirroring R |
 | A.SEC.4/4.1/4.2 | Agenci GREEN, dedykowany HIDS, alerty do SIEM | F17, F16 |
 | A.SEC.5 | Dedykowany skaner w SOC | F18 P |
 | A.SEC.6 | Logi hostów BLUE | F16 |
@@ -402,7 +406,7 @@ Jest to przepływ docelowy; każda sesja aplikacyjna jest osobnym połączeniem.
 | F99 | kontrolny dozwolony F07 | nieujęty port 9999 między strefami | NFLOG, licznik DROP |
 | D01/D02 | JUMP → firewall ICMP echo | PC → firewall ICMP echo | NFLOG |
 
-Testy odmowy powinny potwierdzać nasłuch celu, aby odróżnić blokadę od braku usługi. Dla każdej grupy należy powtórzyć test dla każdego hosta i protokołu; pełny plan ARCH.11 obejmie również reguły zdalne i hostowe po integracji. Wiersz F99 jest regułą odmowy, dlatego kontrola pozytywna dotyczy wyjątku, nie samej odmowy.
+Testy odmowy powinny potwierdzać nasłuch celu, aby odróżnić blokadę od braku usługi. Dla każdej grupy należy powtórzyć test dla każdego hosta i protokołu; plan ARCH.11 obejmuje również reguły zdalne i hostowe. Wynik końcowy: 85 PASS, 0 FAIL, 0 SKIP, 1 PLANNED (F18). Wybrane zakazy VPN zostały potwierdzone brakiem trasy (NO_ROUTE), nie logiem DROP; port 9999 sprawdzono z tymczasowym nasłuchem. Szczegóły: [odbiór końcowy](../final-acceptance.md). Wiersz F99 jest regułą odmowy, dlatego kontrola pozytywna dotyczy wyjątku, nie samej odmowy.
 
 | Dotychczasowa weryfikacja | Wynik | Materiał |
 |---|---|---|
@@ -414,17 +418,15 @@ Testy odmowy powinny potwierdzać nasłuch celu, aby odróżnić blokadę od bra
 
 307 zaliczonych kontroli nie oznacza 307 niezależnych scenariuszy bezpieczeństwa ani kompletnej walidacji usług docelowych.
 
-## 14. Otwarte kwestie integracyjne
+## 14. Ograniczenia i decyzje końcowe
 
-- F13: dodać zatwierdzoną regułę INTERNAL dla JUMP → 10.20.10.1 i 10.30.10.1 TCP/22, trasy i reguły peerów; obecnie EDGE sam nie zapewnia pełnej ścieżki.
-- F12 i F16 wewnątrz VLAN: wdrożyć firewalle hostowe; F99 na routerach nie obejmuje ruchu L2.
-- F18: uzgodnić konkretne cele i porty, uzupełnić CSV i nftables; do tego czasu ruch pozostaje blokowany.
-- DNS-01: uzgodnić sposób rozwiązywania nazw zewnętrznych; nie dodawać nieograniczonego dostępu WAN.
-- VPN: ustalić porty lokalnych peerów, trasy, klucze, reguły firewalli zdalnych i testy.
-- Usługi: zastąpić kontenery bazowe właściwymi usługami, wdrożyć TLS, uwierzytelnianie i profile hostowe.
-- Monitoring: uruchomić kolektor, przesył NFLOG, reguły korelacji, mirroring NIDS i HIDS; zweryfikować rzeczywiste alerty.
-- Ochrona L2: rozważyć wiązanie adresu źródłowego z portem oraz ścisłe odrzucanie niepożądanych tagów. Sprawdzić stan send_redirects i accept_redirects po włączeniu forwarding.
-- Zaktualizować healthcheck po dodaniu zdalnych kontenerów i interfejsów monitoringu. Obecny healthcheck ma stałe liczby portów i nie potwierdza gotowości aplikacji.
+- F18: skaner jest elementem architektury, a nie działającą usługą; profil wymaga zatwierdzenia przed otwarciem. SCAN pozostaje odizolowany.
+- VAULT: host zarządzany przez SSH, bez usługi przechowywania sekretów.
+- DNS-01 obsługuje lokalną domenę; brak dostępu do rzeczywistego Internetu.
+- SIEM: lekki panel odczytu, bez pełnego indeksowania; rzeczywiste logi usług BLUE i DNS oraz wpisy SSH, bez gwarancji zbierania wszystkich logów systemowych.
+- NIDS działa pasywnie; nie zastępuje firewalli, a szyfrowanie ogranicza wgląd w treść TLS.
+- Ochrona L2: filtry hostowe i walidacja podsieci nie zastępują pełnej ochrony przed podszyciem się pod adres innego hosta w tym samym VLAN.
+- PoC współdzieli jądro Linux w VM; nie jest instalacją produkcyjną. Aktualizacje, trwała retencja, HA i zarządzanie sekretami wymagają osobnego projektu.
 
 ## 15. Dokumentacja powiązana
 
@@ -436,4 +438,4 @@ Testy odmowy powinny potwierdzać nasłuch celu, aby odróżnić blokadę od bra
 - [Konfiguracja EDGE](../../network/firewall/edge/nftables.conf)
 - [Konfiguracja INTERNAL](../../network/firewall/internal/nftables.conf)
 
-Podstawa wymagań: BEKOM26Z-Proj-Lab-2.pdf, rozdział ARCH.1–ARCH.11 i wariant A. Podstawa stanu konfiguracji: wymienione pliki CSV i nftables oraz wyniki testów modułów BEKOM-01–04.
+Podstawa wymagań: BEKOM26Z-Proj-Lab-2.pdf, rozdział ARCH.1–ARCH.11 i wariant A. Podstawa stanu konfiguracji: wymienione pliki CSV i nftables oraz wyniki testów modułów oraz końcowa macierz i regresje BEKOM-29.

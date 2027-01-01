@@ -8,13 +8,13 @@ Ponieważ ruch pomiędzy hostami w tym samym VLAN-ie odbywa się bezpośrednio w
 
 ## 2. Wymagania wspólne
 
-Wszystkie hosty podlegają następującym zasadom bazowym:
+Poniżej opisano wymagania bazowe projektu. Nie każde ustawienie sysctl i zabezpieczenie procesów zostało niezależnie potwierdzone w PoC; wykonawcze wyniki opisano w [odbiorze końcowym](../final-acceptance.md).
 
 - **Izolacja sieciowa kontenerów:** Lokalne kontenery startują z `network_mode: none` ([compose.yaml](../../compose.yaml)) bez domyślnego mostka Dockera i bez publikowania portów na hoście fizycznym (`ports:`). Ruch przechodzi wyłącznie przez interfejsy `veth` podpięte do odpowiedniego VLAN-u na `br-dmz` lub `br-core`.
 - **Parametry jądra (`sysctl`):** Na wszystkich 19 hostach i sensorach przekazywanie pakietów jest wyłączone (`net.ipv4.ip_forward = 0`; włączone wyłącznie na czterech firewallach po załadowaniu `nftables`). W całej infrastrukturze wyłączono IPv6 (`disable_ipv6 = 1`), obsługę `ICMP Redirect` (`accept_redirects = 0`, `send_redirects = 0`), `accept_source_route = 0` oraz włączono `tcp_syncookies = 1`.
-- **Minimalizacja uprawnień i obrazów:** Kontenery nie korzystają z trybu `privileged`. Uprawnienie `NET_ADMIN` otrzymują wyłącznie węzły konfigurujące lokalny `nftables`, routing lub interfejsy WireGuard. Obrazy korzystają z przypiętych wersji bazowych (`alpine:3.22`, `debian:trixie-slim`) bez zbędnych demonów sieciowych, a procesy robocze usług działają na kontach nieuprzywilejowanych bez powłoki (`/sbin/nologin`).
-- **Lokalny filtr pakietów:** Hosty udostępniające usługi sieciowe stosują lokalną politykę `INPUT drop` (z akceptacją `lo` oraz `ESTABLISHED,RELATED` i odrzucaniem `INVALID`), dopuszczając nowe połączenia tylko ze źródeł wskazanych w kartach poniżej. Usługi są bindowane do konkretnego adresu IP interfejsu zamiast `0.0.0.0`.
-- **Dostęp administracyjny SSH:** Port `TCP/22` na zarządzanych hostach lokalnych, `FW-EDGE`, `FW-INTERNAL` oraz interfejsach LAN `FW-BRANCH` (`10.20.10.1`) i `FW-CLOUD` (`10.30.10.1`) przyjmuje połączenia wyłącznie z `JUMP-01` (`10.10.50.10`). Na `JUMP-01` port `TCP/22` jest dostępny tylko z `ADMIN-01` (`10.10.50.20`). W `sshd_config` obowiązuje `PermitRootLogin no`, `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, uwierzytelnianie kluczem `Ed25519` na konto `ops_admin` oraz `X11Forwarding no`.
+- **Minimalizacja uprawnień i obrazów:** Kontenery nie korzystają z trybu `privileged`. Uprawnienie `NET_ADMIN` otrzymują wyłącznie węzły konfigurujące lokalny `nftables`, routing lub interfejsy WireGuard. Obrazy korzystają z określonych wersji bazowych (m.in. `debian:trixie-slim`, `debian:bookworm-slim`) bez zbędnych demonów sieciowych, a procesy robocze usług działają na kontach nieuprzywilejowanych bez powłoki (`/sbin/nologin`).
+- **Lokalny filtr pakietów:** Hosty udostępniające usługi sieciowe stosują lokalną politykę `INPUT drop` (z akceptacją `lo` oraz `ESTABLISHED,RELATED` i odrzucaniem `INVALID`), dopuszczając nowe połączenia tylko ze źródeł wskazanych w kartach poniżej. Tam, gdzie proces nasłuchuje na wszystkich interfejsach izolowanego kontenera, ekspozycję ogranicza lokalny firewall i topologia.
+- **Dostęp administracyjny SSH:** Port `TCP/22` na zarządzanych hostach lokalnych, `FW-EDGE`, `FW-INTERNAL` oraz interfejsach LAN `FW-BRANCH` (`10.20.10.1`) i `FW-CLOUD` (`10.30.10.1`) przyjmuje połączenia wyłącznie z `JUMP-01` (`10.10.50.10`). Na `JUMP-01` port `TCP/22` jest dostępny tylko z `ADMIN-01` (`10.10.50.20`). W `sshd_config` obowiązuje `PermitRootLogin no`, `PasswordAuthentication no`, `KbdInteractiveAuthentication no`, uwierzytelnianie kluczem `Ed25519` na konto `admin` oraz `X11Forwarding no`.
 - **Szyfrowanie i ochrona kluczy:** Usługi HTTP (`:443`, `:8443`) oraz transport logów (`:6514`) wymagają TLS 1.3 (lub TLS 1.2 z szyframi AEAD) i certyfikatów wystawionych przez lokalne CA. Klucze prywatne mają prawa `0600` i nie są zapisywane w repozytorium Git.
 
 ## 3. Specyfikacja usług, portów i zabezpieczeń per host
@@ -108,12 +108,12 @@ Utwardzanie:
 | Wyjście | `TCP/443` | Klient HTTPS | `WEB-01` (`10.10.20.10`) | `F07` |
 | Wyjście | `TCP/445` | Klient SMB3 | `SHARED-01` (`10.10.20.20`) | `F08` |
 | Wyjście | `UDP/53`, `TCP/53` | Klient DNS | `DNS-02` (`10.10.20.53`) | `F09` |
-| Wyjście | `TCP/1514`, `TCP/1515` | Agent Wazuh (projekt) | `HIDS-01` (`10.10.60.20`) | `F17` |
+| Wyjście | `TCP/1514`, `TCP/1515` | Agent Wazuh | `HIDS-01` (`10.10.60.20`) | `F17` |
 
 Utwardzanie:
 - Brak jakichkolwiek usług aplikacyjnych nasłuchujących na stacjach klienckich; praca użytkownika na koncie bez uprawnień `root`.
 - Lokalny `nftables` odrzuca przychodzące połączenia TCP/UDP z innych hostów w `VLAN 30` (z zachowaniem diagnostycznego `ICMP echo` wewnątrz podsieci testowanego przez `healthcheck.sh`).
-- W projekcie zainstalowany agent HIDS/EDR monitorujący integralność plików systemowych, procesy i próby eskalacji uprawnień; w magazynie systemowym zainstalowany certyfikat lokalnego CA.
+- W PoC agent HIDS/EDR monitoruje integralność plików i zdarzenia SSH; dodatkowe funkcje SCA/Syscollector nie są objęte kompletnym odbiorem; w magazynie systemowym zainstalowany certyfikat lokalnego CA.
 
 #### `APP-01` (`app01`, `10.10.30.20/24`)
 
@@ -123,7 +123,7 @@ Utwardzanie:
 | Nasłuch | `TCP/22` | OpenSSH | `JUMP-01` (`10.10.50.10`) | `F13` |
 | Wyjście | `TCP/5432` | Klient PostgreSQL (TLS) | `DB-01` (`10.10.40.10`) | `F11` |
 | Wyjście | `UDP/53`, `TCP/53` | Klient DNS | `DNS-02` (`10.10.20.53`) | `F09` |
-| Wyjście | `TCP/1514`, `TCP/1515` | Agent Wazuh (projekt) | `HIDS-01` (`10.10.60.20`) | `F17` |
+| Wyjście | `TCP/1514`, `TCP/1515` | Agent Wazuh | `HIDS-01` (`10.10.60.20`) | `F17` |
 
 Utwardzanie:
 - Lokalny `nftables` na `APP-01` blokuje połączenia na `TCP/8443` ze stacji `PC-01` i `PC-02` współdzielących `VLAN 30`, dopuszczając wyłącznie `WEB-01` (`10.10.20.10/32`).
@@ -199,9 +199,9 @@ Utwardzanie:
 Utwardzanie:
 - Lokalny `nftables` na `SIEM-01` dopuszcza do portu `TCP/443` oraz `TCP/22` wyłącznie `JUMP-01` (`10.10.50.10/32`), blokując dostęp do panelu z pozostałych hostów w `VLAN 60` (`HIDS-01`, `NIDS-01`, `SCAN-01`).
 - Brak publikacji portów panelu i indeksów na hoście fizycznym.
-- Szyfrowanie TLS na `TCP/6514`, limity rozmiaru komunikatów i rotacja plików w `/var/log/bekom/` chroniąca przed zapełnieniem dysku.
+- Szyfrowanie TLS na `TCP/6514`, limity rozmiaru komunikatów; automatyczna retencja i rotacja pełnej historii są wymaganiami docelowymi.
 
-#### `HIDS-01` (`hids01`, `10.10.60.20/24` – projekt)
+#### `HIDS-01` (`hids01`, `10.10.60.20/24` – wdrożony)
 
 | Kierunek | Protokół i port | Usługa | Źródło lub cel | Przepływ |
 |---|---|---|---|---|
@@ -210,9 +210,9 @@ Utwardzanie:
 | Wyjście | `TCP/6514` | Eksport alertów TLS | `SIEM-01` (`10.10.60.10`) | `F16` |
 
 Utwardzanie:
-- Rejestracja agentów na porcie `1515` chroniona przez TLS i uwierzytelnianie kluczem/certyfikatem; wyłączone zdalne wykonywanie dowolnych poleceń z serwera na agentach.
+- Rejestracja agentów na porcie `1515` chroniona przez TLS z weryfikacją certyfikatu managera i hasłem enrollmentu; po rejestracji agent otrzymuje indywidualny klucz; wyłączone zdalne wykonywanie dowolnych poleceń z serwera na agentach.
 
-#### `NIDS-01` (`nids01`, `10.10.60.30/24` – projekt)
+#### `NIDS-01` (`nids01`, `10.10.60.30/24` – wdrożony)
 
 | Kierunek | Interfejs / port | Usługa | Źródło lub cel | Przepływ |
 |---|---|---|---|---|
@@ -228,12 +228,12 @@ Utwardzanie:
 
 | Kierunek | Protokół i port | Usługa | Źródło lub cel | Przepływ |
 |---|---|---|---|---|
-| Nasłuch | `TCP/22` | OpenSSH (w tym tunel do `127.0.0.1:9392`) | `JUMP-01` (`10.10.50.10`) | `F13` |
+| Nasłuch | `TCP/22` | OpenSSH (admin; panel Greenbone tylko projekt) | `JUMP-01` (`10.10.50.10`) | `F13` |
 | Wyjście | `TCP/UDP` (profil skanu) | Greenbone / OpenVAS | Podsieci `BLUE` (`10.10.20.0/24`) i `GREEN` (`10.10.30.0/24`) w oknie serwisowym | `F18` |
 
 Utwardzanie:
-- Panel WWW skanera bindowany wyłącznie do `127.0.0.1:9392` (brak otwartego portu HTTP/HTTPS na `eth0`).
-- Zakaz skanowania strefy `RED`, `MGMT` i `WAN` egzekwowany zarówno na `FW-INTERNAL`, jak i na liście wykluczeń w konfiguracji skanera; włączone wyłącznie testy nieniszczące (`safe_checks`).
+- Docelowy panel WWW skanera bindowany wyłącznie do `127.0.0.1:9392` (brak otwartego portu HTTP/HTTPS na `eth0`); jego przekierowanie wymaga odrębnej, zatwierdzonej konfiguracji SSH.
+- Zakaz skanowania RED/MGMT jest egzekwowany przez politykę sieciową; lista wykluczeń i safe_checks to wymagania przyszłej konfiguracji Greenbone.
 
 ### 3.7. Lokalizacje zdalne i dostęp zdalny
 
@@ -287,6 +287,6 @@ Kontrole sieciowe i parametry kontenerów bazowych są sprawdzane przez [scripts
 | Ograniczenie uprawnień `app_reader` na `DB-01` | Z `APP-01` wykonanie `SELECT` oraz próba `INSERT` / `DROP TABLE`; próba logowania po sieci na `postgres` | Zapytanie `SELECT` działa; operacje zapisu kończą się błędem braku uprawnień, a zdalne logowanie na `postgres` jest odrzucane przez `pg_hba.conf`. |
 | Konfiguracja SMB3 na `SHARED-01` | Próba połączenia anonimowego `smbclient -N` oraz połączenia z kontem `smb_user` z `PC-01`; kontrola portów `137–139` | Dostęp anonimowy odrzucony, połączenie uwierzytelnione szyfrowane SMB3 działa, porty NetBIOS nie nasłuchują. |
 | Ukrycie wersji i ACL na `DNS-01` i `DNS-02` | Zapytanie o rekord `bekom.test` i `TXT CHAOS version.bind` z `PC-01` do `DNS-02` oraz bezpośrednio do `DNS-01` | `DNS-02` rozwiązuje nazwę i nie ujawnia wersji; bezpośrednie zapytanie `PC-01` → `DNS-01` jest odrzucane na `FW-INTERNAL`. |
-| Dostęp administracyjny SSH | Próba logowania SSH do hosta zarządzanego z `JUMP-01` (kluczem) oraz z `PC-01`, `WAN` lub hasłem | Działa wyłącznie ścieżka `ADMIN-01` → `JUMP-01` → cel z kluczem `ops_admin`; pozostałe próby są blokowane. |
+| Dostęp administracyjny SSH | Próba logowania SSH do hosta zarządzanego z `JUMP-01` (kluczem) oraz z `PC-01`, `WAN` lub hasłem | Działa wyłącznie ścieżka `ADMIN-01` → `JUMP-01` → cel z kluczem `admin`; pozostałe próby są blokowane. |
 | Ochrona panelu `SIEM-01:443` w `VLAN 60` | Połączenie do `https://10.10.60.10:443` z `JUMP-01` oraz z `SCAN-01` / `HIDS-01` | Połączenie z `JUMP-01` jest akceptowane, a z pozostałych hostów w `VLAN 60` odrzucane przez lokalny filtr `SIEM-01`. |
 | Brak sekretów w repozytorium | Kontrola `git status` i śledzonych plików pod kątem kluczy oraz plików `.env` | Brak kluczy prywatnych, certyfikatów PFX i jawnych haseł w historii i drzewie roboczym repozytorium. |

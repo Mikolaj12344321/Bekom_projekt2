@@ -17,7 +17,14 @@ RUN apt-get update \
         netcat-openbsd \
         traceroute \
         ulogd2 \
+        rsyslog \
+        rsyslog-gnutls \
+        openssl \
+        openssh-server \
         ca-certificates \
+    && useradd -m -s /bin/bash admin \
+    && usermod -p "*" admin \
+    && rm -f /etc/ssh/ssh_host_* \
     && rm -rf /var/lib/apt/lists/*
 
 CMD ["sleep", "infinity"]
