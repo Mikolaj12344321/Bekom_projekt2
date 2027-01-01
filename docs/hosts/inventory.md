@@ -50,12 +50,14 @@ Wszystkie hosty posiadają statyczne adresy IPv4. Lokalne kontenery korzystają 
 | `JUMP-01` | `jump01` | `MGMT` | `50` | `10.10.50.10/24` | `10.10.50.1` | Administracja systemów | Bastion SSH pośredniczący w dostępie administracyjnym do hostów, firewalli i panelu SIEM. | Krytyczna | Wdrożony |
 | `ADMIN-01` | `admin01` | `MGMT` | `50` | `10.10.50.20/24` | `10.10.50.1` | Administracja systemów | Stacja robocza administratora w strefie zarządzania. | Wysoka | Wdrożony |
 | `SIEM-01` | `siem01` | `SOC` | `60` | `10.10.60.10/24` | `10.10.60.1` | Zespół SOC | Kolektor logów (`rsyslog` TLS) oraz system SIEM (Wazuh) z wyszukiwaniem i regułami korelacji. | Wysoka | Wdrożony |
-| `HIDS-01` | `hids01` | `SOC` | `60` | `10.10.60.20/24` | `10.10.60.1` | Zespół SOC | Serwer centralny HIDS/EDR (Wazuh Manager) odbierający dane z agentów w strefie `GREEN`. | Wysoka | Projekt |
-| `NIDS-01` | `nids01` | `SOC` | `60` | `10.10.60.30/24` | `10.10.60.1` | Zespół SOC | Sensor Network IDS (Suricata) analizujący kopię ruchu z `VLAN 10` i `VLAN 20`. | Średnia | Projekt |
+| `HIDS-01` | `hids01` | `SOC` | `60` | `10.10.60.20/24` | `10.10.60.1` | Zespół SOC | Serwer centralny HIDS/EDR (Wazuh Manager) odbierający dane z agentów w strefie `GREEN`. | Wysoka | Wdrożony |
+| `NIDS-01` | `nids01` | `SOC` | `60` | `10.10.60.30/24` | `10.10.60.1` | Zespół SOC | Sensor Network IDS (Suricata) analizujący kopię ruchu z `VLAN 10` i `VLAN 20`. | Średnia | Wdrożony |
 | `SCAN-01` | `scan01` | `SOC` | `60` | `10.10.60.40/24` | `10.10.60.1` | Zespół SOC | Skaner podatności (Greenbone) przeznaczony do kontroli stref `BLUE` i `GREEN`. | Średnia | Projekt |
 | `BRANCH-01` | `branch01` | `BRANCH` | `110` | `10.20.10.10/24` | `10.20.10.1` | IT oddziału | Host w Drugim Biurze komunikujący się z centralą przez tunel Site-to-Site VPN. | Średnia | Wdrożony |
 | `CLOUD-01` | `cloud01` | `CLOUD` | `210` | `10.30.10.10/24` | `10.30.10.1` | Zespół chmury | Host w środowisku chmurowym połączony z biurem tunelem Site-to-Site VPN. | Średnia | Wdrożony |
 | `REMOTE-01` | `remote01` | `WAN` / `REMOTE` | — | `192.0.2.40/24`, `wg0: 10.40.10.10/32` | `wg0` | Wsparcie IT | Stacja pracownika zdalnego łącząca się przez Remote Access VPN do `PROXY-01`. | Niska | Wdrożony |
+
+Dodatkowy kontener `bekom-wazuh-manager` (właściciel: SOC; krytyczność wysoka) realizuje korelację firewalli na potrzeby SIEM. Nie ma adresu ani interfejsu w topologii laboratoryjnej; plik wejściowy otrzymuje przez wolumen tylko do odczytu. Jest odrębny od HIDS-01.
 
 ## 4. Usługi
 
@@ -74,8 +76,8 @@ Wszystkie hosty posiadają statyczne adresy IPv4. Lokalne kontenery korzystają 
 | Przekazujący serwer DNS (Unbound) | `DNS-02` | `BLUE` | `UDP/53`, `TCP/53` | Infrastruktura IT | Obsługa zapytań DNS z `VLAN 30` i `VLAN 20` z przekazywaniem do `DNS-01`. | Średnia | Wdrożony |
 | Bastion administracyjny SSH | `JUMP-01` | `MGMT` | `TCP/22` | Administracja systemów | Centralny punkt dostępu SSH do serwerów i firewalli oraz jedyne źródło dostępu do panelu SIEM. | Krytyczna | Wdrożony |
 | Kolektor logów i SIEM | `SIEM-01` | `SOC` | `TCP/6514`, `TCP/443` | Zespół SOC | Odbiór logów przez `rsyslog` TLS, agregacja, wyszukiwanie i korelacja zdarzeń w Wazuh. | Wysoka | Wdrożony |
-| Network IDS (Suricata) | `NIDS-01` | `SOC` | Pasywny L2, eksport `TCP/6514` | Zespół SOC | Analiza kopii ruchu ze stref `YELLOW` i `BLUE` (SPAN / `tc mirred`) i wysyłka alertów `EVE JSON` do `SIEM-01`. | Średnia | Projekt |
-| Host IDS / EDR (Wazuh) | `HIDS-01` oraz agenci w `GREEN` | `SOC`, `GREEN` | `TCP/1514`, `TCP/1515`, eksport `TCP/6514` | Zespół SOC | Monitorowanie stacji `PC-01`, `PC-02` i serwera `APP-01` z przesyłaniem alertów do `SIEM-01`. | Wysoka | Projekt |
+| Network IDS (Suricata) | `NIDS-01` | `SOC` | Pasywny L2, eksport `TCP/6514` | Zespół SOC | Analiza kopii ruchu ze stref `YELLOW` i `BLUE` (SPAN / `tc mirred`) i wysyłka alertów `EVE JSON` do `SIEM-01`. | Średnia | Wdrożony |
+| Host IDS / EDR (Wazuh) | `HIDS-01` oraz agenci w `GREEN` | `SOC`, `GREEN` | `TCP/1514`, `TCP/1515`, eksport `TCP/6514` | Zespół SOC | Monitorowanie stacji `PC-01`, `PC-02` i serwera `APP-01` z przesyłaniem alertów do `SIEM-01`. | Wysoka | Wdrożony |
 | Skaner podatności (Greenbone) | `SCAN-01` | `SOC` | `TCP/UDP` (okno skanowania) | Zespół SOC | Okresowe skanowanie podatności hostów w strefach `BLUE` i `GREEN`. | Średnia | Projekt |
 
 ## 5. Konta techniczne i materiał kryptograficzny
@@ -84,14 +86,14 @@ Hasła, klucze prywatne oraz pliki `.env` są wykluczone z repozytorium Git ([.g
 
 | Konto lub materiał | Miejsce użycia | Właściciel | Uprawnienia i przeznaczenie | Krytyczność |
 |---|---|---|---|---|
-| `ops_admin` + klucze `Ed25519` | `ADMIN-01`, `JUMP-01`, firewalle i zarządzane hosty lokalne | Administracja systemów | Jedyne konto dopuszczone do zdalnego logowania SSH (wyłączone hasła oraz zdalne logowanie `root`). | Krytyczna |
+| `admin` + klucze `Ed25519` | `ADMIN-01`, `JUMP-01`, firewalle i zarządzane hosty lokalne | Administracja systemów | Jedyne konto dopuszczone do zdalnego logowania SSH (wyłączone hasła oraz zdalne logowanie `root`). | Krytyczna |
 | `app_reader` | `DB-01` (baza `bekom`, połączenia z `APP-01`) | Administratorzy baz danych | Konto PostgreSQL ograniczone wyłącznie do instrukcji `SELECT` na tabelach aplikacji, powiązane w `pg_hba.conf` z adresem `10.10.30.20/32`. | Wysoka |
 | `postgres` | `DB-01` (lokalnie) | Administratorzy baz danych | Konto administracyjne silnika bazy danych dostępne wyłącznie przez lokalny socket UNIX (zablokowane po sieci). | Krytyczna |
 | `smb_user` | `SHARED-01` (połączenia z `PC-01`, `PC-02`) | Infrastruktura IT | Konto dostępowe do udziału SMB przy wyłączonym dostępie anonimowym i gościa. | Średnia |
 | `vpn_app_user` | `PROXY-01` (ścieżka `/app`) | Zespół aplikacji | Konto uwierzytelniania użytkowników łączących się przez VPN do wewnętrznej części aplikacji. | Średnia |
-| `siem_analyst` | `SIEM-01` (panel HTTPS `:443`) | Zespół SOC | Konto analityka do przeglądania logów i alertów w panelu SIEM (dostęp wyłącznie z `JUMP-01`). | Wysoka |
-| `scan_svc` | Hosty w `VLAN 20` i `VLAN 30` (projekt) | Zespół SOC | Konto tylko do odczytu wykorzystywane przez `SCAN-01` w oknie skanowania; nie występuje w strefach `RED` i `MGMT`. | Wysoka |
+| `siem_analyst` | `SIEM-01` (panel HTTPS `:443`) | Zespół SOC | Rola docelowa; w PoC dostęp do panelu odczytu przez JUMP z certyfikatem klienta admin01.bekom.test (bez oddzielnego RBAC). | Wysoka |
+| `svc_scanner` (projekt) | Hosty w `VLAN 20` i `VLAN 30` (projekt) | Zespół SOC | Rezerwowane na ewentualny przyszły, osobno zatwierdzony skan uwierzytelniony; konto tylko do odczytu wykorzystywane przez `SCAN-01` w oknie skanowania; nie występuje w strefach `RED` i `MGMT`. | Wysoka |
 | Konta systemowe demonów (`nginx`, `unbound`, `app_svc`, `smbd`, `ulogd`, `rsyslog`, `wazuh`, `suricata`, `gvm`) | Kontenery usługowe | Właściciele poszczególnych usług | Lokalne konta nieuprzywilejowane bez powłoki (`/sbin/nologin`) uruchamiające procesy sieciowe zamiast `root`. | Średnia |
 | Klucze WireGuard (`Curve25519`) | `FW-EDGE`, `FW-BRANCH`, `FW-CLOUD`, `REMOTE-01` | Zespół bezpieczeństwa sieci | Osobna para kluczy dla każdego peera VPN; brak kluczy współdzielonych, możliwość odwołania pojedynczego peera na `FW-EDGE`. | Krytyczna |
-| Lokalne CA i certyfikaty TLS | `PROXY-01`, `WEB-01`, `APP-01`, `SIEM-01`, endpointy `:8443` oraz klienci | Zespół bezpieczeństwa | Wspólne lokalne CA podpisujące certyfikaty usług HTTPS i kolektora logów `TCP/6514`; klucz prywatny CA pozostaje poza kontenerami roboczymi. | Krytyczna |
-| Klucze agentów HIDS | `HIDS-01`, `PC-01`, `PC-02`, `APP-01` (projekt) | Zespół SOC | Indywidualne klucze uwierzytelniające agentów Wazuh raportujących ze strefy `GREEN`. | Wysoka |
+| Lokalne CA i certyfikaty TLS | `PROXY-01`, `WEB-01`, `APP-01`, `SIEM-01`, endpointy `:8443` oraz klienci | Zespół bezpieczeństwa | Odrębne lokalne CA usług biznesowych i SIEM podpisujące certyfikaty HTTPS i kolektora logów `TCP/6514`; klucz prywatny CA pozostaje poza kontenerami roboczymi. | Krytyczna |
+| Klucze agentów HIDS | `HIDS-01`, `PC-01`, `PC-02`, `APP-01` | Zespół SOC | Indywidualne klucze uwierzytelniające agentów Wazuh raportujących ze strefy `GREEN`. | Wysoka |

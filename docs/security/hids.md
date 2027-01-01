@@ -1,6 +1,6 @@
 # Projekt HIDS/EDR – Wazuh (A.SEC.4, BEKOM-14)
 
-**Zakres:** projekt docelowy i przygotowana implementacja integracyjna BEKOM-28 (odbiór po wykonaniu testów).
+**Zakres:** projekt docelowy i wdrożenie integracyjne BEKOM-28; odbiór 24/24 (regresja BEKOM-29).
 **Rola bezpieczeństwa:** detekcja na poziomie hosta (FIM, zdarzenia systemowe, detekcja anomalii) oraz wsparcie reakcji.
 **Powiązane dokumenty:** `docs/network/architecture.md`, `docs/addressing.csv`, `docs/flows.csv`, `docs/security/logging-soc.md`.
 
@@ -51,12 +51,12 @@ flowchart LR
 Zasada izolacji:
 - Hosty z `BLUE`, `YELLOW`, `RED` i `WAN` nie mają dostępu do portów `1514/1515` na `HIDS-01`.
 - Agenci w `GREEN` nie wysyłają zdarzeń bezpośrednio do `SIEM-01` – jedynym nadawcą alertów HIDS do `SIEM-01` jest `HIDS-01`.
-- **Rejestracja agentów (wymagania bezpieczeństwa):** w trybie docelowym enrollment na `TCP/1515` korzysta z hasła rejestracyjnego (`authd.pass`) lub certyfikatów klienckich TLS (`ssl_agent_ca`) weryfikowanych przez `HIDS-01`; po rejestracji każdy agent ma unikalny identyfikator i klucz w `client.keys`. Dla nowych lub wycofanych stacji obowiązuje procedura ręcznego zatwierdzania lub usuwania klucza.
+- **Rejestracja agentów (wymagania bezpieczeństwa):** w PoC enrollment na `TCP/1515` korzysta z hasła rejestracyjnego (`authd.pass`) i weryfikacji certyfikatu managera przez agenta; po rejestracji każdy agent ma unikalny identyfikator i klucz w `client.keys`. Dla nowych lub wycofanych stacji obowiązuje procedura ręcznego zatwierdzania lub usuwania klucza.
 
 ## 4. Zakres monitorowania (FIM i zdarzenia)
 
 ### Integralność plików (FIM / Syscheck)
-Monitorowane ścieżki (w trybie rzeczywistego czasu `realtime="yes"` dla kluczowych katalogów konfiguracyjnych oraz cykliczne sprawdzanie hashy SHA-256):
+Projektowy zakres monitorowania (szczegóły rzeczywistej konfiguracji PoC w sekcji 9; w trybie rzeczywistego czasu `realtime="yes"` dla kluczowych katalogów konfiguracyjnych oraz cykliczne sprawdzanie hashy SHA-256):
 
 - **Wszystkie hosty GREEN:** `/etc`, `/etc/ssh/sshd_config`, `/etc/passwd`, `/etc/group`, `/etc/shadow`, `/etc/sudoers`, `/usr/local/bin`, `/var/spool/cron`.
 - **Dodatkowo na `APP-01`:** katalog kodu i konfiguracji aplikacji backendowej, katalog certyfikatów publicznych/konfiguracji TLS (bez kopiowania zawartości kluczy prywatnych do logów – `report_changes="no"` dla plików wrażliwych).
@@ -92,7 +92,7 @@ Procedura obsługi alertu zmiany integralności pliku (FIM):
 2. Jeśli brak zgłoszenia – porównać alert z logami SSH (`JUMP-01`) oraz logami sieciowymi `FW-INTERNAL` i `NIDS-01`.
 3. Dla `APP-01` (styk z `DB-01:5432`) natychmiast eskalować podejrzenie kompromitacji, tymczasowo zablokować ruch `F11` lub konto `app_reader` i zachować artefakty.
 
-## 8. Plan testów projektowych (bez wyników wykonawczych)
+## 8. Plan testów projektowych (dowody wykonawcze w sekcji 9)
 
 | ID testu | Typ | Opis testu | Oczekiwany wynik i dowód |
 |---|---|---|---|
@@ -151,7 +151,7 @@ unikatowego pliku na każdym z trzech hostów (weryfikujemy SHA-256),
 wykrycie odrzuconych logowań SSH APP-01 przez bastion i obecność
 wszystkich siedmiu alertów w panelu SIEM. Wyniki i selektywne alerty
 testowe zapisujemy w evidence/bekom-28; brak wyniku nie jest PASS.
-Healthcheck zyska sześć kontroli dotyczących agentów i usług HIDS.
+Healthcheck zawiera sześć kontroli dotyczących agentów i usług HIDS.
 
 ### Ograniczenia środowiska laboratoryjnego
 
@@ -163,3 +163,5 @@ deduplikacji. SCA i Syscollector są skonfigurowane, ale ich kompletność
 nie stanowi przedmiotu powyższego testu. Nie wdrażamy auditd ani
 automatycznej reakcji. Wykonanie testów w Linux/Docker jest warunkiem
 odbioru; nie deklarujemy wyników bez rzeczywistych dowodów.
+
+**Wynik końcowy:** 24 PASS, 0 FAIL w regresji BEKOM-29; [raport wykonawczy](../../evidence/bekom-29/hids-regression.txt).

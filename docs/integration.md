@@ -21,7 +21,7 @@ klucza serwera. Dostęp do powłoki nie oznacza uprawnień root.
 
 ## Uruchomienie
 
-Na Ubuntu 24.04 z Docker Engine i Docker Compose v2:
+Na Linuksie (zalecana wersja Ubuntu 24.04 LTS; końcowy przebieg sprawdzono na Ubuntu Server 26.04.1 LTS w VirtualBox) z Docker Engine i Docker Compose v2:
 
 ```bash
 make preflight
@@ -53,20 +53,20 @@ wymagają działającej usługi docelowej i timeoutu, nie uznają błędu
 lokalnego ani odmowy połączenia za udowodniony DROP. Stare testy
 modułu VPN uruchamiają zastępcze serwery na portach zajętych przez
 rzeczywiste usługi; nie należy ich stosować na zintegrowanym
-środowisku. Macierz końcowa wymaga odrębnego odbioru.
+środowisku. Macierz końcowa na pełnym PoC: 85 PASS, 0 FAIL, 0 SKIP, 1 PLANNED (F18).
 
 SIEM-01 odbiera rzeczywiste logi firewalli (F15) i przekazuje je do
 Wazuh Manager. Logi DNS, WEB i SHARED (F16) oraz alerty Wazuh
 są dostępne w panelu HTTPS przez JUMP-01 (F14), z mTLS.
 Instrukcja i testy: [integracja SIEM](network/siem-integration.md).
-Odbiór wymaga wykonania testów na działającym środowisku.
-BEKOM-28 przygotowuje rzeczywistych agentów GREEN i osobnego managera
+Odbiór potwierdzają rzeczywiste testy na działającym środowisku (32/32 i 15/15).
+BEKOM-28 wdraża rzeczywistych agentów GREEN i osobnego managera
 HIDS-01 oraz integrację F16 z SIEM. Instrukcja i odbiór:
 [HIDS](security/hids.md), `make build-hids`, `make test-hids`.
-BEKOM-29 przygotowuje pasywny NIDS Suricata w YELLOW/BLUE,
+BEKOM-29 wdraża pasywny NIDS Suricata w YELLOW/BLUE,
 ET Open, wymianę zdarzeń EVE z SIEM oraz odbiór integralności
 mirroringu i alertów: [NIDS](security/nids.md),
-`make build-nids`, `make test-nids`. Skaner nie jest zastępowany atrapą.
+`make build-nids`, `make test-nids`. Skaner nie jest zastępowany atrapą. Końcowy zakres, dowody, ograniczenia i procedura demonstracji: [odbiór końcowy](final-acceptance.md).
 
 ## Sprzątanie
 

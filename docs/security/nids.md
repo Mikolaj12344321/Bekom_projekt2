@@ -1,6 +1,6 @@
 # Projekt NIDS – Suricata (A.SEC.3, BEKOM-13)
 
-**Zakres:** projekt docelowy i przygotowana implementacja BEKOM-29; odbiór po wykonaniu testów.
+**Zakres:** projekt docelowy i wdrożenie BEKOM-29; odbiór 30/30.
 **Rola bezpieczeństwa:** detekcja sieciowa (wsparcie reakcji poprzez alerty do SIEM).
 **Powiązane dokumenty:** `docs/network/architecture.md`, `docs/addressing.csv`, `docs/flows.csv`, `docs/security/logging-soc.md`.
 
@@ -114,7 +114,7 @@ Scenariusz reakcji na alert wysoki (np. `SID 900004`):
 2. Jeśli brak okna zmian – weryfikuje logi hosta źródłowego i `HIDS-01` (gdy źródło jest w VLAN 30).
 3. Przy podejrzeniu kompromitacji powiadamia administratora sieci w celu tymczasowej izolacji portu lub hosta oraz zabezpiecza zrzut PCAP i wpis `eve.json`.
 
-## 8. Plan testów projektowych (bez wyników wykonawczych)
+## 8. Plan testów projektowych (dowody wykonawcze w sekcji 9)
 
 | ID testu | Typ | Opis testu | Oczekiwany wynik i dowód |
 |---|---|---|---|
@@ -205,7 +205,7 @@ set -o pipefail
 make test-nids 2>&1 | tee evidence/bekom-29/test-results.txt
 ```
 
-Zaplanowano siedem dodatkowych kontroli healthcheck i 30
+Wdrożono siedem dodatkowych kontroli healthcheck i 30
 sprawdzeń odbiorowych: działający sensor i poprawne pliki
 reguł, mirroring obu stref i izolacja portów, zarządzanie
 przez bastion, F16 i blokada nieuprawnionych połączeń,
@@ -222,5 +222,4 @@ nowy alert na monitorowanym bridge'u i przywraca łącze.
 Sprawdzamy rzeczywiste zdarzenia i ich zgodność w EVE, SIEM
 i panelu, bez sztucznych logów. Test nie symuluje trwałej
 awarii dysku oraz nie sprawdza każdej sygnatury ET Open.
-Wyniki należy zapisać z działającej VM w evidence/bekom-29;
-nie deklarujemy PASS przed wykonaniem.
+Wyniki końcowego przebiegu na VM: 30 PASS, 0 FAIL. Dowody: `evidence/bekom-29/final-tests.txt`, `nids-proof.json` i `sensor-version-rules.txt`. W trakcie integracji usunięto m.in. problem dostępu do plików eve.json i stats.log przez nieuprzywilejowany proces.
