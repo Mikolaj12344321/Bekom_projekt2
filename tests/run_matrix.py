@@ -11,6 +11,7 @@ i zapisuje raporty CSV, JSON oraz Markdown wraz ze zrzutami regul.
 import argparse
 import csv
 import datetime as dt
+import errno
 import json
 import os
 import pathlib
@@ -29,6 +30,15 @@ DEFAULT_OUTPUT = ROOT / "evidence" / "matrix"
 
 POC_SCOPES = {"core", "dns", "services", "vpn", "access", "siem"}
 ALL_SCOPES = POC_SCOPES | {"project"}
+# Split tunnel: only these cases explicitly expect a denial at the routing
+# layer (rather than a timeout at the firewall).
+ROUTE_DENIAL_CASES = {
+    "T-F03-NEG1": ("REMOTE-01", "REMOTE-01", "10.40.10.10", "10.10.20.10", 443, ""),
+    "T-F03-NEG2": ("BRANCH-01", "FW-BRANCH", "10.20.10.10", "10.10.40.10", 5432, "lan0"),
+    "T-F99-NEG3": ("BRANCH-01", "FW-BRANCH", "10.20.10.10", "10.30.10.10", 8443, "lan0"),
+    "T-F99-NEG4": ("REMOTE-01", "REMOTE-01", "10.40.10.10", "10.20.10.10", 8443, ""),
+}
+PROXY_IP = "10.10.10.20"
 
 
 def host_to_container(hostname: str, prefix: str = "") -> str:
@@ -145,6 +155,19 @@ def validate_catalog(
             errors.append(
                 f"Wiersz {idx} ({tid}): test DROP wymaga zdefiniowania precheck_host i precheck_port"
             )
+
+        method = case["method"].strip()
+        if method == "tcp_no_route" or tid in ROUTE_DENIAL_CASES:
+            spec = ROUTE_DENIAL_CASES.get(tid)
+            if (not spec or method != "tcp_no_route" or expected != "DROP"
+                    or scope != "vpn" or proto != "TCP"
+                    or (src, enf, case["method_arg"].strip(), tip, case["port"].strip())
+                    != (*spec[:4], str(spec[4]))):
+                errors.append(f"Wiersz {idx} ({tid}): nieprawidlowy test izolacji routingu VPN")
+        if method == "tcp_fixture" and not (tid == "T-F99-NEG1" and expected == "DROP"
+                and proto == "TCP" and src == "PC-01" and dst == pre_host == "WEB-01"
+                and tip == "10.10.20.10" and case["port"].strip() == pre_port == "9999"):
+            errors.append(f"Wiersz {idx} ({tid}): nieprawidlowy test z tymczasowym nasluchem")
 
         if fid in flow_coverage and expected in {"ALLOW", "DROP"}:
             flow_coverage[fid][expected] += 1
@@ -356,7 +379,7 @@ def probe_socket(
         "    print('REFUSED')\n"
         "    sys.exit(2)\n"
         "except OSError as e:\n"
-        "    print(f'OSERROR:{e}')\n"
+        "    print(f'OSERROR:errno={e.errno}:{e}')\n"
         "    sys.exit(3)\n"
         "finally:\n"
         "    s.close()\n"
@@ -382,6 +405,44 @@ def probe_socket(
     if res.returncode == 2 or "REFUSED" in out:
         return "REFUSED", out
     return "OSERROR", out
+
+
+def probe_route_denial(tid: str, src_container: str, route_container: str,
+                       src_ip: str, target_ip: str, port: int,
+                       timeout_s: float) -> Tuple[str, str]:
+    spec = ROUTE_DENIAL_CASES.get(tid)
+    if not spec or (src_ip, target_ip, port) != spec[2:5]:
+        return "ERROR", "niezatwierdzony scenariusz tcp_no_route"
+    ingress = spec[5]
+
+    def route_lookup(ip: str):
+        cmd = ["docker", "exec", "-e", "LC_ALL=C", route_container,
+               "ip", "-4", "route", "get", ip, "from", src_ip]
+        if ingress:
+            cmd += ["iif", ingress]
+        res = run_cmd(cmd, timeout=5)
+        return res.returncode, " ".join((res.stdout + " " + res.stderr).split())
+
+    good_rc, good_route = route_lookup(PROXY_IP)
+    bad_rc, bad_route = route_lookup(target_ip)
+    proof = (f"node={route_container}; source={src_ip}; ingress={ingress or 'local'}; "
+             f"proxy_route_rc={good_rc}: {good_route}; "
+             f"denied_route_rc={bad_rc}: {bad_route}")
+    if good_rc != 0 or not re.search(r"\bdev wg0\b", good_route):
+        return "ROUTE_CONTROL_FAILED", proof
+    # Do not equate any failed ip command (or any OSError) with a deny.
+    if bad_rc == 0 or not re.search(r"\bNetwork (?:is )?unreachable\b", bad_route):
+        return "ROUTE_NOT_DENIED", proof
+    ctl, ctl_detail = probe_socket(src_container, "TCP", PROXY_IP, 443,
+                                   bind_ip=src_ip, timeout_s=timeout_s)
+    actual, detail = probe_socket(src_container, "TCP", target_ip, port,
+                                  bind_ip=src_ip, timeout_s=timeout_s)
+    proof += f"; proxy_tcp={ctl}:{ctl_detail}; denied_tcp={actual}:{detail}"
+    if ctl != "ALLOW":
+        return "ROUTE_CONTROL_FAILED", proof
+    if actual == "OSERROR" and detail.startswith(f"OSERROR:errno={errno.ENETUNREACH}:"):
+        return "NO_ROUTE", proof
+    return "ROUTE_PROBE_MISMATCH", proof
 
 
 def execute_case(
@@ -443,11 +504,37 @@ def execute_case(
             base_record["details"] = f"Kontener {cont} ({label}) nie jest uruchomiony"
             return base_record
 
+    if method == "tcp_no_route":
+        # Never use nftables counters as proof for a packet that cannot be routed.
+        spec = ROUTE_DENIAL_CASES.get(tid)
+        if (not spec or expected != "DROP" or proto != "TCP" or scope != "vpn"
+                or (src_host, enf_host, method_arg, target_ip, port) != spec[:5]):
+            base_record.update(actual="ERROR", status="FAIL", details="nieprawidlowy scenariusz tcp_no_route")
+            return base_record
+        listening, pre_detail = check_port_listening(pre_c, proto, pre_port)
+        base_record["precheck"] = "UP" if listening else f"DOWN ({pre_detail})"
+        if not listening:
+            base_record.update(actual="PRECHECK_SERVICE_DOWN", status="FAIL", details=pre_detail)
+        else:
+            actual, details = probe_route_denial(tid, src_c, enf_c, method_arg,
+                                                 target_ip, port, timeout_s)
+            base_record.update(actual=actual, status="PASS" if actual == "NO_ROUTE" else "FAIL", details=details)
+        base_record["route_proof"] = True
+        return base_record
+
+    fixture = method == "tcp_fixture"
+    if fixture and not (tid == "T-F99-NEG1" and expected == "DROP" and proto == "TCP"
+            and src_host == "PC-01" and dst_host == pre_host == "WEB-01"
+            and target_ip == "10.10.20.10" and port == 9999 and pre_port == "9999"):
+        base_record.update(actual="ERROR", status="FAIL", details="niezatwierdzony nasluch testowy")
+        return base_record
     ephemeral_pid: Optional[str] = None
     try:
         # Kontrola wstepna dostepnosci uslugi docelowej (obowiazkowa przed kazdym testem DROP).
         listening, pre_detail = check_port_listening(pre_c, proto, pre_port)
-        if not listening and ephemeral_listeners and pre_port != "icmp" and method in {"tcp", "udp", "udp_dns"}:
+        if not listening and (
+                (fixture and pre_detail == "port_tcp_9999_not_listening")
+                or (ephemeral_listeners and pre_port != "icmp" and method in {"tcp", "udp", "udp_dns"})):
             ephemeral_pid = start_ephemeral_listener(pre_c, proto, int(pre_port))
             listening, pre_detail = check_port_listening(pre_c, proto, pre_port)
             if listening:
@@ -469,7 +556,7 @@ def execute_case(
         actual = "ERROR"
         detail = ""
 
-        if method == "tcp":
+        if method in {"tcp", "tcp_fixture"}:
             actual, detail = probe_socket(src_c, "TCP", target_ip, port, bind_ip=method_arg, timeout_s=timeout_s)
         elif method == "udp":
             actual, detail = probe_socket(src_c, "UDP", target_ip, port, bind_ip=method_arg, timeout_s=timeout_s)
@@ -554,7 +641,7 @@ def execute_case(
         nft_after = extract_nft_counter(read_nft_ruleset(enf_c), expected)
         base_record["nft_counter_after"] = "" if nft_after is None else nft_after
         base_record["actual"] = actual
-        base_record["details"] = detail
+        base_record["details"] = detail + ("; listener=ephemeral" if ephemeral_pid else ("; listener=existing" if fixture else ""))
 
         if actual == "MISSING_FEATURE":
             base_record["status"] = "SKIP"
@@ -596,6 +683,12 @@ def write_reports(
         enf = str(rec["enforcement"])
         if rec["status"] == "PLANNED":
             rec["evidence_path"] = "docs/verification.md"
+        elif rec.get("route_proof"):
+            rel_path = f"snapshots/{rec['id']}-route.txt"
+            (output_dir / rel_path).write_text(
+                f"{rec['timestamp']} {rec['status']} {rec['actual']} precheck={rec['precheck']}\n"
+                f"{rec['details']}\n", encoding="utf-8")
+            rec["evidence_path"] = rel_path
         elif enf in snap_map:
             rec["evidence_path"] = snap_map[enf]
 
@@ -744,7 +837,8 @@ def main() -> int:
         print(
             f"[{rec['status']}] {rec['id']} ({rec['flow_id']}): "
             f"{rec['source']} -> {rec['destination']} {rec['protocol']}/{rec['port']} "
-            f"expected={rec['expected']} actual={rec['actual']} precheck={rec['precheck']}"
+            f"expected={rec['expected']} actual={rec['actual']} precheck={rec['precheck']}",
+            flush=True,
         )
         records.append(rec)
 

@@ -11,8 +11,8 @@ T-F02-L7-NEG,F02,services,DROP,REMOTE-01,PROXY-01,192.0.2.10,TCP,443,https_deny_
 T-F03a-POS,F03,vpn,ALLOW,BRANCH-01,PROXY-01,10.10.10.20,TCP,443,tcp,,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Dostep z BRANCH-01 przez tunel wg-branch do PROXY-01 TCP/443
 T-F03b-POS,F03,vpn,ALLOW,CLOUD-01,PROXY-01,10.10.10.20,TCP,443,tcp,,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Dostep z CLOUD-01 przez tunel wg-cloud do PROXY-01 TCP/443
 T-F03c-POS,F03,vpn,ALLOW,REMOTE-01,PROXY-01,10.10.10.20,TCP,443,tcp,10.40.10.10,PROXY-01,443,FW-EDGE,fw-edge:nflog:10,Dostep z REMOTE-01 przez tunel wg-remote do PROXY-01 TCP/443
-T-F03-NEG1,F03,vpn,DROP,REMOTE-01,WEB-01,10.10.20.10,TCP,443,tcp,10.40.10.10,WEB-01,443,FW-EDGE,fw-edge:nflog:10,Blokada bezposredniego ruchu z tunelu REMOTE-01 do WEB-01 w strefie BLUE
-T-F03-NEG2,F03,vpn,DROP,BRANCH-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-EDGE,fw-edge:nflog:10,Blokada bezposredniego ruchu z BRANCH-01 do DB-01 w strefie RED
+T-F03-NEG1,F03,vpn,DROP,REMOTE-01,WEB-01,10.10.20.10,TCP,443,tcp_no_route,10.40.10.10,WEB-01,443,REMOTE-01,ip-route-get;tcp-probe;proxy-control,Zakaz WEB-01: brak trasy split tunnel na REMOTE-01
+T-F03-NEG2,F03,vpn,DROP,BRANCH-01,DB-01,10.10.40.10,TCP,5432,tcp_no_route,10.20.10.10,DB-01,5432,FW-BRANCH,ip-route-get;tcp-probe;proxy-control,Zakaz DB-01: brak trasy VPN na FW-BRANCH
 T-F03-L7-NEG,F03,services,DROP,REMOTE-01,PROXY-01,10.10.10.20,TCP,443,https_deny_status,401:/app:10.40.10.10,PROXY-01,443,PROXY-01,proxy01:access.log,Odmowa dostepu z VPN do /app bez uwierzytelnienia uzytkownika (HTTP 401)
 T-F04a-POS,F04,vpn,ALLOW,PROXY-01,BRANCH-01,10.20.10.10,TCP,8443,tcp,,BRANCH-01,8443,FW-EDGE,fw-edge:nflog:10,Polaczenie zwrotne z PROXY-01 do zatwierdzonej uslugi na BRANCH-01 TCP/8443
 T-F04b-POS,F04,vpn,ALLOW,PROXY-01,CLOUD-01,10.30.10.10,TCP,8443,tcp,,CLOUD-01,8443,FW-EDGE,fw-edge:nflog:10,Polaczenie zwrotne z PROXY-01 do zatwierdzonej uslugi na CLOUD-01 TCP/8443
@@ -72,16 +72,15 @@ T-F16-NEG1,F16,core,DROP,PROXY-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514
 T-F16-NEG2,F16,core,DROP,DB-01,SIEM-01,10.10.60.10,TCP,6514,tcp,,SIEM-01,6514,FW-INTERNAL,fw-internal:nflog:20,Blokada wychodzacego polaczenia z DB-01 w strefie RED do SIEM-01:6514
 T-F17a-POS,F17,core,ALLOW,PC-01,HIDS-01,10.10.60.20,TCP,1514,tcp,,HIDS-01,1514,FW-INTERNAL,fw-internal:nflog:20,Regula FW-INTERNAL dla kanalu telemetrii agenta HIDS PC-01 -> HIDS-01 TCP/1514
 T-F17b-POS,F17,core,ALLOW,APP-01,HIDS-01,10.10.60.20,TCP,1515,tcp,,HIDS-01,1515,FW-INTERNAL,fw-internal:nflog:20,Regula FW-INTERNAL dla rejestracji agenta HIDS APP-01 -> HIDS-01 TCP/1515
-T-F17-PROJ,F17,project,ALLOW,PC-01,HIDS-01,10.10.60.20,TCP,1514,project_plan,wazuh_fim_alert,HIDS-01,1514,HIDS-01,hids01:alerts.json;siem01,Planowany test projektowy: alert FIM z agenta Wazuh na PC-01 przekazany do SIEM-01
 T-F17-NEG,F17,core,DROP,WEB-01,HIDS-01,10.10.60.20,TCP,1514,tcp,,HIDS-01,1514,FW-INTERNAL,fw-internal:nflog:20,Blokada podlaczenia nieautoryzowanego hosta ze strefy BLUE (WEB-01) do HIDS-01:1514
 T-F18-PROJ,F18,project,ALLOW,SCAN-01,WEB-01,10.10.20.10,TCP,443,project_plan,greenbone_window,WEB-01,443,FW-INTERNAL,scan01:report;fw-internal:nflog:20,Planowany test projektowy: skan podatnosci VLAN 20/30 w zatwierdzonym oknie serwisowym
 T-F18-NEG1,F18,core,DROP,SCAN-01,DB-01,10.10.40.10,TCP,5432,tcp,,DB-01,5432,FW-INTERNAL,fw-internal:nflog:20,Bezwzgledna blokada skanowania strefy krytycznej RED z hosta SCAN-01
 T-F18-NEG2,F18,core,DROP,SCAN-01,JUMP-01,10.10.50.10,TCP,22,tcp,,JUMP-01,22,FW-INTERNAL,fw-internal:nflog:20,Blokada skanowania strefy zarzadzania MGMT z hosta SCAN-01
 T-F99-POS,F99,core,ALLOW,PC-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Kontrolny test pozytywny przed weryfikacja domyslnej polityki odmowy F99
-T-F99-NEG1,F99,core,DROP,PC-01,WEB-01,10.10.20.10,TCP,9999,tcp,,WEB-01,9999,FW-INTERNAL,fw-internal:nflog:20,Domyslna blokada F99 dla nieujetego w macierzy portu TCP/9999 miedzy GREEN i BLUE
+T-F99-NEG1,F99,core,DROP,PC-01,WEB-01,10.10.20.10,TCP,9999,tcp_fixture,,WEB-01,9999,FW-INTERNAL,fw-internal:nflog:20,Domyslna blokada F99 przy kontrolnym tymczasowym nasluchu TCP/9999
 T-F99-NEG2,F99,core,DROP,SIEM-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,FW-INTERNAL,fw-internal:nflog:20,Blokada inicjowania nowych polaczen ze strefy SOC (SIEM-01) do strefy BLUE
-T-F99-NEG3,F99,vpn,DROP,BRANCH-01,CLOUD-01,10.30.10.10,TCP,8443,tcp,,CLOUD-01,8443,FW-EDGE,fw-edge:nflog:10,Blokada komunikacji spoke-to-spoke miedzy Drugim Biurem a Chmura na FW-EDGE
-T-F99-NEG4,F99,vpn,DROP,REMOTE-01,BRANCH-01,10.20.10.10,TCP,8443,tcp,10.40.10.10,BRANCH-01,8443,FW-EDGE,fw-edge:nflog:10,Blokada komunikacji spoke-to-spoke miedzy pracownikiem zdalnym a Drugim Biurem
+T-F99-NEG3,F99,vpn,DROP,BRANCH-01,CLOUD-01,10.30.10.10,TCP,8443,tcp_no_route,10.20.10.10,CLOUD-01,8443,FW-BRANCH,ip-route-get;tcp-probe;proxy-control,Zakaz spoke-to-spoke: brak trasy VPN na FW-BRANCH
+T-F99-NEG4,F99,vpn,DROP,REMOTE-01,BRANCH-01,10.20.10.10,TCP,8443,tcp_no_route,10.40.10.10,BRANCH-01,8443,REMOTE-01,ip-route-get;tcp-probe;proxy-control,Zakaz spoke-to-spoke: brak trasy split tunnel na REMOTE-01
 T-L2-V30-NEG,F99,services,DROP,PC-01,APP-01,10.10.30.20,TCP,8443,tcp,,APP-01,8443,APP-01,app01:nftables,Mikro-segmentacja wewnatrz VLAN 30: blokada bezposredniego ruchu PC-01 -> APP-01:8443
 T-L2-V20-NEG,F99,services,DROP,SHARED-01,WEB-01,10.10.20.10,TCP,443,tcp,,WEB-01,443,WEB-01,web01:nftables,Mikro-segmentacja wewnatrz VLAN 20: blokada ruchu bocznego SHARED-01 -> WEB-01:443
 T-L2-V40-NEG,F99,services,DROP,DB-01,VAULT-01,10.10.40.20,TCP,22,tcp,,VAULT-01,22,VAULT-01,vault01:nftables,Mikro-segmentacja wewnatrz VLAN 40: blokada ruchu miedzy DB-01 i VAULT-01

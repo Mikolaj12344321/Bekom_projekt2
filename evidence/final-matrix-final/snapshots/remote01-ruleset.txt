@@ -1,0 +1,15 @@
+table inet bekom_host {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 177 bytes 65713 accept
+		iifname "eth0" ip saddr 192.0.2.10 udp sport 51822 counter packets 1 bytes 124 accept
+		iifname "wg0" ip saddr 10.10.10.20 tcp dport 8443 ct state new counter packets 4 bytes 240 accept
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+}
