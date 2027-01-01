@@ -119,7 +119,10 @@ ponawia bieżący wpis po błędzie sieci, ale nie zapewnia trwałej
 kolejki ani deduplikacji po restarcie. F16 dla HIDS-01 jest przygotowane
 w integracji BEKOM-28: osobny certyfikat klienta, plik hids.log i sekcja
 Alerty HIDS w panelu. Odbiór opisano w [projekcie HIDS](../security/hids.md).
-NIDS i skaner pozostają odrębnymi elementami; nie uruchamiamy atrap.
+BEKOM-29 przygotowuje F16 dla rzeczywistych zdarzeń EVE z NIDS-01:
+certyfikat klienta nids01, osobny plik nids.log i sekcja NIDS
+w panelu. Odbiór: [projekt NIDS](../security/nids.md).
+Skaner pozostaje odrębnym elementem; nie uruchamiamy atrap.
 
 ## Powtarzalność korelacji Wazuh
 

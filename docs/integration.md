@@ -63,7 +63,10 @@ Odbiór wymaga wykonania testów na działającym środowisku.
 BEKOM-28 przygotowuje rzeczywistych agentów GREEN i osobnego managera
 HIDS-01 oraz integrację F16 z SIEM. Instrukcja i odbiór:
 [HIDS](security/hids.md), `make build-hids`, `make test-hids`.
-NIDS i skaner nie są zastępowane atrapami.
+BEKOM-29 przygotowuje pasywny NIDS Suricata w YELLOW/BLUE,
+ET Open, wymianę zdarzeń EVE z SIEM oraz odbiór integralności
+mirroringu i alertów: [NIDS](security/nids.md),
+`make build-nids`, `make test-nids`. Skaner nie jest zastępowany atrapą.
 
 ## Sprzątanie
 

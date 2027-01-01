@@ -49,6 +49,8 @@ for CMD in \
     ip \
     ss \
     bridge \
+    tc \
+    ethtool \
     nsenter \
     nft \
     sysctl \

@@ -30,7 +30,7 @@ def tail(path):
 def events(q):
     q = q.casefold()
     output = {}
-    for kind, path in (("firewall", LOG_DIR / "firewall.log"), ("hosts", LOG_DIR / "hosts.log"), ("hids", LOG_DIR / "hids.log")):
+    for kind, path in (("firewall", LOG_DIR / "firewall.log"), ("hosts", LOG_DIR / "hosts.log"), ("hids", LOG_DIR / "hids.log"), ("nids", LOG_DIR / "nids.log")):
         output[kind] = [line for line in tail(path) if q in line.casefold()][-100:]
     alerts = []
     for line in tail(ALERT_FILE):
@@ -49,7 +49,7 @@ def events(q):
 def render(q, data):
     esc = html.escape
     sections = []
-    for kind, title in (("alerts", "Alerty korelacyjne Wazuh"), ("firewall", "Zdarzenia firewalli"), ("hosts", "Logi DNS i usług"), ("hids", "Alerty HIDS")):
+    for kind, title in (("alerts", "Alerty korelacyjne Wazuh"), ("firewall", "Zdarzenia firewalli"), ("hosts", "Logi DNS i usług"), ("hids", "Alerty HIDS"), ("nids", "Zdarzenia Suricata (NIDS)")):
         records = data[kind]
         lines = []
         for record in reversed(records):
@@ -58,7 +58,7 @@ def render(q, data):
         sections.append(f"<section><h2>{title} ({len(records)})</h2><ul>{''.join(lines) or '<li>Brak dopasowań.</li>'}</ul></section>")
     return f"""<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BEKOM - SIEM</title>
 <style>body{{font:16px system-ui;margin:0;background:#111827;color:#e5e7eb}}main{{max-width:1180px;margin:auto;padding:32px}}h1{{font-size:30px}}section{{background:#1f2937;padding:20px;margin-top:18px;border-radius:10px}}li{{margin:8px 0;overflow-wrap:anywhere}}input,button{{font:inherit;padding:12px;border-radius:5px;border:0}}input{{width:min(65%,500px)}}button{{background:#67e8f9;color:#111827}}ul{{padding-left:20px}}p{{color:#cbd5e1}}</style>
-<main><h1>SIEM-01 · BEKOM</h1><p>Ostatnie zdarzenia NFLOG, logi usług, alerty HIDS i alerty korelacyjne. Dostęp wyłącznie przez bastion z certyfikatem administratora.</p>
+<main><h1>SIEM-01 · BEKOM</h1><p>Ostatnie zdarzenia NFLOG, logi usług, alerty HIDS, zdarzenia NIDS i alerty korelacyjne. Dostęp wyłącznie przez bastion z certyfikatem administratora.</p>
 <form action="/" method="get"><label for="q">Szukaj w logach</label> <input id="q" name="q" maxlength="160" value="{esc(q, quote=True)}" placeholder="Adres IP, reguła, nazwa hosta"><button>Szukaj</button></form>
 <p>Zakres: ostatnie 2 MB z każdego pliku, maksymalnie 100 dopasowań na źródło.</p>{''.join(sections)}</main></html>"""
 

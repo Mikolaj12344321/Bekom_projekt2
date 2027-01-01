@@ -313,9 +313,14 @@ services:
 
   nids01:
     <<: *host
-    image: bekom/access-ssh:1.0
+    image: bekom/nids:1.0
     container_name: nids01
     hostname: nids01
+    # Inicjalizacja AF_PACKET, tylko wewnątrz przestrzeni sieciowej NIDS.
+    # Silnik Suricata przechodzi na nieuprzywilejowany UID po inicjalizacji.
+    cap_add:
+      - NET_ADMIN
+      - SYS_NICE
 
   scan01:
     <<: *host

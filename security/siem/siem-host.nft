@@ -9,7 +9,7 @@ table inet bekom_host {
         # F14: panel tylko przez JUMP-01.
         iifname "eth0" ip saddr 10.10.50.10 ip daddr 10.10.60.10 tcp dport 443 ct state new counter accept
         # F15/F16: wyłącznie określone źródła logów.
-        iifname "eth0" ip saddr { 10.10.10.1, 10.10.60.1, 10.10.10.10, 10.10.20.10, 10.10.20.20, 10.10.20.53, 10.10.60.20 } ip daddr 10.10.60.10 tcp dport 6514 ct state new counter accept
+        iifname "eth0" ip saddr { 10.10.10.1, 10.10.60.1, 10.10.10.10, 10.10.20.10, 10.10.20.20, 10.10.20.53, 10.10.60.20, 10.10.60.30 } ip daddr 10.10.60.10 tcp dport 6514 ct state new counter accept
         counter drop
     }
     chain forward {

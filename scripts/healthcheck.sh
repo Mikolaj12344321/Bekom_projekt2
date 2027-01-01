@@ -308,6 +308,29 @@ check "HIDS-01: TCP/1515" hids_listen 1515
 check "HIDS-01: eksport alertów mTLS" docker exec hids01 pgrep -f '^python3 -u /run/bekom-siem/forward-alerts.py$'
 
 echo
+echo "=== NIDS ==="
+check "NIDS-01: Suricata działa jako użytkownik suricata" docker exec nids01 pgrep -u suricata -x "suricata|Suricata-Main"
+check "NIDS-01: rsyslog działa" docker exec nids01 pgrep -x rsyslogd
+nids_mon() {
+    docker exec nids01 ip -j addr show dev "$1" | python3 -c 'import json,sys; p=json.load(sys.stdin)[0]; sys.exit(0 if not p["addr_info"] and {"UP","PROMISC","NOARP"} <= set(p["flags"]) else 1)'
+}
+check "NIDS-01: mon0 UP/PROMISC/NOARP bez IP" nids_mon mon0
+check "NIDS-01: mon1 UP/PROMISC/NOARP bez IP" nids_mon mon1
+nids_mirror() {
+    local tap=$1 port
+    shift
+    for port in "$@"; do
+        tc filter show dev "$port" ingress pref 29001 | grep -q "$tap" || return 1
+    done
+    if [[ "$tap" == v-nids-tap1 ]]; then
+        tc filter show dev v-int-core ingress pref 29001 | grep -Eq 'vlan_id[[:space:]]+20' || return 1
+    fi
+}
+check "NIDS: mirroring YELLOW" nids_mirror v-nids-tap0 v-edge-dmz v-int-dmz v-dns01 v-proxy01
+check "NIDS: mirroring BLUE tylko VLAN 20" nids_mirror v-nids-tap1 v-web01 v-shared01 v-dns02 v-int-core
+check "NIDS-01: IP forwarding wyłączony" docker exec nids01 sh -ec 'test "$(cat /proc/sys/net/ipv4/ip_forward)" = 0'
+
+echo
 echo "=== Testy komunikacji ==="
 
 check "PC-01 -> PC-02: ICMP ALLOW" \

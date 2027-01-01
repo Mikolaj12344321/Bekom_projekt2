@@ -51,7 +51,10 @@ nsenter -t "$pid" -n nft -f security/siem/siem-host.nft
 pid=$(docker inspect -f '{{.State.Pid}}' hids01)
 nsenter -t "$pid" -n nft -c -f security/hids/hids-host.nft
 nsenter -t "$pid" -n nft -f security/hids/hids-host.nft
-# Pozostałe moduły SOC wymagają oddzielnej integracji.
-for host in nids01 scan01; do
-    ./access/scripts/deploy.sh managed "$host" admin01
-done
+# NIDS ma oddzielną politykę: zarządzanie i mTLS przez eth0, TAP tylko odbiorcze.
+./access/scripts/deploy.sh managed-ssh nids01 admin01
+pid=$(docker inspect -f '{{.State.Pid}}' nids01)
+nsenter -t "$pid" -n nft -c -f security/nids/nids-host.nft
+nsenter -t "$pid" -n nft -f security/nids/nids-host.nft
+# Skaner pozostaje do oddzielnej integracji.
+./access/scripts/deploy.sh managed scan01 admin01

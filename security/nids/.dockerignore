@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!configure.py
+!local.rules
+!rsyslog.conf

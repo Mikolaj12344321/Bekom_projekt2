@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 .PHONY: help preflight build up down restart status healthcheck logs \
-        test test-vlan test-routing test-firewall check-stopped test-integration build-siem test-siem test-siem-services build-hids test-hids
+        test test-vlan test-routing test-firewall check-stopped test-integration build-siem test-siem test-siem-services build-hids test-hids build-nids test-nids
 
 help:
 	@echo "BEKOM - zarządzanie infrastrukturą"
@@ -16,6 +16,8 @@ help:
 	@echo "make test-siem-services - test panelu F14 i rzeczywistych logów hostów F16"
 	@echo "make build-hids     - obrazy GREEN i HIDS oraz aktualizacja obrazu SIEM"
 	@echo "make test-hids      - rejestracja, FIM, SSH, mTLS i izolacja HIDS"
+	@echo "make build-nids     - obraz Suricata i aktualizacja SIEM"
+	@echo "make test-nids      - rzeczywisty mirroring, alerty, mTLS i odporność"
 	@echo "make up             - uruchomienie centrali i VPN"
 	@echo "make up-local       - uruchomienie samej centrali"
 	@echo "make test-integration - test rzeczywistych usług i VPN"
@@ -107,3 +109,10 @@ build-hids:
 
 test-hids:
 	sudo python3 ./security/hids/test-hids.py
+
+build-nids:
+	sudo ./security/nids/build.sh
+	sudo docker compose build siem01
+
+test-nids:
+	sudo python3 ./security/nids/test-nids.py
